@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "sdk_courier:quest",
+  "type": "PERSONAL",
+  "title": {
+    "key": "quest.sdk_courier.title",
+    "fallback": "Courier template"
+  },
+  "description": {
+    "key": "quest.sdk_courier.intro",
+    "fallback": "Technical authoring template."
+  },
+  "npc": {
+    "entity": "minecraft:villager",
+    "tag": "starter"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "sdk_courier:quest"
+  },
+  "repeatable": false,
+  "nodes": [
+    {
+      "id": "dispatch",
+      "speaker": "sdk_courier:sender",
+      "line": {
+        "key": "quest.sdk_courier.dispatch",
+        "fallback": "Deliver this piece of paper to the recipient."
+      },
+      "choices": [
+        {
+          "label": {
+            "key": "quest.sdk_courier.take",
+            "fallback": "Take the paper"
+          },
+          "grantItems": [
+            {
+              "type": "item",
+              "item": "minecraft:paper",
+              "count": 1
+            }
+          ],
+          "next": "deliver"
+        }
+      ]
+    },
+    {
+      "id": "deliver",
+      "speaker": "sdk_courier:recipient",
+      "line": {
+        "key": "quest.sdk_courier.deliver",
+        "fallback": "Confirm delivery of the paper."
+      },
+      "hud": {
+        "key": "quest.sdk_courier.hud",
+        "fallback": "Bring the paper to the recipient"
+      },
+      "items": [
+        {
+          "item": "minecraft:paper",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "key": "quest.sdk_courier.transfer",
+            "fallback": "Hand over the paper"
+          },
+          "transferItems": true,
+          "ending": {
+            "id": "delivered",
+            "text": {
+              "key": "quest.sdk_courier.done",
+              "fallback": "Delivery recorded."
+            },
+            "summary": {
+              "key": "quest.sdk_courier.summary",
+              "fallback": "Paper delivered"
+            },
+            "failed": false,
+            "crowns": 4
+          }
+        }
+      ]
+    }
+  ],
+  "start": "dispatch",
+  "village": {
+    "roles": [
+      {
+        "npc": "sdk_courier:sender"
+      },
+      {
+        "npc": "sdk_courier:recipient"
+      }
+    ]
+  }
+}

@@ -9,7 +9,35 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Learning is free. Hold R to select a sign, press G to cast it. Rebind these keys in Controls."
+      "text": "One-Hit Shield absorbs up to its capacity from the next eligible hit. Sustained Shield spends concentration continuously and for every HP it absorbs; release G to end it. Shields cannot stack."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Learn Shield Burst and tap G. Basic Quen now lasts until depleted and damages nearby enemies when broken by a hit. Expiry causes no burst. Two, three or four Bear pieces increase capacity by 8, 14 or 20%."
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "quen",
+      "form": 0
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "quen",
+      "form": 1
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "quen",
+      "form": 2
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "quen",
+      "form": 3
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Gold currents move across the shield. An absorbed impact flashes. Cracks show low capacity. Held Quen is denser. When the shield breaks, it sheds sparks. The learned blast sends out a ground wave."
     }
   ]
 }

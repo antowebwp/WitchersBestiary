@@ -2,28 +2,34 @@ package com.witchersbestiary.entity.monster;
 
 import com.witchersbestiary.combat.CategorizedMonster;
 import com.witchersbestiary.combat.CombatIllusions;
-import net.minecraft.nbt.NbtCompound;
+import com.witchersbestiary.combat.CombatState;
 import com.witchersbestiary.combat.MonsterCategory;
 import com.witchersbestiary.entity.ModEntities;
+import com.witchersbestiary.entity.ai.ResponsiveMeleeGoal;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.ai.goal.LookAtEntityGoal;
 import net.minecraft.entity.ai.goal.LookAroundGoal;
-import net.minecraft.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.entity.ai.goal.WanderAroundFarGoal;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.Vec3d;
+import org.joml.Vector3f;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
 import net.minecraft.world.ServerWorldAccess;
@@ -40,18 +46,43 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 /** Tall, fast necrophage. Combat copies share the renderer and AI but never run special abilities or loot. */
 public final class FogletEntity extends HostileEntity implements GeoEntity, CategorizedMonster, com.witchersbestiary.combat.Stunnable {
-    private static final net.minecraft.entity.data.TrackedData<Boolean> STUN_FLAG=net.minecraft.entity.data.DataTracker.registerData(FogletEntity.class,net.minecraft.entity.data.TrackedDataHandlerRegistry.BOOLEAN);
-    @Override protected void initDataTracker(net.minecraft.entity.data.DataTracker.Builder builder){super.initDataTracker(builder);builder.add(STUN_FLAG,false);}
-    @Override public boolean trackedStun(){return dataTracker.get(STUN_FLAG);}
-    @Override public void setTrackedStun(boolean value){dataTracker.set(STUN_FLAG,value);}
+    private static final TrackedData<Boolean> STUN_FLAG =
+            DataTracker.registerData(FogletEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+    private static final TrackedData<Boolean> CHASING =
+            DataTracker.registerData(FogletEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+    private static final TrackedData<Boolean> ILLUSION =
+            DataTracker.registerData(FogletEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+    private static final TrackedData<Long> FOG_DEPARTURE =
+            DataTracker.registerData(FogletEntity.class, TrackedDataHandlerRegistry.LONG);
+    private static final TrackedData<BlockPos> FOG_ORIGIN =
+            DataTracker.registerData(FogletEntity.class, TrackedDataHandlerRegistry.BLOCK_POS);
+    private static final TrackedData<Vector3f> FOG_ORIGIN_FRACTION =
+            DataTracker.registerData(FogletEntity.class, TrackedDataHandlerRegistry.VECTOR3F);
+    private static final int DEPARTURE_TICKS = 6;
+    private static final int VANISH_TICKS = 20;
+    private static final int ARRIVAL_TICKS = 12;
+
+    @Override protected void initDataTracker(DataTracker.Builder builder) {
+        super.initDataTracker(builder);
+        builder.add(STUN_FLAG, false);
+        builder.add(CHASING, false);
+        builder.add(ILLUSION, false);
+        builder.add(FOG_DEPARTURE, Long.MIN_VALUE);
+        builder.add(FOG_ORIGIN, BlockPos.ORIGIN);
+        builder.add(FOG_ORIGIN_FRACTION, new Vector3f());
+    }
+
+    @Override public boolean trackedStun() { return dataTracker.get(STUN_FLAG); }
+    @Override public void setTrackedStun(boolean value) { dataTracker.set(STUN_FLAG, value); }
 
     public com.witchersbestiary.contracts.procedural.ProceduralCombat procedural;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.foglet.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.foglet.walk");
     private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.foglet.run");
+    private static final RawAnimation VANISH = RawAnimation.begin().thenPlayAndHold("animation.foglet.vanish");
+    private static final RawAnimation APPEAR = RawAnimation.begin().thenPlayAndHold("animation.foglet.appear");
     private static final RawAnimation DEATH = RawAnimation.begin().thenPlayAndHold("animation.foglet.death");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    private boolean illusion;
     private int illusionAge;
     private long illusionExpiry;
     public java.util.UUID huntContract,huntIllusionParent;
@@ -68,11 +99,25 @@ public final class FogletEntity extends HostileEntity implements GeoEntity, Cate
         experiencePoints = 7;
     }
 
-    private com.witchersbestiary.entity.ai.ResponsiveMeleeGoal melee;
+    private ResponsiveMeleeGoal melee;
     @Override public com.witchersbestiary.combat.CombatState getCombatState(){return com.witchersbestiary.combat.Stun.active(this)?com.witchersbestiary.combat.CombatState.STUNNED:melee==null?com.witchersbestiary.combat.CombatState.IDLE:melee.state();}
     @Override public void cancelCombatForStun(){if(melee!=null)melee.stop();}
     @Override protected void initGoals() {
-        goalSelector.add(2, melee=new com.witchersbestiary.entity.ai.ResponsiveMeleeGoal(this,false));
+        goalSelector.add(2, melee = new ResponsiveMeleeGoal(this, false) {
+            private boolean rake;
+
+            @Override protected String swingAnimation(boolean followup) {
+                return rake ? "attack_rake" : "attack";
+            }
+
+            @Override public void tick() {
+                boolean swinging = isSwinging();
+                super.tick();
+                if (swinging && !isSwinging()) rake = !rake;
+            }
+
+            @Override public boolean canStart() { return vanishTicks == 0 && super.canStart(); }
+        });
         goalSelector.add(7, new WanderAroundFarGoal(this, 1.05));
         goalSelector.add(8, new LookAtEntityGoal(this, PlayerEntity.class, 16));
         goalSelector.add(9, new LookAroundGoal(this));
@@ -82,8 +127,9 @@ public final class FogletEntity extends HostileEntity implements GeoEntity, Cate
     @Override public void tick() {
         super.tick();
         if (getWorld().isClient) return;
+        dataTracker.set(CHASING, isAlive() && !isAiDisabled() && getCombatState() == CombatState.CHASE);
         if(procedural!=null){com.witchersbestiary.contracts.procedural.ProceduralHunts.tick(this);if(isRemoved())return;}
-        if (illusion) {
+        if (isIllusion()) {
             if(huntIllusionParent!=null&&age%20==0){var c=com.witchersbestiary.contracts.ContractState.get(((ServerWorld)getWorld()).getServer()).find(huntIllusionParent);if(c==null||c.status()!=com.witchersbestiary.contracts.ContractInstance.Status.ACCEPTED){discard();return;}}
             if (++illusionAge >= CombatIllusions.LIFETIME || illusionExpiry>0 && getWorld().getTime()>=illusionExpiry || getWorld().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) discard();
             return;
@@ -93,8 +139,7 @@ public final class FogletEntity extends HostileEntity implements GeoEntity, Cate
         if (illusionCooldown > 0) illusionCooldown--;
         if (vanishTicks > 0 && --vanishTicks == 0) {
             removeStatusEffect(StatusEffects.INVISIBILITY);
-            triggerAnim("action", "appear");
-            emitFog(1.2);
+            emitFog(.58, 8);
         }
         if (com.witchersbestiary.combat.Stun.active(this)||!isAlive()||isAiDisabled()) return;
         LivingEntity target = getTarget();
@@ -104,8 +149,10 @@ public final class FogletEntity extends HostileEntity implements GeoEntity, Cate
             createFogVeil(target);
             fogCooldown = com.witchersbestiary.config.ModConfig.abilityTicks(140);
         }
+        if (vanishTicks > 0 || melee.isSwinging()) return;
         if (canSee(target) && vanishCooldown == 0 && distance < 9 * 9 && tryVanishNear(target)) {
             vanishCooldown = com.witchersbestiary.config.ModConfig.abilityTicks(procedural!=null&&procedural.profile.has(com.witchersbestiary.contracts.procedural.ContractAbility.PHASE_SHIFT)?100:160);
+            return;
         }
         if (canSee(target) && illusionCooldown == 0 && distance < 18 * 18) {
             summonIllusions(target);
@@ -115,7 +162,7 @@ public final class FogletEntity extends HostileEntity implements GeoEntity, Cate
 
     /** Applies a short sight-obscuring veil and cloud burst around the target. */
     public void createFogVeil(LivingEntity target) {
-        if (!(getWorld() instanceof ServerWorld world) || illusion || target.isRemoved()) return;
+        if (!(getWorld() instanceof ServerWorld world) || com.witchersbestiary.alchemy.MoonDust.active(this) || isIllusion() || target.isRemoved()) return;
         target.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 70, 0, false, true, true));
         target.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 35, 0, false, true, true));
         world.spawnParticles(ParticleTypes.CLOUD, target.getX(), target.getBodyY(.55), target.getZ(),
@@ -126,8 +173,7 @@ public final class FogletEntity extends HostileEntity implements GeoEntity, Cate
 
     /** Teleports only to a dry, supported, collision-free block near the target. */
     public boolean tryVanishNear(LivingEntity target) {
-        if (!(getWorld() instanceof ServerWorld world) || illusion || target.isRemoved()) return false;
-        emitFog(.9);
+        if (!(getWorld() instanceof ServerWorld world) || com.witchersbestiary.alchemy.MoonDust.active(this) || isIllusion() || target.isRemoved()) return false;
         for (int attempt = 0; attempt < 18; attempt++) {
             double angle = random.nextDouble() * Math.PI * 2;
             double radius = 3.2 + random.nextDouble() * 3.0;
@@ -148,12 +194,21 @@ public final class FogletEntity extends HostileEntity implements GeoEntity, Cate
             double dz = feet.getZ() + .5 - getZ();
             Box destination = getBoundingBox().offset(dx, dy, dz);
             if (!world.isSpaceEmpty(this, destination)) continue;
+            Vec3d origin = getPos();
+            BlockPos originBlock = getBlockPos();
             requestTeleport(feet.getX() + .5, feet.getY(), feet.getZ() + .5);
             addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY, 28, 0, false, false, true));
-            triggerAnim("action", "vanish");
-            vanishTicks = 20;
-            world.spawnParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + .8, getZ(),
-                    26, .55, .8, .55, .035);
+            stopTriggeredAnim("action", null);
+            vanishTicks = VANISH_TICKS;
+            // The server relocates immediately. Observers briefly render the outgoing pose here.
+            dataTracker.set(FOG_ORIGIN, originBlock);
+            dataTracker.set(FOG_ORIGIN_FRACTION, origin.subtract(Vec3d.of(originBlock)).toVector3f());
+            dataTracker.set(FOG_DEPARTURE, world.getTime());
+            world.spawnParticles(ParticleTypes.SMOKE, origin.x, origin.y + .62, origin.z,
+                    12, .43, .49, .43, .022);
+            world.spawnParticles(ParticleTypes.CLOUD, origin.x, origin.y + .36, origin.z,
+                    3, .50, .22, .50, .022);
+            emitFog(.29, 4);
             return true;
         }
         return false;
@@ -161,7 +216,8 @@ public final class FogletEntity extends HostileEntity implements GeoEntity, Cate
 
     /** Creates up to two combat copies; persisted slots prevent accumulation and recursion. */
     public int summonIllusions(LivingEntity target) {
-        if (!(getWorld() instanceof ServerWorld world) || illusion || target.isRemoved()) return 0;
+        if (com.witchersbestiary.alchemy.ArsenalBombs.magicSuppressed(this)) return 0;
+        if (!(getWorld() instanceof ServerWorld world) || com.witchersbestiary.alchemy.MoonDust.active(this) || isIllusion() || target.isRemoved()) return 0;
         int count = Math.min(1 + random.nextInt(2),copies.available(world,procedural!=null&&procedural.profile.has(com.witchersbestiary.contracts.procedural.ContractAbility.ILLUSIONIST)?3:2));
         int created = 0;
         for (int i = 0; i < count; i++) {
@@ -177,21 +233,43 @@ public final class FogletEntity extends HostileEntity implements GeoEntity, Cate
             copy.setTarget(target);
             copy.setGlowing(false);
             copy.setHealth(Math.min(copy.getMaxHealth(), 8));
-            if (world.spawnEntity(copy)) {created++;copies.add(copy,copy.illusionExpiry);}
+            if (world.spawnEntity(copy)) {
+                created++;
+                copies.add(copy, copy.illusionExpiry);
+                copy.emitFog(.35, 5);
+            }
             else copy.discard();
         }
         if (created > 0) {
             triggerAnim("action", "summon_illusions");
-            world.spawnParticles(ParticleTypes.CLOUD, getX(), getY() + .8, getZ(),
-                    30, 1.1, .7, 1.1, .04);
+            emitFog(.50, 7);
         }
         return created;
     }
 
-    public boolean isIllusion() { return illusion; }
+    @Override public boolean canSpawn(net.minecraft.world.WorldAccess world, net.minecraft.entity.SpawnReason reason) {
+        // PathAwareEntity also applies HostileEntity's negative daylight preference after the spawn restriction.
+        boolean allowed = (reason == SpawnReason.NATURAL
+                && world.getBiome(getBlockPos()).isIn(com.witchersbestiary.world.FogletSpawns.SWAMPS))
+                || super.canSpawn(world, reason);
+        if (reason == SpawnReason.NATURAL && world instanceof ServerWorld server)
+            com.witchersbestiary.world.FogletSpawnProbe.record(server, getBlockPos(),
+                    allowed ? "instance-pass" : "inherited-phototaxis");
+        return allowed;
+    }
+
+    @Override public boolean canSpawn(net.minecraft.world.WorldView world) {
+        boolean allowed = super.canSpawn(world);
+        if (world instanceof ServerWorld server)
+            com.witchersbestiary.world.FogletSpawnProbe.record(server, getBlockPos(),
+                    allowed ? "entity-space-pass" : "entity-space");
+        return allowed;
+    }
+
+    public boolean isIllusion() { return dataTracker.get(ILLUSION); }
 
     public void setIllusion(boolean illusion) {
-        this.illusion = illusion;
+        dataTracker.set(ILLUSION, illusion);
         if (illusion) {
             experiencePoints = 0;
             illusionAge = 0;
@@ -203,44 +281,89 @@ public final class FogletEntity extends HostileEntity implements GeoEntity, Cate
     }
 
     @Override public void writeCustomDataToNbt(NbtCompound nbt) {
-        super.writeCustomDataToNbt(nbt);if(procedural!=null){nbt.put("WbProcedural",procedural.write());nbt.putUuid("WbProceduralHunt",huntContract);nbt.putInt("WbFogCooldown",fogCooldown);nbt.putInt("WbVanishCooldown",vanishCooldown);nbt.putInt("WbIllusionCooldown",illusionCooldown);nbt.putInt("WbVanishTicks",vanishTicks);}if(huntIllusionParent!=null)nbt.putUuid("WbIllusionContract",huntIllusionParent);nbt.putBoolean("CombatIllusion",illusion);nbt.putInt("IllusionAge",illusionAge);
+        super.writeCustomDataToNbt(nbt);if(procedural!=null){nbt.put("WbProcedural",procedural.write());nbt.putUuid("WbProceduralHunt",huntContract);nbt.putInt("WbFogCooldown",fogCooldown);nbt.putInt("WbVanishCooldown",vanishCooldown);nbt.putInt("WbIllusionCooldown",illusionCooldown);nbt.putInt("WbVanishTicks",vanishTicks);}if(huntIllusionParent!=null)nbt.putUuid("WbIllusionContract",huntIllusionParent);nbt.putBoolean("CombatIllusion",isIllusion());nbt.putInt("IllusionAge",illusionAge);
         nbt.putLong("IllusionExpiry",illusionExpiry);copies.save(nbt);
     }
     @Override public void readCustomDataFromNbt(NbtCompound nbt) {
         super.readCustomDataFromNbt(nbt);procedural=nbt.contains("WbProcedural")?com.witchersbestiary.contracts.procedural.ProceduralCombat.read(nbt.getCompound("WbProcedural")):null;huntContract=nbt.containsUuid("WbProceduralHunt")?nbt.getUuid("WbProceduralHunt"):null;huntIllusionParent=nbt.containsUuid("WbIllusionContract")?nbt.getUuid("WbIllusionContract"):null;if(procedural!=null){fogCooldown=Math.clamp(nbt.getInt("WbFogCooldown"),0,140);vanishCooldown=Math.clamp(nbt.getInt("WbVanishCooldown"),0,160);illusionCooldown=Math.clamp(nbt.getInt("WbIllusionCooldown"),0,220);vanishTicks=Math.clamp(nbt.getInt("WbVanishTicks"),0,28);}setIllusion(nbt.getBoolean("CombatIllusion"));
         illusionAge=nbt.getInt("IllusionAge");if(nbt.contains("IllusionExpiry"))illusionExpiry=nbt.getLong("IllusionExpiry");
-        if(illusion)setAiDisabled(false);copies.load(nbt);
+        if(isIllusion())setAiDisabled(false);copies.load(nbt);
     }
 
-    private void emitFog(double spread) {
-        if (getWorld() instanceof ServerWorld world)
-            world.spawnParticles(ParticleTypes.CLOUD, getX(), getY() + .7, getZ(), 24,
-                    spread, .6, spread, .025);
+    private void emitFog(double spread, int count) {
+        if (getWorld() instanceof ServerWorld world) {
+            world.spawnParticles(ParticleTypes.SMOKE, getX(), getY() + .54, getZ(), count,
+                    spread, .40, spread, .022);
+        }
+    }
+
+    private float fogAge(float partialTick) {
+        long departure = dataTracker.get(FOG_DEPARTURE);
+        return departure == Long.MIN_VALUE ? Float.POSITIVE_INFINITY
+                : Math.max(0, getWorld().getTime() - departure + partialTick);
+    }
+
+    public boolean isDissolving(float partialTick) {
+        return isAlive() && isInvisible() && fogAge(partialTick) < DEPARTURE_TICKS;
+    }
+
+    public boolean isReappearing(float partialTick) {
+        return isAlive() && !isInvisible() && fogAge(partialTick) < VANISH_TICKS + ARRIVAL_TICKS;
+    }
+
+    public Vec3d fogOrigin() {
+        var fraction = dataTracker.get(FOG_ORIGIN_FRACTION);
+        return Vec3d.of(dataTracker.get(FOG_ORIGIN)).add(fraction.x, fraction.y, fraction.z);
+    }
+
+    public float fogAlpha(float partialTick) {
+        if (isDissolving(partialTick)) return 1 - fogAge(partialTick) / DEPARTURE_TICKS;
+        if (isReappearing(partialTick))
+            return MathHelper.clamp(.18f + (fogAge(partialTick) - VANISH_TICKS) / 8, .18f, 1);
+        return 1;
     }
 
     @Override protected void dropLoot(DamageSource damageSource, boolean causedByPlayer) {
-        if (!illusion) super.dropLoot(damageSource, causedByPlayer);
+        if (!isIllusion()) super.dropLoot(damageSource, causedByPlayer);
     }
 
 
     @Override public boolean damage(DamageSource source, float amount) {
         boolean hit = super.damage(source, amount);
-        if (hit && !getWorld().isClient && isAlive() && (melee==null || melee.state()==com.witchersbestiary.combat.CombatState.IDLE || melee.state()==com.witchersbestiary.combat.CombatState.CHASE)) triggerAnim("action", "hurt");
+        if (hit && !getWorld().isClient && isAlive() && vanishTicks == 0
+                && (melee == null || !melee.isSwinging())) triggerAnim("action", "hurt");
         return hit;
+    }
+
+    @Override public void onDeath(DamageSource source) {
+        if (!getWorld().isClient) stopTriggeredAnim("action", null);
+        super.onDeath(source);
     }
 
     @Override public MonsterCategory getMonsterCategory() { return MonsterCategory.NECROPHAGE; }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
 
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "movement", 4, state -> {
-            if (getHealth() <= 0) return state.setAndContinue(DEATH);
+        controllers.add(new AnimationController<>(this, "movement", 3, state -> {
+            if (!isAlive()) {
+                state.getController().transitionLength(0);
+                return state.setAndContinue(DEATH);
+            }
+            if (isInvisible() && fogAge(0) < VANISH_TICKS) {
+                state.getController().transitionLength(0);
+                return state.setAndContinue(VANISH);
+            }
+            if (isReappearing(state.getPartialTick())) {
+                state.getController().transitionLength(0);
+                return state.setAndContinue(APPEAR);
+            }
+            state.getController().transitionLength(3);
             if (!state.isMoving()) return state.setAndContinue(IDLE);
-            return state.setAndContinue(getVelocity().horizontalLengthSquared() > .035 ? RUN : WALK);
+            return state.setAndContinue(dataTracker.get(CHASING) ? RUN : WALK);
         }));
         AnimationController<FogletEntity> action = new AnimationController<>(this, "action", 0,
                 state -> PlayState.STOP);
-        for (String name : new String[]{"attack", "vanish", "appear", "summon_illusions", "hurt"})
+        for (String name : new String[]{"attack", "attack_rake", "summon_illusions", "hurt"})
             action.triggerableAnim(name, RawAnimation.begin().thenPlay("animation.foglet." + name));
         controllers.add(action);
     }

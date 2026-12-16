@@ -3,8 +3,8 @@
   "display": {
     "gui": {
       "rotation": [
-        25,
-        215,
+        20,
+        210,
         0
       ],
       "translation": [
@@ -13,26 +13,21 @@
         0
       ],
       "scale": [
-        0.68,
-        0.68,
-        0.68
+        0.76,
+        0.76,
+        0.76
       ]
     },
     "ground": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
       "translation": [
         0,
         2,
         0
       ],
       "scale": [
-        0.4,
-        0.4,
-        0.4
+        0.34,
+        0.34,
+        0.34
       ]
     },
     "fixed": {
@@ -41,84 +36,66 @@
         180,
         0
       ],
-      "translation": [
-        0,
-        0,
-        0
-      ],
       "scale": [
-        0.7,
-        0.7,
-        0.7
+        0.69,
+        0.69,
+        0.69
       ]
     },
     "thirdperson_righthand": {
       "rotation": [
-        0,
-        -90,
+        68,
+        138,
         0
       ],
       "translation": [
         0,
-        1,
-        0
+        2.4,
+        1
       ],
       "scale": [
-        0.32,
-        0.32,
-        0.32
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        0
-      ],
-      "translation": [
-        0,
-        1,
-        0
-      ],
-      "scale": [
-        0.32,
-        0.32,
-        0.32
+        0.41,
+        0.41,
+        0.41
       ]
     },
     "firstperson_righthand": {
       "rotation": [
-        5,
-        135,
+        0,
+        207,
         0
       ],
-      "translation": [
-        -1.5,
-        3,
-        -1
-      ],
       "scale": [
-        0.48,
-        0.48,
-        0.48
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        5,
-        -135,
-        0
-      ],
-      "translation": [
-        1.5,
-        3,
-        -1
-      ],
-      "scale": [
-        0.48,
-        0.48,
-        0.48
+        0.52,
+        0.52,
+        0.52
       ]
     }
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "witchersbestiary:nekker_skull": 0.25
+      },
+      "model": "witchersbestiary:item/nekker_head_horned"
+    },
+    {
+      "predicate": {
+        "witchersbestiary:nekker_skull": 0.5
+      },
+      "model": "witchersbestiary:item/nekker_head_long"
+    },
+    {
+      "predicate": {
+        "witchersbestiary:nekker_skull": 0.75
+      },
+      "model": "witchersbestiary:item/nekker_head_broken"
+    },
+    {
+      "predicate": {
+        "witchersbestiary:nekker_skull": 1.0
+      },
+      "model": "witchersbestiary:item/nekker_head_heavy"
+    }
+  ]
 }

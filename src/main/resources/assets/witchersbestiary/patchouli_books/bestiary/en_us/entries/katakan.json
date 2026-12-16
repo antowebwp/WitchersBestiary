@@ -17,17 +17,17 @@
     {
       "type": "patchouli:text",
       "title": "Claws and bite",
-      "text": "Claws strike twice for 8. Bite deals 10 and heals 4 only on a successful hit. Charge prepares for half a second and stops at walls."
+      "text": "Claws deal 8 damage per contact in a quick swipe or two-strike combo. A bite deals 10 damage and heals 4 HP on contact. The Katakan follows with a ground rush that stops at obstacles."
     },
     {
       "type": "patchouli:text",
       "title": "Bat form",
-      "text": "Below 32 HP it uses a controlled bat form once in its lifetime, for up to 8 seconds. The bat has 8 HP and flees within 8 blocks; the original entity persists."
+      "text": "The Katakan can escape in bat form up to three times, below 55, 35, and 19 percent health. The bat has 8 HP and stays near the point of transformation for up to five seconds."
     },
     {
       "type": "patchouli:text",
       "title": "Stop its healing",
-      "text": "During flight it heals 1 HP per second, up to 8 before returning. Kill the bat to stop healing and stun the returned Katakan for 12 ticks."
+      "text": "If the bat survives, the Katakan recovers 10 percent of its maximum health on return. Destroy the bat or use Moon Dust to interrupt the recovery."
     },
     {
       "type": "patchouli:text",
@@ -48,6 +48,11 @@
       "type": "patchouli:text",
       "title": "Unique equipment",
       "text": "See $(l:hunter_equipment)Hunter Equipment$(/l) for the hammer and vampire fangs."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Contract clues",
+      "text": "Drained prey and clean punctures give away a feeding site."
     }
   ]
 }

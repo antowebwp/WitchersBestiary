@@ -1,0 +1,31 @@
+{
+  "name": "Школа Медведя",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:bear_silver_sword",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Сокрушитель$()$(br)Клинок на 8 с запасает 40% фактически поглощённого Квеном урона, до 6 ед. Следующее попадание высвобождает этот запас дополнительным уроном, отбрасыванием и ударной волной в радиусе 2,25 блока."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Мастерская броня, 4 части$()$(br)Удар чудовища от 8 ед. или разрушение Квена дают 12% защиты от чудовищ на 3 с. Перерыв 10 с.$(br)Связанный навык — Несокрушимость."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:bear_steel_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:bear_silver_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:bear_enhanced_template"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:bear_mastercrafted_template"
+    }
+  ]
+}

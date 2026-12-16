@@ -8,12 +8,7 @@
   "reward": {
     "experience": 60,
     "emeralds": 4,
-    "items": [
-      {
-        "item": "witchersbestiary:ghoul_claw",
-        "count": 1
-      }
-    ]
+    "items": []
   },
   "eligibility": {
     "minimum_level": 0

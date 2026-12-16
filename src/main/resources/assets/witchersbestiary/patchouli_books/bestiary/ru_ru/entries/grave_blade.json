@@ -1,0 +1,34 @@
+{
+  "name": "Могильный клинок",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:grave_blade",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "witchersbestiary:grave_blade",
+      "title": "Могильный клинок"
+    },
+    {
+      "type": "witchersbestiary:weapon_balance",
+      "id": "grave_blade",
+      "profile": "GRAVE",
+      "bomb": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Возьмите «Могильный клинок» в основную руку и нажмите $(k:key.witchersbestiary.legendary_ability). Призрак следует за вами до 30 секунд. Сначала он защищает вас, затем помогает против вашей цели или атакует ближайших врагов. В бою он держится в пределах 18 блоков от вас. Сюжетных противников нужно поражать своими атаками. У призрака 30 ОЗ и 7 базового урона."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Призрак обходит игроков и защищённых союзников. После призыва до следующего применения проходит 90 секунд."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:grave_blade"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "В наковальне положите ведьмачий меч в первый слот, алмазный или незеритовый меч во второй. Проверьте результат. При получении меч-источник расходуется. Зачарованные книги по-прежнему работают."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Companion care",
+  "category": "witchersbestiary:hunter_guide",
+  "icon": "minecraft:golden_carrot",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tame a Nekker with raw meat. After a nonlethal victory a Rock Troll accepts you with sneak-use. Both heal from raw meat (+4 HP) or cooked meat (+6 HP). Use an empty hand for orders, and sneak-use for the Nekker inventory."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Tame a unicorn with a golden apple or golden carrot. Carrots and apples heal 4 HP, golden carrots 6, and golden apples 8. Equip a saddle to ride. A recovering unicorn cannot be fed."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Tame an exhausted Infernal Basilisk with a Molten Heart. Raw or cooked meat heals 4 or 6 HP, blaze powder 8 and blaze rods 12. Only the owner can feed; food is spent only on successful healing. Use an empty hand to mount."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Riding raises speed over 25 levels. Unicorns start at different speeds and all reach 22 blocks per second on level ground at maximum rank. Sneak-use with an empty hand to see the level and ridden distance in chat."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Equip a saddle and use an empty hand to ride. Sneak-use with an empty hand cycles Follow, Wait, and Guard. Wait keeps the unicorn in place. Guard keeps it near the selected spot."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "witchersbestiary:unicorn_whistle",
+      "text": "Sneak-use this whistle on your own unicorn to bind it. Use it in the same dimension to call the unicorn with a 15-second cooldown. The unicorn keeps its order. A call moves its guard spot with it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Wild unicorns are solitary and rare. Look on well-lit grassy ground in plains, flower meadows and suitable forests, including lavender fields and mystical groves in Biomes O’ Plenty."
+    }
+  ]
+}

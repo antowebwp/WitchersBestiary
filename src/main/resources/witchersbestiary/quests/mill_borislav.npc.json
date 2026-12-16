@@ -1,0 +1,21 @@
+{
+  "id": "witchersbestiary:mill_borislav",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_mill_borislav",
+  "name": {
+    "key": "quest.witchersbestiary.mill.npc.borislav",
+    "fallback": "Борислав"
+  },
+  "quest": "witchersbestiary:blood_at_old_mill",
+  "appearance": {
+    "body": "male",
+    "face": "male_01",
+    "hair": "short_gray",
+    "outfit": "peasant",
+    "accessories": []
+  },
+  "line": {
+    "key": "quest.witchersbestiary.mill.greeting.borislav",
+    "fallback": "Он должен был вернуться засветло."
+  }
+}

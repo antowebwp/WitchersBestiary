@@ -1,0 +1,27 @@
+{
+  "name": "Dragon’s Dream",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:dragons_dream",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/dragons_dream.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The cloud lasts eight seconds. Ignite it with Igni for an instant blast and three seconds of burning. Radius uses the gas thrower’s Manticore skills."
+    },
+    {
+      "type": "witchersbestiary:weapon_balance",
+      "id": "dragons_dream",
+      "profile": "DRAGONS_DREAM",
+      "bomb": true
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/dragons_dream"
+    }
+  ]
+}

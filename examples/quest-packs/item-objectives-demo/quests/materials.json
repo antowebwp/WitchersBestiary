@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "id": "qe11_demo:materials",
+  "type": "PERSONAL",
+  "title": {
+    "key": "quest.qe11_demo.materials.title",
+    "fallback": "Item test: materials"
+  },
+  "description": {
+    "key": "quest.qe11_demo.materials.description",
+    "fallback": "A technical Quest Pack example."
+  },
+  "npc": {
+    "entity": "minecraft:villager",
+    "tag": "materials"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "qe11_demo:materials"
+  },
+  "repeatable": false,
+  "start": "show_tag",
+  "dialogueLoops": true,
+  "village": {
+    "roles": [
+      {
+        "npc": "qe11_demo:materials_tester"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "show_tag",
+      "line": {
+        "key": "quest.qe11_demo.materials.show_tag",
+        "fallback": "Show a log to receive a sample compass."
+      },
+      "items": [
+        {
+          "tag": "minecraft:logs",
+          "count": 1,
+          "label": {
+            "key": "quest.qe11_demo.materials.logs",
+            "fallback": "Any log"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "key": "quest.qe11_demo.materials.show_log",
+            "fallback": "Show the log"
+          },
+          "itemStatus": "COMPLETE",
+          "next": "collect",
+          "grantItems": [
+            {
+              "type": "item",
+              "item": "minecraft:compass",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "speaker": "qe11_demo:materials_tester"
+    },
+    {
+      "id": "collect",
+      "line": {
+        "key": "quest.qe11_demo.materials.collect",
+        "fallback": "Collect the items shown below."
+      },
+      "hud": {
+        "key": "quest.qe11_demo.materials.goal",
+        "fallback": "Bring the test materials"
+      },
+      "items": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 2
+        },
+        {
+          "item": "minecraft:coal",
+          "count": 3
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "key": "quest.qe11_demo.materials.none",
+            "fallback": "Come back with supplies"
+          },
+          "itemStatus": "NONE",
+          "next": "collect",
+          "close": true
+        },
+        {
+          "label": {
+            "key": "quest.qe11_demo.materials.partial",
+            "fallback": "Come back with the rest"
+          },
+          "itemStatus": "PARTIAL",
+          "next": "collect",
+          "close": true
+        },
+        {
+          "label": {
+            "key": "quest.qe11_demo.materials.show",
+            "fallback": "Show the full set"
+          },
+          "itemStatus": "COMPLETE",
+          "next": "confirm"
+        }
+      ],
+      "speaker": "qe11_demo:materials_tester"
+    },
+    {
+      "id": "confirm",
+      "line": {
+        "key": "quest.qe11_demo.materials.confirm",
+        "fallback": "Confirm to hand over the complete set."
+      },
+      "hud": {
+        "key": "quest.qe11_demo.materials.handover",
+        "fallback": "Hand in the test materials"
+      },
+      "items": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 2
+        },
+        {
+          "item": "minecraft:coal",
+          "count": 3
+        },
+        {
+          "item": "minecraft:copper_ingot",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "key": "quest.qe11_demo.materials.yes",
+            "fallback": "Hand over the full set"
+          },
+          "transferItems": true,
+          "presentation": {
+            "type": "important_choice"
+          },
+          "ending": {
+            "id": "done",
+            "text": {
+              "key": "quest.qe11_demo.materials.done",
+              "fallback": "Test completed."
+            },
+            "summary": {
+              "key": "quest.qe11_demo.materials.summary",
+              "fallback": "Completed the item objective test."
+            },
+            "crowns": 35,
+            "failed": false,
+            "rewards": [
+              {
+                "type": "item",
+                "item": "minecraft:iron_ingot",
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "label": {
+            "key": "quest.qe11_demo.materials.back",
+            "fallback": "Back"
+          },
+          "next": "collect",
+          "presentation": {
+            "type": "back"
+          }
+        }
+      ],
+      "speaker": "qe11_demo:materials_tester"
+    }
+  ]
+}

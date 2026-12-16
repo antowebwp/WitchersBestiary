@@ -1,0 +1,6 @@
+{
+  "parent": "witchersbestiary:item/wolf_steel_sword_geometry",
+  "textures": {
+    "rune": "witchersbestiary:item/school_rune_5"
+  }
+}

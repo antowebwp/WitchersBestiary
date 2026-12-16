@@ -2,6 +2,8 @@ package com.witchersbestiary.entity.ai;
 
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.ai.pathing.Path;
+import java.util.HashSet;
 import net.minecraft.util.math.*;
 
 /** Server combat geometry and bounded motion. Pathfinding remains responsible for long routes. */
@@ -9,6 +11,8 @@ public final class CombatMotion {
  private LivingEntity tracked;
  private Vec3d previous=Vec3d.ZERO, velocity=Vec3d.ZERO;
  private int sampleAge=-1;
+ private BlockPos routeGoal, failedFrom, fallbackEndpoint;
+ private int routeRetry;
  public void sample(MobEntity mob, LivingEntity target) {
   if(target==null){tracked=null;velocity=Vec3d.ZERO;return;}
   if(sampleAge==mob.age)return;
@@ -21,6 +25,52 @@ public final class CombatMotion {
   Vec3d offset=velocity.multiply(ticks);
   if(offset.lengthSquared()>cap*cap)offset=offset.normalize().multiply(cap);
   return target.getPos().add(offset);
+ }
+ /** Keep a usable vanilla route and retry failed endpoints only after a bounded delay or a position change. */
+ public void pursue(MobEntity mob, LivingEntity target, double speed) {
+  var navigation=mob.getNavigation();
+  BlockPos goal=target.getBlockPos();
+  BlockPos from=mob.getBlockPos();
+  if(goal.equals(routeGoal)){
+   if(!navigation.isIdle())return;
+   if(from.equals(failedFrom)&&mob.age<routeRetry)return;
+  } else {
+   failedFrom=null;
+   fallbackEndpoint=null;
+  }
+  routeGoal=goal;
+  Path direct=navigation.findPathTo(target,0);
+  if(direct!=null&&direct.reachesTarget()&&navigation.startMovingAlong(direct,speed))return;
+  if(!mob.isTouchingWater()){
+   var alternatives=new HashSet<BlockPos>();
+   for(var side:Direction.Type.HORIZONTAL)for(int height=-1;height<=1;height++){
+    var at=goal.offset(side,2).up(height);
+    if(mob.getWorld().isChunkLoaded(at)&&navigation.isValidPosition(at))alternatives.add(at);
+   }
+   Path detour=alternatives.isEmpty()?null:navigation.findPathTo(alternatives,0);
+   if(detour!=null&&detour.reachesTarget()&&followPartial(mob,detour,from,goal,speed))return;
+  }
+  if(direct!=null&&followPartial(mob,direct,from,goal,speed))return;
+  failedFrom=from;
+  routeRetry=mob.age+16;
+ }
+ private boolean followPartial(MobEntity mob, Path path, BlockPos from, BlockPos goal, double speed) {
+  var end=path.getEnd();
+  if(end==null)return false;
+  var endpoint=end.getBlockPos();
+  double tolerance=Math.max(1,mob.getWidth()*.5);
+  if(endpoint.getSquaredDistance(goal)>=from.getSquaredDistance(goal)
+          || endpoint.equals(fallbackEndpoint)&&endpoint.getSquaredDistance(from)<=tolerance*tolerance)
+   return false;
+  if(!mob.getNavigation().startMovingAlong(path,speed))return false;
+  fallbackEndpoint=endpoint;
+  return true;
+ }
+ public void resetRoute() {
+  routeGoal=null;
+  failedFrom=null;
+  fallbackEndpoint=null;
+  routeRetry=0;
  }
  public boolean retreatingFrom(MobEntity mob) {return tracked!=null&&velocity.dotProduct(tracked.getPos().subtract(mob.getPos()).multiply(1,0,1).normalize())>.045;}
  public static Vec3d face(MobEntity mob, Vec3d point, float maxDegrees) {
@@ -78,6 +128,16 @@ public final class CombatMotion {
   // No teleport, vertical impulse or forced jump: Entity.move resolves the real step.
   mob.setVelocity(step.x,mob.getVelocity().y,step.z);mob.velocityModified=true;return true;
  }
+ /** Test a swept, airborne segment without changing velocity. */
+ public static boolean safeClearance(MobEntity mob, Vec3d step) {
+  int samples = Math.max(1, (int)Math.ceil(step.length() / .4));
+  for (int i = 1; i <= samples; i++) {
+   Box box = mob.getBoundingBox().offset(step.multiply((double)i / samples));
+   if (!loaded(mob,box) || mob.getWorld().getBlockCollisions(mob,box).iterator().hasNext() || mob.getWorld().containsFluid(box)) return false;
+  }
+  return true;
+ }
+
  private static boolean centreSupported(MobEntity mob,Box box){
   double x=(box.minX+box.maxX)*.5,z=(box.minZ+box.maxZ)*.5;
   return mob.getWorld().getBlockCollisions(mob,new Box(x-.01,box.minY-.05,z-.01,x+.01,box.minY,z+.01)).iterator().hasNext();

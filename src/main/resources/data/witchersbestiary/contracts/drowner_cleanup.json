@@ -8,12 +8,7 @@
   "reward": {
     "experience": 30,
     "emeralds": 2,
-    "items": [
-      {
-        "item": "witchersbestiary:drowner_essence",
-        "count": 1
-      }
-    ]
+    "items": []
   },
   "eligibility": {
     "minimum_level": 0

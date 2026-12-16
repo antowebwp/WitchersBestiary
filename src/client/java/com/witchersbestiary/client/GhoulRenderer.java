@@ -9,4 +9,10 @@ public final class GhoulRenderer extends GeoEntityRenderer<GhoulEntity> {
         super(context, new GhoulModel());
         shadowRadius = .42f;
     }
+
+    @Override
+    protected float getDeathMaxRotation(GhoulEntity entity) {
+        // The rig's death animation already rolls the body onto its side.
+        return 0;
+    }
 }

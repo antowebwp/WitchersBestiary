@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "witchersbestiary:wolf_enhanced_template"
+  },
+  "base": {
+    "item": "witchersbestiary:wolf_chestplate"
+  },
+  "addition": {
+    "item": "witchersbestiary:drowner_claw"
+  },
+  "result": {
+    "id": "witchersbestiary:wolf_enhanced_chestplate"
+  }
+}

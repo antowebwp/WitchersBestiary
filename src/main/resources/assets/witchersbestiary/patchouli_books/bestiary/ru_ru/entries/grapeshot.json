@@ -1,0 +1,27 @@
+{
+  "name": "Картечь",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:grapeshot",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/grapeshot.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Осколки при ударе поражают видимых противников в пределах 2,5 блока. Навыки Мантикоры увеличивают радиус до 0,5 блока."
+    },
+    {
+      "type": "witchersbestiary:weapon_balance",
+      "id": "grapeshot",
+      "profile": "GRAPESHOT",
+      "bomb": true
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/grapeshot"
+    }
+  ]
+}

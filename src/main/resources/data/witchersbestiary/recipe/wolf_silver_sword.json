@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "witchersbestiary:silver_witcher_sword"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "witchersbestiary:gravebound_steel_fragment"
+    }
+  ],
+  "result": {
+    "id": "witchersbestiary:wolf_silver_sword"
+  }
+}

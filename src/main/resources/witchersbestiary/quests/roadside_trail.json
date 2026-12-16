@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "id": "witchersbestiary:roadside_trail",
+  "type": "PERSONAL",
+  "title": {
+    "key": "quest.witchersbestiary.route.title",
+    "fallback": "The Roadside Trail"
+  },
+  "description": {
+    "key": "quest.witchersbestiary.route.description",
+    "fallback": "Follow the trail from the camp to the ruined chapel, then report back to me."
+  },
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_roadside_guide"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "witchersbestiary:roadside_trail"
+  },
+  "repeatable": true,
+  "start": "camp",
+  "locations": [
+    {
+      "id": "village",
+      "name": {
+        "key": "quest.witchersbestiary.route.village",
+        "fallback": "Village"
+      },
+      "mode": "EXISTING",
+      "points": [
+        {
+          "id": "giver",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "id": "camp",
+      "name": {
+        "key": "quest.witchersbestiary.route.camp",
+        "fallback": "Abandoned camp"
+      },
+      "mode": "GENERATED",
+      "structure": "witchersbestiary:qe06a/abandoned_camp",
+      "from": "village",
+      "distance": {
+        "min": 200,
+        "max": 350
+      },
+      "points": [
+        {
+          "id": "blood",
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      ]
+    },
+    {
+      "id": "chapel",
+      "name": {
+        "key": "quest.witchersbestiary.route.chapel",
+        "fallback": "Ruined chapel"
+      },
+      "mode": "GENERATED",
+      "structure": "witchersbestiary:qe06a/ruined_chapel",
+      "from": "camp",
+      "distance": {
+        "min": 350,
+        "max": 600
+      },
+      "points": [
+        {
+          "id": "document",
+          "x": 3,
+          "y": 1,
+          "z": 2
+        },
+        {
+          "id": "enemy",
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "camp",
+      "line": {
+        "key": "quest.witchersbestiary.route.camp_line",
+        "fallback": "Look for traces in the abandoned camp."
+      },
+      "checkpoint": true,
+      "autoAdvance": true,
+      "navigation": {
+        "site": {
+          "location": "camp",
+          "point": "blood"
+        },
+        "distance": true
+      },
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "label": {
+            "key": "quest.witchersbestiary.route.clue",
+            "fallback": "Examine the blood at the camp"
+          },
+          "count": 1,
+          "target": "witchersbestiary:route_blood",
+          "site": {
+            "location": "camp",
+            "point": "blood",
+            "block": "minecraft:red_wool"
+          },
+          "visual": "BLOOD",
+          "feedback": {
+            "key": "quest.witchersbestiary.route.clue_feedback",
+            "fallback": "The blood trail leads to a ruined chapel."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "label": "Continue",
+          "next": "document"
+        }
+      ]
+    },
+    {
+      "id": "document",
+      "line": {
+        "key": "quest.witchersbestiary.route.document_line",
+        "fallback": "Look for the missing traveller's note."
+      },
+      "checkpoint": true,
+      "autoAdvance": true,
+      "navigation": {
+        "site": {
+          "location": "chapel",
+          "point": "document"
+        },
+        "distance": true
+      },
+      "objectives": [
+        {
+          "type": "read_document",
+          "label": {
+            "key": "quest.witchersbestiary.route.note",
+            "fallback": "Read the traveller's note"
+          },
+          "count": 1,
+          "target": "witchersbestiary:route_note",
+          "site": {
+            "location": "chapel",
+            "point": "document",
+            "block": "minecraft:chiseled_stone_bricks"
+          },
+          "document": {
+            "title": "Traveller's note",
+            "text": "I heard a groan in the ruins. If I don't return, warn the village.",
+            "translations": {
+              "ru_ru": {
+                "title": "Записка путника",
+                "text": "В развалинах кто-то стонет. Если я не вернусь, предупредите деревню."
+              }
+            }
+          }
+        }
+      ],
+      "choices": [
+        {
+          "label": "Continue",
+          "next": "battle"
+        }
+      ]
+    },
+    {
+      "id": "battle",
+      "line": {
+        "key": "quest.witchersbestiary.route.battle_line",
+        "fallback": "Something moves in the ruins."
+      },
+      "autoAdvance": true,
+      "navigation": {
+        "site": {
+          "location": "chapel",
+          "point": "enemy"
+        },
+        "distance": true
+      },
+      "objectives": [
+        {
+          "type": "kill",
+          "label": {
+            "key": "quest.witchersbestiary.route.enemy",
+            "fallback": "Defeat the undead in the chapel"
+          },
+          "count": 1,
+          "entity": "minecraft:zombie",
+          "targetTag": "guard",
+          "instanceBound": true
+        }
+      ],
+      "onEnter": [
+        {
+          "type": "spawn_enemy",
+          "tag": "guard",
+          "entity": "minecraft:zombie",
+          "site": {
+            "location": "chapel",
+            "point": "enemy"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "label": "Continue",
+          "next": "return"
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "line": {
+        "key": "quest.witchersbestiary.route.return_line",
+        "fallback": "The road is safe again. Thank you."
+      },
+      "checkpoint": true,
+      "navigation": {
+        "site": {
+          "location": "village",
+          "point": "giver"
+        },
+        "distance": true
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.route.return",
+        "fallback": "Return to the village guide"
+      },
+      "speakerSite": {
+        "site": {
+          "location": "village",
+          "point": "giver"
+        }
+      },
+      "choices": [
+        {
+          "label": {
+            "key": "quest.witchersbestiary.route.report",
+            "fallback": "Report what happened"
+          },
+          "ending": {
+            "id": "reported",
+            "text": {
+              "key": "quest.witchersbestiary.route.ending",
+              "fallback": "The village knows what happened at the chapel."
+            },
+            "crowns": 4,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ]
+}

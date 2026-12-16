@@ -4,15 +4,28 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "LivingEntityMixin",
+    "BloodAuraPlayerMixin",
     "BasiliskLavaContactMixin",
     "ItemStackOilTooltipMixin",
     "SpawnRestrictionAccessor",
+    "FogletSpawnProbeMixin",
     "RootPlayerMovementMixin",
+    "TrollDismountOnLogout",
     "MonsterAiMixin",
+    "BombCloudMixin",
     "ProgressiveHealthAttributeMixin",
     "VillageNoticeBoardMixin",
     "CrownPickupMixin",
-    "SwordAttackMixin"
+    "ItemPickupOwner",
+    "SwordAttackMixin",
+    "EquipmentAnvilMixin",
+    "QuestPlayerSave",
+    "QuestEntitySave",
+    "QuestDamageMixin",
+    "QuestVillagerConversation",
+    "QuestChunkFuture",
+    "QuestSiteExplosion",
+    "QuestSitePiston"
   ],
   "injectors": {
     "defaultRequire": 1

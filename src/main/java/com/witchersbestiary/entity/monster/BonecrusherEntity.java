@@ -65,7 +65,7 @@ public final class BonecrusherEntity extends HostileEntity implements Categorize
             getNavigation().stop();actionTick++;setVelocity(0,getVelocity().y,0);
             int windup=isEnraged()?11:14,heavyWindup=isEnraged()?20:24;
             switch(action){
-                case CLUB_SWING->{if(target!=null&&actionTick<windup-4)attackDirection=CombatMotion.face(this,target.getPos(),9);if(!contact&&actionTick>=windup&&actionTick<=windup+2&&target!=null&&target.getPos().subtract(getPos()).multiply(1,0,1).normalize().dotProduct(attackDirection)>.25)contact=hit(target,(float)getAttributeValue(EntityAttributes.GENERIC_ATTACK_DAMAGE),3.7,.6);if(actionTick>=windup+14)recover(false);}
+                case CLUB_SWING->{if(target!=null&&actionTick<windup-4)attackDirection=CombatMotion.face(this,target.getPos(),9);if(!contact&&actionTick>=windup&&actionTick<=windup+2&&target!=null&&target.getPos().subtract(getPos()).multiply(1,0,1).normalize().dotProduct(attackDirection)>.25)contact=hit(target,(float)getAttributeValue(EntityAttributes.GENERIC_ATTACK_DAMAGE),3.7,.6);if(actionTick>=28){recover(false);attackCooldown=0;}}
                 case OVERHEAD_SMASH,GROUND_SLAM->{
                     if(actionTick==heavyWindup){
                         var floor=getBlockPos().down();world.spawnParticles(new BlockStateParticleEffect(ParticleTypes.BLOCK,world.getBlockState(floor)),getX(),getY()+.1,getZ(),50,2,.15,2,.1);playSound(SoundEvents.ENTITY_GENERIC_EXPLODE.value(),.7f,.6f);
@@ -93,7 +93,7 @@ public final class BonecrusherEntity extends HostileEntity implements Categorize
         if(target==null||!target.isAlive())return;
         getLookControl().lookAt(target,30,30);CombatMotion.face(this,target.getPos(),9);
         double distance=squaredDistanceTo(target);
-        if(distance>14){if(beginCharge())return;if(age%6==0)getNavigation().startMovingTo(target,ModConfig.speed(1));}
+        if(distance>14||attackCooldown>0&&distance>9){if(beginCharge())return;if(age%6==0)getNavigation().startMovingTo(target,ModConfig.speed(1));}
         else if(canSee(target)&&Math.abs(target.getY()-getY())<=3){getNavigation().stop();if(attackCooldown==0){if(!beginHeavyAttack())start(Action.CLUB_SWING);}}
         else if(age%6==0)getNavigation().startMovingTo(target,ModConfig.speed(1));
     }

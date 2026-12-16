@@ -1,0 +1,15 @@
+{
+  "id": "qe07:herbalist",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_qe07_herbalist",
+  "name": "Mila",
+  "line": "Safe travels.",
+  "appearance": {
+    "face": "female_03",
+    "hair": "bun_copper_01",
+    "outfit": "herbalist_03",
+    "accessories": [
+      "spectacles"
+    ]
+  }
+}

@@ -1,0 +1,1802 @@
+{
+  "cat_1": {
+    "title": {
+      "translate": "school.tree.cat_1"
+    },
+    "description": {
+      "translate": "school.tree.cat_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_2": {
+    "title": {
+      "translate": "school.tree.cat_2"
+    },
+    "description": {
+      "translate": "school.tree.cat_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_steel_sword"
+      }
+    }
+  },
+  "cat_3": {
+    "title": {
+      "translate": "school.tree.cat_3"
+    },
+    "description": {
+      "translate": "school.tree.cat_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_silver_sword"
+      }
+    }
+  },
+  "bear_1": {
+    "title": {
+      "translate": "school.tree.bear_1"
+    },
+    "description": {
+      "translate": "school.tree.bear_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_2": {
+    "title": {
+      "translate": "school.tree.bear_2"
+    },
+    "description": {
+      "translate": "school.tree.bear_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_steel_sword"
+      }
+    }
+  },
+  "bear_3": {
+    "title": {
+      "translate": "school.tree.bear_3"
+    },
+    "description": {
+      "translate": "school.tree.bear_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_silver_sword"
+      }
+    }
+  },
+  "griffin_1": {
+    "title": {
+      "translate": "school.tree.griffin_1"
+    },
+    "description": {
+      "translate": "school.tree.griffin_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_2": {
+    "title": {
+      "translate": "school.tree.griffin_2"
+    },
+    "description": {
+      "translate": "school.tree.griffin_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_steel_sword"
+      }
+    }
+  },
+  "griffin_3": {
+    "title": {
+      "translate": "school.tree.griffin_3"
+    },
+    "description": {
+      "translate": "school.tree.griffin_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_silver_sword"
+      }
+    }
+  },
+  "wolf_1": {
+    "title": {
+      "translate": "school.tree.wolf_1"
+    },
+    "description": {
+      "translate": "school.tree.wolf_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_2": {
+    "title": {
+      "translate": "school.tree.wolf_2"
+    },
+    "description": {
+      "translate": "school.tree.wolf_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_steel_sword"
+      }
+    }
+  },
+  "wolf_3": {
+    "title": {
+      "translate": "school.tree.wolf_3"
+    },
+    "description": {
+      "translate": "school.tree.wolf_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_silver_sword"
+      }
+    }
+  },
+  "viper_1": {
+    "title": {
+      "translate": "school.tree.viper_1"
+    },
+    "description": {
+      "translate": "school.tree.viper_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_2": {
+    "title": {
+      "translate": "school.tree.viper_2"
+    },
+    "description": {
+      "translate": "school.tree.viper_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_steel_sword"
+      }
+    }
+  },
+  "viper_3": {
+    "title": {
+      "translate": "school.tree.viper_3"
+    },
+    "description": {
+      "translate": "school.tree.viper_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_silver_sword"
+      }
+    }
+  },
+  "manticore_1": {
+    "title": {
+      "translate": "school.tree.manticore_1"
+    },
+    "description": {
+      "translate": "school.tree.manticore_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_2": {
+    "title": {
+      "translate": "school.tree.manticore_2"
+    },
+    "description": {
+      "translate": "school.tree.manticore_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_steel_sword"
+      }
+    }
+  },
+  "manticore_3": {
+    "title": {
+      "translate": "school.tree.manticore_3"
+    },
+    "description": {
+      "translate": "school.tree.manticore_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_silver_sword"
+      }
+    }
+  },
+  "wolf_track1_1": {
+    "title": {
+      "translate": "school.tree.wolf_track1_1"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track1_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track1_2": {
+    "title": {
+      "translate": "school.tree.wolf_track1_2"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track1_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track1_3": {
+    "title": {
+      "translate": "school.tree.wolf_track1_3"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track1_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track1_4": {
+    "title": {
+      "translate": "school.tree.wolf_track1_4"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track1_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track1_5": {
+    "title": {
+      "translate": "school.tree.wolf_track1_5"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track1_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track2_1": {
+    "title": {
+      "translate": "school.tree.wolf_track2_1"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track2_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track2_2": {
+    "title": {
+      "translate": "school.tree.wolf_track2_2"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track2_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track2_3": {
+    "title": {
+      "translate": "school.tree.wolf_track2_3"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track2_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track2_4": {
+    "title": {
+      "translate": "school.tree.wolf_track2_4"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track2_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track2_5": {
+    "title": {
+      "translate": "school.tree.wolf_track2_5"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track2_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track3_1": {
+    "title": {
+      "translate": "school.tree.wolf_track3_1"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track3_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track3_2": {
+    "title": {
+      "translate": "school.tree.wolf_track3_2"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track3_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track3_3": {
+    "title": {
+      "translate": "school.tree.wolf_track3_3"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track3_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track3_4": {
+    "title": {
+      "translate": "school.tree.wolf_track3_4"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track3_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_track3_5": {
+    "title": {
+      "translate": "school.tree.wolf_track3_5"
+    },
+    "description": {
+      "translate": "school.tree.wolf_track3_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_helmet"
+      }
+    }
+  },
+  "wolf_expert": {
+    "title": {
+      "translate": "school.tree.wolf_expert"
+    },
+    "description": {
+      "translate": "school.tree.wolf_expert.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_steel_sword"
+      }
+    }
+  },
+  "wolf_master": {
+    "title": {
+      "translate": "school.tree.wolf_master"
+    },
+    "description": {
+      "translate": "school.tree.wolf_master.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:wolf_silver_sword"
+      }
+    }
+  },
+  "cat_track1_1": {
+    "title": {
+      "translate": "school.tree.cat_track1_1"
+    },
+    "description": {
+      "translate": "school.tree.cat_track1_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track1_2": {
+    "title": {
+      "translate": "school.tree.cat_track1_2"
+    },
+    "description": {
+      "translate": "school.tree.cat_track1_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track1_3": {
+    "title": {
+      "translate": "school.tree.cat_track1_3"
+    },
+    "description": {
+      "translate": "school.tree.cat_track1_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track1_4": {
+    "title": {
+      "translate": "school.tree.cat_track1_4"
+    },
+    "description": {
+      "translate": "school.tree.cat_track1_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track1_5": {
+    "title": {
+      "translate": "school.tree.cat_track1_5"
+    },
+    "description": {
+      "translate": "school.tree.cat_track1_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track2_1": {
+    "title": {
+      "translate": "school.tree.cat_track2_1"
+    },
+    "description": {
+      "translate": "school.tree.cat_track2_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track2_2": {
+    "title": {
+      "translate": "school.tree.cat_track2_2"
+    },
+    "description": {
+      "translate": "school.tree.cat_track2_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track2_3": {
+    "title": {
+      "translate": "school.tree.cat_track2_3"
+    },
+    "description": {
+      "translate": "school.tree.cat_track2_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track2_4": {
+    "title": {
+      "translate": "school.tree.cat_track2_4"
+    },
+    "description": {
+      "translate": "school.tree.cat_track2_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track2_5": {
+    "title": {
+      "translate": "school.tree.cat_track2_5"
+    },
+    "description": {
+      "translate": "school.tree.cat_track2_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track3_1": {
+    "title": {
+      "translate": "school.tree.cat_track3_1"
+    },
+    "description": {
+      "translate": "school.tree.cat_track3_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track3_2": {
+    "title": {
+      "translate": "school.tree.cat_track3_2"
+    },
+    "description": {
+      "translate": "school.tree.cat_track3_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track3_3": {
+    "title": {
+      "translate": "school.tree.cat_track3_3"
+    },
+    "description": {
+      "translate": "school.tree.cat_track3_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track3_4": {
+    "title": {
+      "translate": "school.tree.cat_track3_4"
+    },
+    "description": {
+      "translate": "school.tree.cat_track3_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_track3_5": {
+    "title": {
+      "translate": "school.tree.cat_track3_5"
+    },
+    "description": {
+      "translate": "school.tree.cat_track3_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_helmet"
+      }
+    }
+  },
+  "cat_expert": {
+    "title": {
+      "translate": "school.tree.cat_expert"
+    },
+    "description": {
+      "translate": "school.tree.cat_expert.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_steel_sword"
+      }
+    }
+  },
+  "cat_master": {
+    "title": {
+      "translate": "school.tree.cat_master"
+    },
+    "description": {
+      "translate": "school.tree.cat_master.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:cat_silver_sword"
+      }
+    }
+  },
+  "bear_track1_1": {
+    "title": {
+      "translate": "school.tree.bear_track1_1"
+    },
+    "description": {
+      "translate": "school.tree.bear_track1_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track1_2": {
+    "title": {
+      "translate": "school.tree.bear_track1_2"
+    },
+    "description": {
+      "translate": "school.tree.bear_track1_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track1_3": {
+    "title": {
+      "translate": "school.tree.bear_track1_3"
+    },
+    "description": {
+      "translate": "school.tree.bear_track1_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track1_4": {
+    "title": {
+      "translate": "school.tree.bear_track1_4"
+    },
+    "description": {
+      "translate": "school.tree.bear_track1_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track1_5": {
+    "title": {
+      "translate": "school.tree.bear_track1_5"
+    },
+    "description": {
+      "translate": "school.tree.bear_track1_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track2_1": {
+    "title": {
+      "translate": "school.tree.bear_track2_1"
+    },
+    "description": {
+      "translate": "school.tree.bear_track2_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track2_2": {
+    "title": {
+      "translate": "school.tree.bear_track2_2"
+    },
+    "description": {
+      "translate": "school.tree.bear_track2_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track2_3": {
+    "title": {
+      "translate": "school.tree.bear_track2_3"
+    },
+    "description": {
+      "translate": "school.tree.bear_track2_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track2_4": {
+    "title": {
+      "translate": "school.tree.bear_track2_4"
+    },
+    "description": {
+      "translate": "school.tree.bear_track2_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track2_5": {
+    "title": {
+      "translate": "school.tree.bear_track2_5"
+    },
+    "description": {
+      "translate": "school.tree.bear_track2_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track3_1": {
+    "title": {
+      "translate": "school.tree.bear_track3_1"
+    },
+    "description": {
+      "translate": "school.tree.bear_track3_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track3_2": {
+    "title": {
+      "translate": "school.tree.bear_track3_2"
+    },
+    "description": {
+      "translate": "school.tree.bear_track3_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track3_3": {
+    "title": {
+      "translate": "school.tree.bear_track3_3"
+    },
+    "description": {
+      "translate": "school.tree.bear_track3_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track3_4": {
+    "title": {
+      "translate": "school.tree.bear_track3_4"
+    },
+    "description": {
+      "translate": "school.tree.bear_track3_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_track3_5": {
+    "title": {
+      "translate": "school.tree.bear_track3_5"
+    },
+    "description": {
+      "translate": "school.tree.bear_track3_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_helmet"
+      }
+    }
+  },
+  "bear_expert": {
+    "title": {
+      "translate": "school.tree.bear_expert"
+    },
+    "description": {
+      "translate": "school.tree.bear_expert.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_steel_sword"
+      }
+    }
+  },
+  "bear_master": {
+    "title": {
+      "translate": "school.tree.bear_master"
+    },
+    "description": {
+      "translate": "school.tree.bear_master.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bear_silver_sword"
+      }
+    }
+  },
+  "griffin_track1_1": {
+    "title": {
+      "translate": "school.tree.griffin_track1_1"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track1_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track1_2": {
+    "title": {
+      "translate": "school.tree.griffin_track1_2"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track1_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track1_3": {
+    "title": {
+      "translate": "school.tree.griffin_track1_3"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track1_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track1_4": {
+    "title": {
+      "translate": "school.tree.griffin_track1_4"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track1_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track1_5": {
+    "title": {
+      "translate": "school.tree.griffin_track1_5"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track1_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track2_1": {
+    "title": {
+      "translate": "school.tree.griffin_track2_1"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track2_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track2_2": {
+    "title": {
+      "translate": "school.tree.griffin_track2_2"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track2_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track2_3": {
+    "title": {
+      "translate": "school.tree.griffin_track2_3"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track2_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track2_4": {
+    "title": {
+      "translate": "school.tree.griffin_track2_4"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track2_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track2_5": {
+    "title": {
+      "translate": "school.tree.griffin_track2_5"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track2_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track3_1": {
+    "title": {
+      "translate": "school.tree.griffin_track3_1"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track3_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track3_2": {
+    "title": {
+      "translate": "school.tree.griffin_track3_2"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track3_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track3_3": {
+    "title": {
+      "translate": "school.tree.griffin_track3_3"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track3_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track3_4": {
+    "title": {
+      "translate": "school.tree.griffin_track3_4"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track3_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_track3_5": {
+    "title": {
+      "translate": "school.tree.griffin_track3_5"
+    },
+    "description": {
+      "translate": "school.tree.griffin_track3_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_helmet"
+      }
+    }
+  },
+  "griffin_expert": {
+    "title": {
+      "translate": "school.tree.griffin_expert"
+    },
+    "description": {
+      "translate": "school.tree.griffin_expert.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_steel_sword"
+      }
+    }
+  },
+  "griffin_master": {
+    "title": {
+      "translate": "school.tree.griffin_master"
+    },
+    "description": {
+      "translate": "school.tree.griffin_master.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:griffin_silver_sword"
+      }
+    }
+  },
+  "viper_track1_1": {
+    "title": {
+      "translate": "school.tree.viper_track1_1"
+    },
+    "description": {
+      "translate": "school.tree.viper_track1_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track1_2": {
+    "title": {
+      "translate": "school.tree.viper_track1_2"
+    },
+    "description": {
+      "translate": "school.tree.viper_track1_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track1_3": {
+    "title": {
+      "translate": "school.tree.viper_track1_3"
+    },
+    "description": {
+      "translate": "school.tree.viper_track1_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track1_4": {
+    "title": {
+      "translate": "school.tree.viper_track1_4"
+    },
+    "description": {
+      "translate": "school.tree.viper_track1_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track1_5": {
+    "title": {
+      "translate": "school.tree.viper_track1_5"
+    },
+    "description": {
+      "translate": "school.tree.viper_track1_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track2_1": {
+    "title": {
+      "translate": "school.tree.viper_track2_1"
+    },
+    "description": {
+      "translate": "school.tree.viper_track2_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track2_2": {
+    "title": {
+      "translate": "school.tree.viper_track2_2"
+    },
+    "description": {
+      "translate": "school.tree.viper_track2_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track2_3": {
+    "title": {
+      "translate": "school.tree.viper_track2_3"
+    },
+    "description": {
+      "translate": "school.tree.viper_track2_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track2_4": {
+    "title": {
+      "translate": "school.tree.viper_track2_4"
+    },
+    "description": {
+      "translate": "school.tree.viper_track2_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track2_5": {
+    "title": {
+      "translate": "school.tree.viper_track2_5"
+    },
+    "description": {
+      "translate": "school.tree.viper_track2_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track3_1": {
+    "title": {
+      "translate": "school.tree.viper_track3_1"
+    },
+    "description": {
+      "translate": "school.tree.viper_track3_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track3_2": {
+    "title": {
+      "translate": "school.tree.viper_track3_2"
+    },
+    "description": {
+      "translate": "school.tree.viper_track3_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track3_3": {
+    "title": {
+      "translate": "school.tree.viper_track3_3"
+    },
+    "description": {
+      "translate": "school.tree.viper_track3_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track3_4": {
+    "title": {
+      "translate": "school.tree.viper_track3_4"
+    },
+    "description": {
+      "translate": "school.tree.viper_track3_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_track3_5": {
+    "title": {
+      "translate": "school.tree.viper_track3_5"
+    },
+    "description": {
+      "translate": "school.tree.viper_track3_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_helmet"
+      }
+    }
+  },
+  "viper_expert": {
+    "title": {
+      "translate": "school.tree.viper_expert"
+    },
+    "description": {
+      "translate": "school.tree.viper_expert.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_steel_sword"
+      }
+    }
+  },
+  "viper_master": {
+    "title": {
+      "translate": "school.tree.viper_master"
+    },
+    "description": {
+      "translate": "school.tree.viper_master.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:viper_silver_sword"
+      }
+    }
+  },
+  "manticore_track1_1": {
+    "title": {
+      "translate": "school.tree.manticore_track1_1"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track1_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track1_2": {
+    "title": {
+      "translate": "school.tree.manticore_track1_2"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track1_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track1_3": {
+    "title": {
+      "translate": "school.tree.manticore_track1_3"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track1_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track1_4": {
+    "title": {
+      "translate": "school.tree.manticore_track1_4"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track1_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track1_5": {
+    "title": {
+      "translate": "school.tree.manticore_track1_5"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track1_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track2_1": {
+    "title": {
+      "translate": "school.tree.manticore_track2_1"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track2_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track2_2": {
+    "title": {
+      "translate": "school.tree.manticore_track2_2"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track2_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track2_3": {
+    "title": {
+      "translate": "school.tree.manticore_track2_3"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track2_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track2_4": {
+    "title": {
+      "translate": "school.tree.manticore_track2_4"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track2_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track2_5": {
+    "title": {
+      "translate": "school.tree.manticore_track2_5"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track2_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track3_1": {
+    "title": {
+      "translate": "school.tree.manticore_track3_1"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track3_1.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track3_2": {
+    "title": {
+      "translate": "school.tree.manticore_track3_2"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track3_2.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track3_3": {
+    "title": {
+      "translate": "school.tree.manticore_track3_3"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track3_3.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track3_4": {
+    "title": {
+      "translate": "school.tree.manticore_track3_4"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track3_4.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_track3_5": {
+    "title": {
+      "translate": "school.tree.manticore_track3_5"
+    },
+    "description": {
+      "translate": "school.tree.manticore_track3_5.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_helmet"
+      }
+    }
+  },
+  "manticore_expert": {
+    "title": {
+      "translate": "school.tree.manticore_expert"
+    },
+    "description": {
+      "translate": "school.tree.manticore_expert.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_steel_sword"
+      }
+    }
+  },
+  "manticore_master": {
+    "title": {
+      "translate": "school.tree.manticore_master"
+    },
+    "description": {
+      "translate": "school.tree.manticore_master.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:manticore_silver_sword"
+      }
+    }
+  }
+}

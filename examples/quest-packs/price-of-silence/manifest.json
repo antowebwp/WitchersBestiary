@@ -1,0 +1,10 @@
+{
+  "id": "price_of_silence:price_of_silence",
+  "version": "1.1.0",
+  "name": "The Price of Silence",
+  "requires": {
+    "minecraft": "1.21.1",
+    "witchersbestiary": "0.23.0"
+  },
+  "clientPack": "price_of_silence:translations"
+}

@@ -25,9 +25,12 @@ public final class ModItems {
     public static final Item GRAVEYARD_ESSENCE=register("graveyard_essence",new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
     public static final Item NECROPHAGE_REMAINS=register("necrophage_remains",new Item(new Item.Settings()));
     public static final Item GRAVEBOUND_STEEL_FRAGMENT=register("gravebound_steel_fragment",new Item(new Item.Settings().rarity(Rarity.RARE)));
-    public static final Item STEEL_HUNTER_SWORD=register("steel_hunter_sword",new com.witchersbestiary.equipment.armory.WitcherSwordItem(com.witchersbestiary.equipment.armory.WitcherSwordItem.Kind.STEEL,7,1.7,950));
-    public static final Item SILVER_WITCHER_SWORD=register("silver_witcher_sword",new com.witchersbestiary.equipment.armory.WitcherSwordItem(com.witchersbestiary.equipment.armory.WitcherSwordItem.Kind.SILVER,5,1.6,850));
-    public static final Item GRAVE_BLADE=register("grave_blade",new com.witchersbestiary.equipment.armory.WitcherSwordItem(com.witchersbestiary.equipment.armory.WitcherSwordItem.Kind.GRAVE,7,1.5,1250));
+    public static final Item IRIS = register("iris", new com.witchersbestiary.equipment.armory.IrisItem());
+    public static final Item STEEL_HUNTER_SWORD=register("steel_hunter_sword",new com.witchersbestiary.equipment.armory.WitcherSwordItem(com.witchersbestiary.equipment.armory.WitcherSwordItem.Kind.STEEL,com.witchersbestiary.combat.StageCombatBalance.Sword.STEEL,1.7,950));
+    public static final Item CRIMSON_PHYLACTERY=register("crimson_phylactery",new com.witchersbestiary.contracts.hunt.VampireHunt());
+    public static final Item BLOOD_LEGACY=register("blood_legacy",new com.witchersbestiary.equipment.armory.WitcherSwordItem(com.witchersbestiary.equipment.armory.WitcherSwordItem.Kind.SILVER,com.witchersbestiary.combat.StageCombatBalance.Sword.BLOOD_LEGACY,1.6,850));
+    public static final Item SILVER_WITCHER_SWORD=register("silver_witcher_sword",new com.witchersbestiary.equipment.armory.WitcherSwordItem(com.witchersbestiary.equipment.armory.WitcherSwordItem.Kind.SILVER,com.witchersbestiary.combat.StageCombatBalance.Sword.SILVER,1.6,850));
+    public static final Item GRAVE_BLADE=register("grave_blade",new com.witchersbestiary.equipment.armory.WitcherSwordItem(com.witchersbestiary.equipment.armory.WitcherSwordItem.Kind.GRAVE,com.witchersbestiary.combat.StageCombatBalance.Sword.GRAVE,1.5,1250));
     private ModItems() { }
     public static final Item LESHEN_HEAD = register("leshen_head", new BlockItem(ModBlocks.LESHEN_HEAD, new Item.Settings().rarity(Rarity.RARE)));
     public static final Item FOREST_ESSENCE = register("forest_essence", new Item(new Item.Settings()));
@@ -57,6 +60,7 @@ public final class ModItems {
     public static final Item VAMPIRE_FANG=register("vampire_fang",new com.witchersbestiary.accessory.HunterAccessoryItem(new Item.Settings().rarity(Rarity.RARE),"fang"));
     public static final Item VAMPIRE_ELIXIR=register("vampire_elixir",new HunterElixirItem(new Item.Settings().maxCount(16),ModEffects.VAMPIRE_HUNTER));
     public static final Item VAMPIRE_OIL=register("vampire_oil",new WeaponOilItem(new Item.Settings().maxCount(16),"vampire_oil",MonsterCategory.VAMPIRE));
+    public static final Item HIGHER_VAMPIRE_SPAWN_EGG=register("higher_vampire_spawn_egg",new SpawnEggItem(ModEntities.HIGHER_VAMPIRE,0x42343b,0x802f3d,new Item.Settings()));
     public static final Item KATAKAN_SPAWN_EGG=register("katakan_spawn_egg",new SpawnEggItem(ModEntities.KATAKAN,0x6b777e,0xcabc98,new Item.Settings()));
     public static final Item KATAKAN_ESSENCE=register("katakan_essence",new Item(new Item.Settings()));
     public static final Item KATAKAN_CLAW=register("katakan_claw",new Item(new Item.Settings()));
@@ -83,7 +87,8 @@ public final class ModItems {
             new Item.Settings().rarity(Rarity.RARE)));
     public static final Item SPECTER_ELIXIR = register("specter_elixir", new HunterElixirItem(new Item.Settings().maxCount(16), ModEffects.SPECTER_HUNTER));
     public static final Item SPECTER_OIL = register("specter_oil", new WeaponOilItem(new Item.Settings().maxCount(16), "specter_oil", MonsterCategory.SPECTER));
-    public static final Item GRIMOIRE = register("grimoire",new com.witchersbestiary.sorcery.GrimoireItem());
+    // Keep the old ID readable in saved inventories. The item has no gameplay hooks.
+    private static final Item LEGACY_GRIMOIRE = register("grimoire", new Item(new Item.Settings().maxCount(1)));
     public static final Item BESTIARY = register("bestiary", new com.witchersbestiary.bestiary.BestiaryItem(new Item.Settings().maxCount(1).rarity(Rarity.UNCOMMON)));
     public static final Item WRAITH_SPAWN_EGG=register("wraith_spawn_egg",new SpawnEggItem(ModEntities.WRAITH,0x343735,0xb4b3a0,new Item.Settings()));
     public static final Item WRAITH_ESSENCE=register("wraith_essence",new Item(new Item.Settings()));
@@ -97,7 +102,9 @@ public final class ModItems {
     public static final Item OGROID_OIL=register("ogroid_oil",new WeaponOilItem(new Item.Settings().maxCount(16),"ogroid_oil",MonsterCategory.OGROID,.25f,3600));
     public static final Item NEKKER_SPAWN_EGG=register("nekker_spawn_egg",new SpawnEggItem(ModEntities.NEKKER,0x806456,0xcdbd95,new Item.Settings()));
     public static final Item NEKKER_CLAW=register("nekker_claw",new Item(new Item.Settings()));
-    public static final Item NEKKER_HEAD=register("nekker_head",new BlockItem(ModBlocks.NEKKER_HEAD,new Item.Settings().rarity(Rarity.RARE)));
+    public static final Item NEKKER_HEAD=register("nekker_head",new BlockItem(ModBlocks.NEKKER_HEAD,new Item.Settings().rarity(Rarity.RARE)
+        .component(net.minecraft.component.DataComponentTypes.BLOCK_STATE, net.minecraft.component.type.BlockStateComponent.DEFAULT
+                .with(com.witchersbestiary.block.NekkerTrophyBlock.SKULL, 0))));
     public static final Item FIEND_SPAWN_EGG=register("fiend_spawn_egg",new SpawnEggItem(ModEntities.FIEND,0x352820,0xffa72a,new Item.Settings()));
     public static final Item FIEND_HORN=register("fiend_horn",new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
     public static final Item FIEND_EYE=register("fiend_eye",new Item(new Item.Settings().rarity(Rarity.RARE)));
@@ -115,6 +122,62 @@ public final class ModItems {
     public static final Item MUD_CLOD=register("mud_clod",new Item(new Item.Settings()));
     public static final Item WATER_HAG_HEAD=register("water_hag_head",new BlockItem(ModBlocks.WATER_HAG_HEAD,new Item.Settings().rarity(Rarity.RARE)));
     public static final Item GRAVE_HAG_HEAD=register("grave_hag_head",new BlockItem(ModBlocks.GRAVE_HAG_HEAD,new Item.Settings().rarity(Rarity.RARE)));
+    public static final java.util.List<Item> SCHOOL_TEMPLATES = java.util.stream.Stream.of("cat", "griffin", "bear", "wolf", "viper", "manticore")
+            .flatMap(school -> java.util.stream.Stream.of("enhanced", "mastercrafted")
+                    .map(tier -> register(school + "_" + tier + "_template", new Item(new Item.Settings()))))
+            .toList();
+
+    public static final java.util.List<Item> MUTAGENS = com.witchersbestiary.alchemy.MutagenItem.registerAll();
+
+    public static final java.util.List<Item> BOMBS =
+            java.util.stream.IntStream.range(0, com.witchersbestiary.alchemy.WitcherBombItem.IDS.size())
+                    .mapToObj(index -> register(com.witchersbestiary.alchemy.WitcherBombItem.IDS.get(index),
+                            new com.witchersbestiary.alchemy.WitcherBombItem(index))).toList();
+
+    public static final Item DIMERITIUM_INGOT = register("dimeritium_ingot", new com.witchersbestiary.alchemy.DimeritiumMaterial());
+    public static final Item DIMERITIUM_DUST = register("dimeritium_dust", new com.witchersbestiary.alchemy.DimeritiumMaterial());
+
+    public static final Item TORN_PAGE = register("torn_page", new com.witchersbestiary.notes.TornPageItem(new Item.Settings()));
+
+    public static final java.util.List<Item> HERALDRY = java.util.List.of(
+            pattern("nilfgaard", Rarity.RARE),
+            pattern("redania", Rarity.RARE),
+            pattern("temeria", Rarity.RARE),
+            pattern("kaedwen", Rarity.RARE),
+            pattern("aedirn", Rarity.RARE),
+            pattern("cintra", Rarity.RARE),
+            pattern("skellige", Rarity.RARE),
+            pattern("kovir", Rarity.RARE),
+            pattern("wolf", Rarity.COMMON),
+            pattern("cat", Rarity.COMMON),
+            pattern("bear", Rarity.COMMON),
+            pattern("griffin", Rarity.COMMON),
+            pattern("viper", Rarity.COMMON),
+            pattern("manticore", Rarity.RARE),
+            pattern("werewolf", Rarity.UNCOMMON),
+            pattern("katakan", Rarity.UNCOMMON),
+            pattern("noonwraith", Rarity.UNCOMMON),
+            pattern("drowner", Rarity.UNCOMMON),
+            pattern("ghoul", Rarity.UNCOMMON),
+            pattern("nekker", Rarity.UNCOMMON),
+            pattern("rock_troll", Rarity.RARE),
+            pattern("foglet", Rarity.UNCOMMON),
+            pattern("leshen", Rarity.UNCOMMON),
+            pattern("higher_vampire", Rarity.RARE),
+            pattern("crossed_swords", Rarity.COMMON),
+            pattern("five_signs", Rarity.RARE),
+            pattern("keep", Rarity.RARE),
+            pattern("monster_skull", Rarity.COMMON),
+            pattern("alchemy", Rarity.COMMON),
+            pattern("goat", Rarity.RARE));
+
+    private static Item pattern(String name, Rarity rarity) {
+        var tag = net.minecraft.registry.tag.TagKey.of(net.minecraft.registry.RegistryKeys.BANNER_PATTERN,
+                Identifier.of(WitchersBestiary.MOD_ID, "pattern_item/" + name));
+        return register(name + "_banner_pattern", new net.minecraft.item.BannerPatternItem(tag,
+                new Item.Settings().maxCount(1).rarity(rarity)));
+    }
+
     public static void initialize() {
         ModItemGroups.initialize();
     }

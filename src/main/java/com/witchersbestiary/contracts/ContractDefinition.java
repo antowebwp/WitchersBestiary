@@ -25,7 +25,8 @@ public record ContractDefinition(Identifier id, String name, String description,
             throw new IllegalArgumentException("Invalid display/reward: " + id);
         for (var item : reward.items()) {
             if (item.count() < 1 || item.count() > 2304 || !Registries.ITEM.containsId(item.item())
-                    || !(item.item().toString().equals("minecraft:emerald") || item.item().getNamespace().equals("witchersbestiary")))
+                    || !(item.item().getNamespace().equals("minecraft") || item.item().getNamespace().equals("witchersbestiary"))
+                    || Registries.ITEM.get(item.item()) == net.minecraft.item.Items.AIR)
                 throw new IllegalArgumentException("Invalid reward material: " + item.item());
         }
         if (!dimension.isEmpty() && Identifier.tryParse(dimension) == null)

@@ -1,0 +1,34 @@
+{
+  "name": "Grave Blade",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:grave_blade",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "witchersbestiary:grave_blade",
+      "title": "Grave Blade"
+    },
+    {
+      "type": "witchersbestiary:weapon_balance",
+      "id": "grave_blade",
+      "profile": "GRAVE",
+      "bomb": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Hold Grave Blade in your main hand and press $(k:key.witchersbestiary.legendary_ability). The Wraith follows you for up to 30 seconds. It defends you first, then helps against your target or fights nearby hostiles. It stays within 18 blocks of you in combat. Story encounters require your own attacks. The summon has 30 HP and 7 base attack damage."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The Wraith avoids players and protected allies. After the summon, allow 90 seconds before calling another."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:grave_blade"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Place the Witcher sword first in an anvil and a diamond or netherite sword second. Preview the compatible enchantments. Taking the result consumes the donor. Enchanted books still work."
+    }
+  ]
+}

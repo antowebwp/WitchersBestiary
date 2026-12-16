@@ -1,0 +1,41 @@
+{
+  "id": "seventh_name:yarina",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_nq02_yarina",
+  "name": {
+    "key": "quest.seventh_name.yarina.name",
+    "fallback": "Ярина"
+  },
+  "quest": "seventh_name:seventh_name",
+  "appearance": {
+    "body": "female",
+    "face": "female_03",
+    "hair": "braid_black",
+    "outfit": "herbalist_01",
+    "accessories": []
+  },
+  "greetings": {
+    "reactions": [
+      {
+        "flag": "ending",
+        "value": "public",
+        "line": {
+          "text": {
+            "key": "quest.seventh_name.yar.after.public",
+            "fallback": "Но имя хотя бы вернёт."
+          }
+        }
+      },
+      {
+        "flag": "ending",
+        "value": "private",
+        "line": {
+          "text": {
+            "key": "quest.seventh_name.yar.after.private",
+            "fallback": "Значит, мне придётся носить эту правду с собой."
+          }
+        }
+      }
+    ]
+  }
+}

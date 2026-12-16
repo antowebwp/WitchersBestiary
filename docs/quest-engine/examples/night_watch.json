@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "example:watch",
+  "type": "PERSONAL",
+  "title": "Night Watch",
+  "description": "Help the watch defend the road.",
+  "npc": {
+    "entity": "minecraft:villager",
+    "tag": "wb_night_watch"
+  },
+  "access": {
+    "mode": "INDEPENDENT"
+  },
+  "repeatable": true,
+  "start": "watch",
+  "requirements": [
+    {
+      "type": "has_item",
+      "item": "minecraft:torch",
+      "count": 1
+    }
+  ],
+  "nodes": [
+    {
+      "id": "watch",
+      "line": "Stop a zombie and a skeleton, then report back.",
+      "objectives": [
+        {
+          "type": "kill",
+          "label": "Zombie",
+          "count": 1,
+          "entity": "minecraft:zombie"
+        },
+        {
+          "type": "kill",
+          "label": "Skeleton",
+          "count": 1,
+          "entity": "minecraft:skeleton"
+        }
+      ],
+      "choices": [
+        {
+          "label": "The watch is over.",
+          "ending": {
+            "id": "safe_road",
+            "text": "The road is safe until tomorrow.",
+            "crowns": 4,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ]
+}

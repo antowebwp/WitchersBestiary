@@ -12,10 +12,15 @@ public final class SwordEnchantments {
  public static boolean sword(ItemStack stack){return !stack.isEmpty()&&stack.isIn(SWORDS)&&(stack.getItem() instanceof SwordItem||com.witchersbestiary.alchemy.WeaponOilItem.supportsMeleeDamage(stack));}
  public static final class Attack {
   final PlayerEntity player;DamageSource source;ItemStack weapon;final Set<UUID> processed=new HashSet<>();
-  Attack(PlayerEntity p){player=p;}
+  final Entity primary;
+  boolean critical;
+  public boolean critical(){return critical;}
+  Attack(PlayerEntity p, Entity primary){player=p;this.primary=primary;}
+  public boolean isPrimary(LivingEntity victim){return primary==victim;}
  }
  private static final ThreadLocal<Attack> ATTACK=new ThreadLocal<>();private static final ThreadLocal<Boolean> SECONDARY=ThreadLocal.withInitial(()->false);
- public static Attack begin(PlayerEntity p){var previous=ATTACK.get();ATTACK.set(new Attack(p));return previous;}
+ public static Attack begin(PlayerEntity p, Entity target){var previous=ATTACK.get();ATTACK.set(new Attack(p,target));return previous;}
+ public static void markCritical(){var attack=ATTACK.get();if(attack!=null)attack.critical=true;}
  public static void end(Attack previous){if(previous==null)ATTACK.remove();else ATTACK.set(previous);}
  public record Hit(Attack attack,PlayerEntity player,ItemStack weapon,int bane,int frost,int blood,int runic,boolean baneTarget){}
  public static Hit capture(LivingEntity victim,DamageSource source){

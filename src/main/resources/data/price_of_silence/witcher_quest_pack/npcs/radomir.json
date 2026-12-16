@@ -1,0 +1,10 @@
+{
+  "id": "price_of_silence:npc_radomir",
+  "entity": "minecraft:villager",
+  "tag": "radomir",
+  "name": {
+    "key": "quest.price_of_silence.radomir.name",
+    "fallback": "Радомир"
+  },
+  "quest": "price_of_silence:price_of_silence"
+}

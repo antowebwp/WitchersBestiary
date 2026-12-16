@@ -25,6 +25,17 @@ public final class ModDataComponents {
                     .packetCodec(PacketCodecs.VAR_INT).build());
     public static final ComponentType<Long> OIL_EXPIRY=Registry.register(Registries.DATA_COMPONENT_TYPE,Identifier.of(WitchersBestiary.MOD_ID,"oil_expiry"),ComponentType.<Long>builder().codec(com.mojang.serialization.Codec.LONG).packetCodec(PacketCodecs.VAR_LONG).build());
     public static final ComponentType<Float> OIL_BONUS=Registry.register(Registries.DATA_COMPONENT_TYPE,Identifier.of(WitchersBestiary.MOD_ID,"oil_bonus"),ComponentType.<Float>builder().codec(com.mojang.serialization.Codec.floatRange(0,1)).packetCodec(PacketCodecs.FLOAT).build());
+    public static final ComponentType<com.witchersbestiary.notes.NoteContent> NOTE_CONTENT = Registry.register(
+            Registries.DATA_COMPONENT_TYPE, Identifier.of(WitchersBestiary.MOD_ID, "note_content"),
+            ComponentType.<com.witchersbestiary.notes.NoteContent>builder()
+                    .codec(com.witchersbestiary.notes.NoteContent.CODEC)
+                    .packetCodec(com.witchersbestiary.notes.NoteContent.PACKET_CODEC)
+                    .build());
+    public static final ComponentType<Integer> IRIS_CHARGE = Registry.register(
+            Registries.DATA_COMPONENT_TYPE, Identifier.of(WitchersBestiary.MOD_ID, "iris_charge"),
+            ComponentType.<Integer>builder().codec(net.minecraft.util.dynamic.Codecs.rangedInt(0, 4))
+                    .packetCodec(PacketCodecs.VAR_INT).build());
+
     private ModDataComponents() { }
     public static final ComponentType<Long> HAMMER_READY_AT=Registry.register(Registries.DATA_COMPONENT_TYPE,Identifier.of(WitchersBestiary.MOD_ID,"hammer_ready_at"),ComponentType.<Long>builder().codec(com.mojang.serialization.Codec.LONG).packetCodec(PacketCodecs.VAR_LONG).build());
     public static void initialize() { }

@@ -1,0 +1,12 @@
+{
+  "quest.sdk_cooperative.title": "Cooperative patrol template",
+  "quest.sdk_cooperative.intro": "Technical authoring template.",
+  "quest.sdk_cooperative.captain": "Patrol captain",
+  "quest.sdk_cooperative.council": "Vote for a patrol route together.",
+  "quest.sdk_cooperative.road": "Watch the road",
+  "quest.sdk_cooperative.road.summary": "Watch the road",
+  "quest.sdk_cooperative.road.done": "The captain records the vote.",
+  "quest.sdk_cooperative.bridge": "Watch the bridge",
+  "quest.sdk_cooperative.bridge.summary": "Watch the bridge",
+  "quest.sdk_cooperative.bridge.done": "The captain records the vote."
+}

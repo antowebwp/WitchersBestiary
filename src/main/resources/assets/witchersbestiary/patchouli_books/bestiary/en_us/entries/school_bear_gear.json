@@ -1,0 +1,31 @@
+{
+  "name": "Bear School",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:bear_silver_sword",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Crusher$()$(br)Bank 40% of the damage your Quen actually absorbs, up to 6 points for 8s. Your next confirmed strike releases it as extra damage, knockback and a shockwave within 2.25 blocks."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Mastercrafted armor, 4 pieces$()$(br)A monster hit of 8 or more or a broken Quen grants 12% protection against monsters for 3s. Cooldown 10s.$(br)Related skill — Unbreakable."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:bear_steel_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:bear_silver_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:bear_enhanced_template"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:bear_mastercrafted_template"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Dimeritium Bomb",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:dimeritium_bomb",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/dimeritium_bomb.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A four-second field that suppresses Fiend hypnosis, Grave Hag curses and illusion summons by Foglets, Wraiths and Noonwraiths. Suppression lasts three seconds per application or 1.5 seconds on strong targets. Herbalists sell two bombs at 38 crowns each."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/dimeritium_bomb"
+    }
+  ]
+}

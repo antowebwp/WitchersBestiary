@@ -1,0 +1,15 @@
+{
+  "name": "Torn Pages",
+  "icon": "witchersbestiary:torn_page",
+  "category": "witchersbestiary:hunter_guide",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Use paper and an ink sac to craft a blank Torn Page. Hold it and use it to open the editor. Write a title and up to twelve pages. Open Appearance to choose the paper for the entire document. Save it as a draft to continue later, or hand it to another player to edit.$(br2)Confirm Finish to seal it. A finished note can be passed around and read, and its title, contents and appearance stay sealed."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:torn_page"
+    }
+  ]
+}

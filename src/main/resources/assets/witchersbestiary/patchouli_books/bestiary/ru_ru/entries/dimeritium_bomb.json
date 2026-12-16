@@ -1,0 +1,21 @@
+{
+  "name": "Двимеритовая бомба",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:dimeritium_bomb",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/dimeritium_bomb.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Поле на четыре секунды подавляет гипноз беса, проклятие кладбищенской бабы и призыв иллюзий туманника, призрака и полуденницы. Одно подавление длится три секунды, на сильной цели — полторы. У травника две бомбы по 38 крон."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/dimeritium_bomb"
+    }
+  ]
+}

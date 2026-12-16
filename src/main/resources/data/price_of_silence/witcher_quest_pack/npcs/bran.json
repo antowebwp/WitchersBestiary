@@ -1,0 +1,10 @@
+{
+  "id": "price_of_silence:npc_bran",
+  "entity": "minecraft:villager",
+  "tag": "bran",
+  "name": {
+    "key": "quest.price_of_silence.bran.name",
+    "fallback": "Бран"
+  },
+  "quest": "price_of_silence:price_of_silence"
+}

@@ -57,7 +57,7 @@ public final class GraveHagEntity extends HostileEntity implements CategorizedMo
     private void start(Action next){action=next;actionTick=0;committed=getTarget();direction=CombatMotion.face(this,committed.getPos(),360);if(next==Action.TONGUE_ATTACK)direction=new Vec3d(committed.getX(),committed.getBodyY(.65),committed.getZ()).subtract(mouth()).normalize();getNavigation().stop();if(next==Action.CLAW_ATTACK)stopTriggeredAnim("action","claw_attack");triggerAnim("action",next.name().toLowerCase(java.util.Locale.ROOT));}
     public boolean beginClaws(){if(!ready()||CombatMotion.distance(this,getTarget())>2.5||!CombatMotion.meleeHeight(this,getTarget()))return false;clawCombo=1;start(Action.CLAW_ATTACK);return true;}
     public boolean beginTongue(){if(!ready()||tongueCooldown>0||squaredDistanceTo(getTarget())<9||squaredDistanceTo(getTarget())>36)return false;tongueCooldown=ModConfig.abilityTicks(180);start(Action.TONGUE_ATTACK);return true;}
-    public boolean beginCurse(){if(!ready()||curseCooldown>0||squaredDistanceTo(getTarget())>64)return false;curseCooldown=ModConfig.abilityTicks(260);start(Action.CURSE_CASTING);return true;}
+    public boolean beginCurse(){if(com.witchersbestiary.alchemy.ArsenalBombs.magicSuppressed(this)||!ready()||curseCooldown>0||squaredDistanceTo(getTarget())>64)return false;curseCooldown=ModConfig.abilityTicks(260);start(Action.CURSE_CASTING);return true;}
     public boolean beginSummon(){if(!ready()||waveUsed||summonCooldown>0)return false;waveUsed=true;start(Action.SUMMON_GHOSTS);return true;}
     private Vec3d mouth(){return getPos().add(0,1.55,0);}
     private boolean clearRay(Vec3d from,Vec3d to){return getWorld().raycast(new RaycastContext(from,to,RaycastContext.ShapeType.COLLIDER,RaycastContext.FluidHandling.NONE,this)).getType()==HitResult.Type.MISS;}
@@ -80,8 +80,8 @@ public final class GraveHagEntity extends HostileEntity implements CategorizedMo
         if(action==Action.CLAW_ATTACK){
             // Track only during the short preparation; contact is a single committed frame.
             if(actionTick<=CLAW_WINDUP)direction=CombatMotion.face(this,committed.getPos(),90);
-            if(actionTick==CLAW_WINDUP&&!contact()){finish();recovery=ModConfig.attackTicks(CLAW_RECOVERY);getNavigation().startMovingTo(getTarget(),1);return;}
-            if(actionTick>=CLAW_WINDUP+ModConfig.attackTicks(CLAW_RECOVERY)){
+            if(actionTick==CLAW_WINDUP&&!contact()){clawCombo=MAX_CLAW_COMBO;}
+            if(actionTick>=CLAW_WINDUP+CLAW_RECOVERY){
                 if(clawCombo<MAX_CLAW_COMBO&&committed==getTarget()&&canSee(committed)&&CombatMotion.meleeHeight(this,committed)&&CombatMotion.distance(this,committed)<=2.5){clawCombo++;start(Action.CLAW_ATTACK);}else finish();
             }
             return;
@@ -99,7 +99,7 @@ public final class GraveHagEntity extends HostileEntity implements CategorizedMo
             Vec3d delta=getPos().subtract(committed.getPos()).multiply(1,0,1);
             if(delta.length()>1.6){Vec3d pull=delta.normalize().multiply(.22);Vec3d old=committed.getVelocity();committed.setVelocity(pull.x,Math.clamp(old.y,-.15,.15),pull.z);committed.velocityModified=true;}
         }
-        if(action==Action.CURSE_CASTING&&actionTick==18&&squaredDistanceTo(committed)<=64&&canSee(committed)){
+        if(action==Action.CURSE_CASTING&&actionTick==18&&!com.witchersbestiary.alchemy.ArsenalBombs.magicSuppressed(this)&&squaredDistanceTo(committed)<=64&&canSee(committed)){
             committed.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS,80,0));committed.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS,60,0));
             ((ServerWorld)getWorld()).spawnParticles(ParticleTypes.SOUL,committed.getX(),committed.getBodyY(.6),committed.getZ(),12,.4,.5,.4,.015);
         }
@@ -118,7 +118,8 @@ public final class GraveHagEntity extends HostileEntity implements CategorizedMo
         var t=getTarget();getLookControl().lookAt(t,25,25);
         if(beginClaws()||beginSummon()||beginTongue()||beginCurse())return;
         // Vanilla ground A*, step height and jump control. Repath at most twice per second.
-        if((age+getId())%10==0)getNavigation().startMovingTo(t,1);
+        if(canSee(t)&&CombatMotion.meleeHeight(this,t)&&CombatMotion.distance(this,t)<=1.65)getNavigation().stop();
+        else if((age+getId())%10==0)getNavigation().startMovingTo(t,1);
     }
     @Override public boolean damage(DamageSource source,float amount){boolean hit=super.damage(source,amount);if(hit&&isAlive()&&action==Action.NONE)triggerAnim("action","hurt");return hit;}
     @Override public void onDeath(DamageSource s){if(getWorld() instanceof ServerWorld w)ghosts.clear(w);finish();super.onDeath(s);}

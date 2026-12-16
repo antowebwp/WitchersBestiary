@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:nether_portal",
+    "minecraft:end_portal_frame",
+    "minecraft:spawner",
+    "minecraft:trial_spawner",
+    "minecraft:vault",
+    "minecraft:reinforced_deepslate",
+    "minecraft:sculk_sensor",
+    "minecraft:calibrated_sculk_sensor",
+    "minecraft:sculk_shrieker",
+    "minecraft:redstone_wire",
+    "minecraft:repeater",
+    "minecraft:comparator"
+  ]
+}

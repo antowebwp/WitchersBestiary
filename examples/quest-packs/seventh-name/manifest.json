@@ -1,0 +1,10 @@
+{
+  "id": "seventh_name:seventh_name",
+  "version": "1.0.1",
+  "name": "The Seventh Name",
+  "requires": {
+    "minecraft": "1.21.1",
+    "witchersbestiary": "0.23.0"
+  },
+  "clientPack": "seventh_name:translations"
+}

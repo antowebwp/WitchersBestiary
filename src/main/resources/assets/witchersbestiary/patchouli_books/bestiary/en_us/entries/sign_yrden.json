@@ -9,7 +9,31 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Learning is free. Hold R to select a sign, press G to cast it. Rebind these keys in Controls."
+      "text": "Magic Trap slows nearby enemies. Binding Circle covers more ground and briefly suppresses small foes. Both expose specters. Sign Resonance boosts compatible signs on affected enemies."
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "yrden",
+      "form": 0
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "yrden",
+      "form": 1
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "yrden",
+      "form": 2
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "yrden",
+      "form": 3
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Violet mist drifts over the seal on the ground. Its glowing runes mark the area. A rising spiral of light shows a specter becoming solid inside the trap."
     }
   ]
 }

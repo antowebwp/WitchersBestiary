@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "witchersbestiary:steel_hunter_sword"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "witchersbestiary:gravebound_steel_fragment"
+    }
+  ],
+  "result": {
+    "id": "witchersbestiary:viper_steel_sword"
+  }
+}

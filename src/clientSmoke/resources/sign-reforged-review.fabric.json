@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "witchersbestiary_sign_reforged_review",
+  "version": "1.0.0",
+  "name": "Sign Reforged Client Review Harness",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.witchersbestiary.test.SignReforgedReview"]
+  },
+  "depends": {
+    "witchersbestiary": "*",
+    "puffish_skills": "0.17.3"
+  }
+}

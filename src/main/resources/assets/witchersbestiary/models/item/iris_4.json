@@ -1,0 +1,7 @@
+{
+  "parent": "witchersbestiary:item/iris_geometry",
+  "textures": {
+    "iris": "witchersbestiary:item/iris_4",
+    "particle": "#iris"
+  }
+}

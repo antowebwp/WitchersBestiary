@@ -1,0 +1,74 @@
+{
+  "werewolf.breath": {
+    "subtitle": "subtitles.witchersbestiary.werewolf.breath",
+    "sounds": [
+      "witchersbestiary:werewolf/breath"
+    ]
+  },
+  "werewolf.sniff": {
+    "subtitle": "subtitles.witchersbestiary.werewolf.sniff",
+    "sounds": [
+      "witchersbestiary:werewolf/sniff"
+    ]
+  },
+  "werewolf.growl": {
+    "subtitle": "subtitles.witchersbestiary.werewolf.growl",
+    "sounds": [
+      "witchersbestiary:werewolf/growl"
+    ]
+  },
+  "werewolf.howl": {
+    "subtitle": "subtitles.witchersbestiary.werewolf.howl",
+    "sounds": [
+      "witchersbestiary:werewolf/howl"
+    ]
+  },
+  "werewolf.rage": {
+    "subtitle": "subtitles.witchersbestiary.werewolf.rage",
+    "sounds": [
+      "witchersbestiary:werewolf/rage"
+    ]
+  },
+  "werewolf.hurt": {
+    "subtitle": "subtitles.witchersbestiary.werewolf.hurt",
+    "sounds": [
+      "witchersbestiary:werewolf/hurt"
+    ]
+  },
+  "werewolf.death": {
+    "subtitle": "subtitles.witchersbestiary.werewolf.death",
+    "sounds": [
+      "witchersbestiary:werewolf/death"
+    ]
+  },
+  "werewolf.claw": {
+    "subtitle": "subtitles.witchersbestiary.werewolf.claw",
+    "sounds": [
+      "witchersbestiary:werewolf/claw"
+    ]
+  },
+  "werewolf.leap": {
+    "subtitle": "subtitles.witchersbestiary.werewolf.leap",
+    "sounds": [
+      "witchersbestiary:werewolf/leap"
+    ]
+  },
+  "werewolf.land": {
+    "subtitle": "subtitles.witchersbestiary.werewolf.land",
+    "sounds": [
+      "witchersbestiary:werewolf/land"
+    ]
+  },
+  "werewolf.foot": {
+    "subtitle": "subtitles.witchersbestiary.werewolf.foot",
+    "sounds": [
+      "witchersbestiary:werewolf/foot"
+    ]
+  },
+  "werewolf.gallop": {
+    "subtitle": "subtitles.witchersbestiary.werewolf.gallop",
+    "sounds": [
+      "witchersbestiary:werewolf/gallop"
+    ]
+  }
+}

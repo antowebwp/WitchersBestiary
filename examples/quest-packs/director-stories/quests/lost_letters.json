@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "director_stories:lost_letters",
+  "type": "PERSONAL",
+  "title": "The Lost Letters",
+  "description": "Hear why the crossing’s post went missing.",
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_director_keeper"
+  },
+  "access": {
+    "mode": "INDEPENDENT"
+  },
+  "repeatable": true,
+  "start": "council",
+  "director": {
+    "enabled": true,
+    "category": "village",
+    "themes": [
+      "mystery"
+    ],
+    "mechanics": [
+      "dialogue"
+    ],
+    "estimatedMinutes": 5,
+    "journey": "LOCAL",
+    "weight": 80,
+    "repeat": {
+      "mode": "MANUAL_ONLY"
+    },
+    "offerSources": [
+      "STORY_NPC"
+    ],
+    "dimensions": [
+      "minecraft:overworld"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "council",
+      "speaker": "director_stories:keeper",
+      "line": "The last courier left the village with an empty satchel.",
+      "choices": [
+        {
+          "label": "Ask the courier to speak with the families.",
+          "ending": {
+            "id": "resolved",
+            "text": "The keeper records your answer.",
+            "crowns": 0,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ]
+}

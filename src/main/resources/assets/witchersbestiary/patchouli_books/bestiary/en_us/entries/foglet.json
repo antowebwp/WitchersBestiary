@@ -13,7 +13,7 @@
     {
       "type": "patchouli:text",
       "title": "Habitat",
-      "text": "Swamps, mangrove swamps, dark forests and old-growth birch forests. Requires low light."
+      "text": "Look for Foglets on open swamp and mangrove ground, by day or by night. They also occasionally emerge on dark ground in other Overworld biomes at night."
     },
     {
       "type": "patchouli:text",
@@ -33,7 +33,18 @@
     {
       "type": "patchouli:text",
       "title": "Hunter’s advice",
-      "text": "Do not waste time on decoys. Leave the fog veil and wait for the original to return."
+      "text": "The mist-blue, translucent figures are decoys. Step out of the veil and watch for the original as it takes shape again. A raised shoulder signals a claw strike."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Contract clues",
+      "text": "In damp hollows, watch for tracks that vanish into fog."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "witchersbestiary:foglet_head",
+      "title": "Foglet Trophy",
+      "text": "The severed head still bears pale lilac eyes, peat moss and hooked teeth. Display it on a floor, on a wall or in an item frame."
     }
   ]
 }

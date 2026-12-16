@@ -23,7 +23,8 @@
     "java": ">=21",
     "fabric-api": "*",
     "patchouli": "1.21.1-93-FABRIC",
-    "geckolib": ">=4.8.4 <5"
+    "geckolib": ">=4.8.4 <5",
+    "cascade": "1.0.0+1.21.1"
   },
   "mixins": [
     "witchersbestiary.mixins.json",
@@ -34,6 +35,7 @@
   ],
   "suggests": {
     "trinkets": "3.10.0",
-    "modmenu": "11.x"
+    "modmenu": "11.x",
+    "puffish_skills": "0.17.3"
   }
 }

@@ -7,7 +7,7 @@
       "type": "patchouli:entity",
       "entity": "witchersbestiary:noonwraith",
       "name": "Noonwraith",
-      "text": "Полуденница — Noonwraith. A torn bridal shroud drifts above the field even after the wind has fallen silent.",
+      "text": "A withered wreath crowns a hollow face. Watch the torn bridal shroud and the long claws: it hangs over open fields in bright daylight.",
       "scale": 0.85
     },
     {
@@ -18,17 +18,17 @@
     {
       "type": "patchouli:text",
       "title": "Behavior",
-      "text": "Hovers above support, claws its prey, screams to cause weakness and slowness, and creates up to four combat copies. After two or three hits it briefly retreats, heals and returns. Sometimes dodges."
+      "text": "Hovers above support, claws its prey, screams to cause weakness and slowness, and creates up to four combat copies. When incorporeal she may dodge through obstacles or retreat to heal."
     },
     {
       "type": "patchouli:text",
       "title": "Weaknesses",
-      "text": "Ordinary attacks by living creatures deal 55 percent damage. Specter oil bypasses this resistance and adds 20 percent; the elixir adds 25 percent."
+      "text": "Use Yrden to force her into material form. While incorporeal she ignores ordinary weapon strikes and arrows. Fire, explosions, magic and Signs still work. Specter oil increases weapon damage once she has materialized."
     },
     {
       "type": "patchouli:text",
       "title": "Loot",
-      "text": "Essence: 65 percent, 1–2. Remains: 40 percent, 1. Head: 10 percent with a player or tamed ally’s killing blow."
+      "text": "Essence: 65 percent, 1–2. Remains: 40 percent, 1. Head: 10 percent with a player or tamed ally’s killing blow. The trophy can be displayed on a floor or hung on a wall."
     },
     {
       "type": "patchouli:text",
@@ -38,12 +38,17 @@
     {
       "type": "patchouli:text",
       "title": "Miniboss",
-      "text": "140 HP, 10 damage. Up to four copies deal 6 damage. Blinks every 9–12 seconds. After 2–3 hits retreats and heals up to 7 HP: at most three times per lifetime, at least twenty seconds apart; budget persists across saves. Very rare in bright open fields."
+      "text": "140 HP, 10 damage. Up to four copies deal 6 damage. When incorporeal she may slip behind her prey. A healing retreat begun after 2–3 hits can restore up to 7 HP: at most three times per lifetime, at least twenty seconds apart. Yrden interrupts the retreat. Very rare in bright open fields."
     },
     {
       "type": "patchouli:text",
       "title": "Ethereal phase",
-      "text": "Dissolves over 12 ticks, moves invisibly through ordinary blocks, then warns and reappears over 10 ticks. Cannot cross bedrock or world boundaries. Noonwraith: 2.4 sec, 9–12 sec interval; healing separately limited to 7 HP, 20 sec cooldown and three per lifetime."
+      "text": "Her translucent form is vulnerable to magic. Yrden makes her solid so physical weapons can land. The sign briefly holds her in that form after she leaves the circle. An incorporeal Noonwraith can slip through ordinary blocks; Yrden cuts the retreat short."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Contract clues",
+      "text": "Look for scorched stalks and traces of supernatural heat near fields."
     }
   ]
 }

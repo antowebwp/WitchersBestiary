@@ -28,11 +28,11 @@ public final class GravePounceGoal extends Goal {
  @Override public boolean canStart(){if(g.huntContract==null||g.procedural!=null&&!g.procedural.profile.has(com.witchersbestiary.contracts.procedural.ContractAbility.CHARGE)||g.huntLeap>0||!g.isOnGround()||Stun.active(g)||g.getTarget()==null||!g.getTarget().isAlive()||g.age<nextProbe)return false;nextProbe=g.age+10;return safeTrajectory();}
  @Override public boolean shouldContinue(){return ticks<34&&g.isAlive()&&!Stun.active(g)&&g.getTarget()!=null&&g.getTarget().isAlive();}
  @Override public boolean shouldRunEveryTick(){return true;}
- @Override public void start(){ticks=0;hit=false;g.huntLeap=200;g.getNavigation().stop();if(g.getWorld() instanceof ServerWorld w)w.spawnParticles(net.minecraft.particle.ParticleTypes.ANGRY_VILLAGER,g.getX(),g.getY()+1.4,g.getZ(),5,.3,.2,.3,0);g.getWorld().playSound(null,g.getBlockPos(),SoundEvents.ENTITY_RAVAGER_ATTACK,SoundCategory.HOSTILE,.7f,.7f);}
+ @Override public void start(){ticks=0;hit=false;g.huntLeap=200;g.getNavigation().stop();g.preparePounce(true);if(g.getWorld() instanceof ServerWorld w)w.spawnParticles(net.minecraft.particle.ParticleTypes.ANGRY_VILLAGER,g.getX(),g.getY()+1.4,g.getZ(),5,.3,.2,.3,0);g.getWorld().playSound(null,g.getBlockPos(),SoundEvents.ENTITY_RAVAGER_ATTACK,SoundCategory.HOSTILE,.7f,.7f);}
  @Override public void tick(){
   ++ticks;g.getNavigation().stop();
   if(ticks<14){g.getLookControl().lookAt(g.getTarget(),30,30);g.setVelocity(0,g.getVelocity().y,0);return;}
-  if(ticks==14){if(!safeTrajectory()){ticks=34;return;}g.preparePounce();g.setVelocity(velocity);g.velocityModified=true;}
+  if(ticks==14){if(!safeTrajectory()){ticks=34;return;}g.setVelocity(velocity);g.velocityModified=true;}
   if(ticks>14){CombatMotion.holdFacing(g,facing);if(g.horizontalCollision){g.setVelocity(0,g.getVelocity().y,0);ticks=34;return;}if(!hit&&CombatMotion.contact(g,g.getTarget(),facing,1.7,.3)){g.tryAttack(g.getTarget());hit=true;}if(ticks>20&&g.isOnGround())ticks=34;}
  }
  @Override public void stop(){g.finishPounce();ticks=34;}

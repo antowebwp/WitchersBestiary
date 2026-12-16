@@ -6,9 +6,9 @@
     {
       "type": "patchouli:entity",
       "entity": "witchersbestiary:griffin",
-      "scale": 0.65,
+      "scale": 0.325,
       "name": "Griffin",
-      "text": "HYBRID. 180 HP, base damage 11. Four legs, a deep chest and articulated feathered wings spanning about 8.5 blocks."
+      "text": "HYBRID. 180 HP; base damage 11. Look for amber eyes, a pale throat and a long, feather-tipped tail. It needs a broad, open clearing to take flight."
     },
     {
       "type": "patchouli:text",
@@ -18,12 +18,12 @@
     {
       "type": "patchouli:text",
       "title": "Ground combat",
-      "text": "Claws: 11 damage; beak: 13; broad wing strike: 9 with strong knockback. Sidestep after its windup. Below 30 percent health it pursues and dives faster."
+      "text": "A nearby griffin may crouch, spread its wings and roar when it spots prey. The roar has a cooldown. Claws strike twice for 7 each, the beak hits for 13, and lunges hit for 10. It sweeps to the side for 9 damage or turns its wing behind it for 11. Leave the arc of the raised wing."
     },
     {
       "type": "patchouli:text",
       "title": "Air",
-      "text": "Takeoff, a bounded circuit and a warning before its 16-damage dive. The dive commits before launch: dodge late rather than retreating in a straight line. Every aerial cycle ends; grounded cooldowns keep the beast accessible."
+      "text": "Raised chest and four open claws signal a wide grab. Folded wings and an outstretched neck warn of a narrow beak strike. Both dives deal 15 damage. Sidestep the locked approach or interrupt it with Aard. Ranged attacks remain effective during ascent. It resumes the hunt as soon as it settles after a normal landing."
     },
     {
       "type": "patchouli:text",
@@ -33,12 +33,21 @@
     {
       "type": "patchouli:text",
       "title": "Loot",
-      "text": "1–2 hybrid essences; 80 percent feather chance (1–3), claw 40, trophy 3. Trophy requires a player or tamed ally kill. Essence, feather and claw craft hybrid oil."
+      "text": "1–2 hybrid essences, 80% for 1–3 feathers, 40% for a claw. Head chance is 15% from a wild griffin, 25% from a named contract target, and 100% from a legendary hunt. A player or tamed ally must earn the kill. Mount the trophy on a wall or place it on a floor."
     },
     {
       "type": "patchouli:text",
       "title": "Hunting lures",
       "text": "$(l:hunting_lures)Hunting lures$(/l) can call this creature. Read the placement, waiting and cooldown rules before setting an offering."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Backpedaling invites a lunge. Watch the raised wing, then move out of its sweep. A crouch telegraphs takeoff; melee strikes are deflected during ascent. Move across the dive line and use Aard when the griffin is visibly diving. Strike while it recovers on the ground."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Contract clues",
+      "text": "Follow feathers and talon gouges. Expect the hunt to end in open terrain with room for flight."
     }
   ]
 }

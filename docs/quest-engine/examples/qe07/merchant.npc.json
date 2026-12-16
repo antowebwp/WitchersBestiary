@@ -1,0 +1,15 @@
+{
+  "id": "qe07:merchant",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_qe07_merchant",
+  "name": "Ivar",
+  "line": "Safe travels.",
+  "appearance": {
+    "body": "male",
+    "face": "male_04",
+    "hair": "shaved_01",
+    "beard": "moustache_01",
+    "outfit": "merchant_01",
+    "headwear": "hat_feather_01"
+  }
+}

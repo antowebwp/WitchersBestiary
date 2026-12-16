@@ -1,0 +1,10 @@
+{
+  "id": "qe11_demo:item_objectives",
+  "version": "1.0.0",
+  "name": "QE-11 Item Objectives Demo",
+  "clientPack": "qe11_demo:translations",
+  "requires": {
+    "minecraft": "1.21.1",
+    "witchersbestiary": "0.23.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "sdk_investigation:witness",
+  "quest": "sdk_investigation:quest",
+  "entity": "minecraft:villager",
+  "tag": "starter",
+  "name": {
+    "key": "quest.sdk_investigation.witness",
+    "fallback": "Witness"
+  }
+}

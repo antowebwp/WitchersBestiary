@@ -1,0 +1,10 @@
+{
+  "id": "qe11_demo:materials_tester",
+  "quest": "qe11_demo:materials",
+  "entity": "minecraft:villager",
+  "tag": "materials",
+  "name": {
+    "key": "quest.qe11_demo.materials.npc",
+    "fallback": "Test villager"
+  }
+}

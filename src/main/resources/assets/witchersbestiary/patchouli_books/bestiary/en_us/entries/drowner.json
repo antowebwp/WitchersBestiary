@@ -7,18 +7,18 @@
       "type": "patchouli:entity",
       "entity": "witchersbestiary:drowner",
       "name": "Drowner",
-      "text": "Утопец — Drowner. A corpse granted a second, hungry life by the water.",
+      "text": "A drowned corpse with recessed eyes beneath a low brow, uneven fangs, and webbed claws.",
       "scale": 0.85
     },
     {
       "type": "patchouli:text",
       "title": "Habitat",
-      "text": "Rivers, frozen rivers, swamps and mangrove swamps. Spawns in water at low light."
+      "text": "Look for small packs in rivers, swamps and mangroves. They emerge from water or gather along the bank, even by day."
     },
     {
       "type": "patchouli:text",
       "title": "Behavior",
-      "text": "Pursues players and attacks at close range. Moves well in water."
+      "text": "Drowners pursue prey on land and underwater. A shoulder windup can lead into an overhead follow-up. The Swamp Lord and charging contract targets crouch before leaping on dry land."
     },
     {
       "type": "patchouli:text",
@@ -28,12 +28,17 @@
     {
       "type": "patchouli:text",
       "title": "Loot",
-      "text": "Drowner essence, claw and trophy head."
+      "text": "Essence and claws. A credited kill can yield a head trophy: 15% for ordinary Drowners, 25% for named hunts and 100% for legendary targets. Mount it on a wall or display it on the floor."
     },
     {
       "type": "patchouli:text",
       "title": "Hunter’s advice",
       "text": "Distance is easier to manage on shore. Avoid fighting in deep water."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Contract clues",
+      "text": "Search banks and river margins for webbed tracks and dragged remains."
     }
   ]
 }

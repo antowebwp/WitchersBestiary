@@ -1,39 +1,26 @@
-# Witcher's Bestiary 0.20.0
+# Witcher's Bestiary 0.23.0 — The Witcher's Path
 
-Village notice boards now offer five persistent procedural hunts from twelve monster species, with generated names, Common/Rare/Epic profiles, personal targets and independent player progress. Separate legendary hunts include Swamp Lord and Grave Devourer.
+**Minecraft Java 1.21.1 · Fabric · Java 21**  
+[Download / Скачать](https://github.com/antowebwp/WitchersBestiary/releases/tag/v0.23.0) · [Install / Установка](INSTALLATION.md) · [Known issues / Ограничения](KNOWN_ISSUES.md)
 
-Press **V** for Witcher Senses. Follow approximate locations, study two sequential highlighted clues, discover the lair and defeat the named monster. Return to a board to claim the emerald reward.
+## Русский
 
-Village offers rotate after 72,000 simulation ticks (three days of running world time). Sleep and `/time set` do not shorten this interval. After claiming all five rewards, a personal refresh becomes available with a 24,000-tick cooldown from cycle creation; other players keep their offers. Reopen the board after refreshing. Accepted investigations and rewards are preserved.
+Начните с доски объявлений в деревне. Возьмите контракт, включите ведьмачье чутьё клавишей **V** и изучите следы. Подготовьте масло, бомбы и подходящий знак перед боем. Вернитесь к доске за наградой. Назначение клавиш можно изменить в настройках управления.
 
-Boards appear in new and supported visited villages; tested CTOV villages and optional Moog coexistence are supported within documented limits. `/wbboard repair` offers a safe placement fallback. Graveyard placement attempts are more frequent. Both Nekker Claw and Drowner Claw independently craft into two vanilla Black Dye.
+- Охотьтесь на чудовищ, включая оборотней, призраков и полуденниц. Изучайте их в игровом Бестиарии.
+- Развивайте пять знаков и выбирайте снаряжение шести школ. В игре 18 комплектов брони, 12 школьных мечей и восемь бомб. Для деревьев навыков установите Pufferfish’s Skills.
+- Покупайте и продавайте товары за кроны. У торговцев собственный капитал, запасы и лимиты выкупа. Готовую школьную броню можно продать торговцу, но изготовить её придётся самостоятельно.
+- С Могильным клинком в основной руке нажмите **B**, чтобы призвать временного помощника. Он выбирает врагов, защищает владельца и возвращается после боя.
+- Отдельный архив Village Stories добавляет 15 историй на русском языке. Для собственной истории используйте Quest Authoring SDK.
 
+## English
 
-[Release notes](docs/RELEASE_NOTES_0.20.0.md) · [Contract guide](docs/RENEWABLE_CONTRACTS_GUIDE.md)
+Start at a village notice board. Accept a contract, press **V** for Witcher Senses and follow the clues. Prepare oils, bombs and a suitable Sign before the fight. Return to the board for your reward. Keys can be rebound in Controls.
 
-An unofficial Witcher-inspired Minecraft mod featuring monsters, three haunted graveyard structures, trophies, alchemy, workshop decorations and three dimensional swords. Not affiliated with CD PROJEKT RED, Mojang or Microsoft.
+- Hunt monsters including werewolves, wraiths and noonwraiths. Learn their weaknesses in the in-game Bestiary.
+- Develop five Signs and equip gear from six schools. Choose from 18 armor sets, 12 school swords and eight bombs. Install Pufferfish’s Skills for the skill trees.
+- Trade in crowns. Each merchant has a budget, stock and buyback limits. Merchants buy finished school armor from you. Craft your own sets.
+- Hold Grave Blade in your main hand and press **B** to summon a temporary ally. It engages enemies, defends you and returns after combat.
+- Village Stories is a separate collection of 15 Russian-language stories. The Quest Authoring SDK includes templates and tools for making your own.
 
-## Install
-
-Minecraft **1.21.1**, **Fabric**, **Java 21**. Install Fabric API, GeckoLib **4.8.4** and Patchouli **1.21.1-93-FABRIC**, then put `witchersbestiary-0.20.0.jar` in your instance's `mods` folder. Remove older copies and back up worlds before updating.
-
-Tested baseline: Fabric Loader 0.19.5 and Fabric API 0.116.17+1.21.1. Optional Better Combat 2.3.2+1.21.1 requires PlayerAnimator and Cloth Config. Optional Simply Swords 1.63.0-1.21.1 requires its dependencies, including Architectury, Fzzy Config and SimplyTooltips. Install dependency versions compatible with Minecraft 1.21.1.
-
-## Features
-
-- Sixteen monster types including Grave Hag and Infernal Basilisk.
-- Three graveyards with loot, crypts and persistent limited guardian spawns.
-- Fifteen workshop blocks, a 45-slot Witcher Chest and weapon displays.
-- Steel Hunter Sword, Silver Witcher Sword and Grave Blade.
-- Sixteen trophy heads, eight oil categories and a bilingual Patchouli bestiary.
-- Configurable progressive difficulty and optional Trinkets/Mod Menu integration.
-
-## Build
-
-Use Java 21 and the supplied Gradle wrapper: `./gradlew build` (Windows: `.\gradlew.bat build`). The development game JAR is `build/libs/witchersbestiary-0.20.0-dev.jar`. Offline builds require cached dependencies. No development history or internal screenshots are included in this public snapshot.
-
-## Validation and limitations
-
-The preceding release candidate passed four targeted client profiles: required libraries, Better Combat, Simply Swords, and both together. Those are historical compatibility checks, not new stable-client tests or certification of every modpack. World generation, old-world migration and long multiplayer sessions were not retested for this release. New structures require unexplored chunks. Back up saves.
-
-See [release notes](docs/RELEASE_NOTES_0.19.0.md), [changelog](CHANGELOG.md) and [resource notices](NOTICE.md).
+See [release notes](RELEASE_NOTES_0.23.0.md), [changelog](CHANGELOG.md) and [resource notices](NOTICE.md). Unofficial fan project. No affiliation with CD PROJEKT RED, Mojang or Microsoft.

@@ -1,0 +1,2188 @@
+{
+  "schemaVersion": 1,
+  "id": "seventh_name:seventh_name",
+  "type": "PERSONAL",
+  "title": {
+    "key": "quest.seventh_name.title",
+    "fallback": "Седьмое имя"
+  },
+  "description": {
+    "key": "quest.seventh_name.description",
+    "fallback": "Смотритель Прохор просит разобраться со стуком из старого склепа."
+  },
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_nq02_prokhor"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "seventh_name:seventh_name"
+  },
+  "repeatable": false,
+  "start": "nq02_s01",
+  "dialogueLoops": true,
+  "placement": {
+    "strategy": "PREEXISTING_SITE"
+  },
+  "prologue": {
+    "start": "nq02_pro_intro_01",
+    "pages": [
+      {
+        "id": "nq02_pro_intro_01",
+        "line": {
+          "key": "quest.seventh_name.nq02_pro_intro_01",
+          "fallback": "Ты охотник на чудовищ? Хорошо. Я уж думал, не дождусь."
+        },
+        "replies": [
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_intro_01.r1",
+              "fallback": "Что случилось?"
+            },
+            "presentation": {
+              "type": "main"
+            },
+            "next": "nq02_pro_intro_02"
+          },
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_intro_01.r2",
+              "fallback": "Кто здесь похоронен?"
+            },
+            "presentation": {
+              "type": "optional"
+            },
+            "next": "nq02_pro_graves"
+          },
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_intro_01.r3",
+              "fallback": "Почему не обратился к деревенским?"
+            },
+            "presentation": {
+              "type": "optional"
+            },
+            "next": "nq02_pro_village"
+          },
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_intro_01.r4",
+              "fallback": "Вернусь позже."
+            },
+            "presentation": {
+              "type": "exit"
+            },
+            "next": "decline"
+          }
+        ]
+      },
+      {
+        "id": "nq02_pro_graves",
+        "line": {
+          "key": "quest.seventh_name.nq02_pro_graves",
+          "fallback": "Род древний, давно угасший. А в последнюю горячку сюда хоронили и простых. Шестерых. И лучше бы ты их не тревожил."
+        },
+        "replies": [
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_graves.r1",
+              "fallback": "Почему именно шестерых?"
+            },
+            "presentation": {
+              "type": "main"
+            },
+            "next": "nq02_pro_graves_2"
+          },
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_graves.r2",
+              "fallback": "Назад"
+            },
+            "presentation": {
+              "type": "back"
+            },
+            "next": "nq02_pro_intro_01"
+          }
+        ]
+      },
+      {
+        "id": "nq02_pro_graves_2",
+        "line": {
+          "key": "quest.seventh_name.nq02_pro_graves_2",
+          "fallback": "Так на плите написано."
+        },
+        "replies": [
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_graves_2.r1",
+              "fallback": "Назад"
+            },
+            "presentation": {
+              "type": "back"
+            },
+            "next": "nq02_pro_intro_01"
+          }
+        ]
+      },
+      {
+        "id": "nq02_pro_village",
+        "line": {
+          "key": "quest.seventh_name.nq02_pro_village",
+          "fallback": "Разве людям больше нечем заняться? У них скот, поля, дети. А я смотритель. Мне за мёртвыми следить положено."
+        },
+        "replies": [
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_village.r1",
+              "fallback": "Назад"
+            },
+            "presentation": {
+              "type": "back"
+            },
+            "next": "nq02_pro_intro_01"
+          }
+        ]
+      },
+      {
+        "id": "nq02_pro_intro_02",
+        "line": {
+          "key": "quest.seventh_name.nq02_pro_intro_02",
+          "fallback": "Мёртвые зашевелились. Три ночи подряд слышу стук из подземелья. И свечи гаснут. Все до одной."
+        },
+        "replies": [
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_intro_02.r1",
+              "fallback": "Кто-нибудь спускался вниз?"
+            },
+            "presentation": {
+              "type": "main"
+            },
+            "next": "nq02_pro_stairs"
+          },
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_intro_02.r2",
+              "fallback": "Ты сам что-нибудь видел?"
+            },
+            "presentation": {
+              "type": "optional"
+            },
+            "next": "nq02_pro_seen"
+          },
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_intro_02.r3",
+              "fallback": "Стук может быть не от призрака."
+            },
+            "presentation": {
+              "type": "optional"
+            },
+            "next": "nq02_pro_noise"
+          }
+        ]
+      },
+      {
+        "id": "nq02_pro_seen",
+        "line": {
+          "key": "quest.seventh_name.nq02_pro_seen",
+          "fallback": "Нет. И не желаю."
+        },
+        "replies": [
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_seen.r1",
+              "fallback": "Назад"
+            },
+            "presentation": {
+              "type": "back"
+            },
+            "next": "nq02_pro_intro_02"
+          }
+        ]
+      },
+      {
+        "id": "nq02_pro_noise",
+        "line": {
+          "key": "quest.seventh_name.nq02_pro_noise",
+          "fallback": "Можешь назвать это как угодно. Только сделай так, чтоб прекратилось."
+        },
+        "replies": [
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_noise.r1",
+              "fallback": "Назад"
+            },
+            "presentation": {
+              "type": "back"
+            },
+            "next": "nq02_pro_intro_02"
+          }
+        ]
+      },
+      {
+        "id": "nq02_pro_stairs",
+        "line": {
+          "key": "quest.seventh_name.nq02_pro_stairs",
+          "fallback": "Я спускался. Недалеко. У лестницы воздух холодный, а дальше будто кто-то стоит. Невидимый, но чувствуешь."
+        },
+        "replies": [
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_stairs.r1",
+              "fallback": "Девяносто крон. За призрака. Но если понадобится, осмотрю и захоронения."
+            },
+            "presentation": {
+              "type": "main"
+            },
+            "next": "nq02_pro_accept"
+          }
+        ]
+      },
+      {
+        "id": "nq02_pro_accept",
+        "line": {
+          "key": "quest.seventh_name.nq02_pro_accept",
+          "fallback": "Деньги получишь. Только не трогай ничего без нужды. Есть вещи, которым лучше оставаться под землёй."
+        },
+        "replies": [
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_accept.r1",
+              "fallback": "Беру заказ."
+            },
+            "presentation": {
+              "type": "main"
+            },
+            "next": "accept"
+          },
+          {
+            "label": {
+              "key": "quest.seventh_name.nq02_pro_accept.r2",
+              "fallback": "Вернусь позже."
+            },
+            "presentation": {
+              "type": "exit"
+            },
+            "next": "decline"
+          }
+        ]
+      }
+    ]
+  },
+  "locations": [
+    {
+      "id": "mausoleum",
+      "mode": "EXISTING",
+      "name": {
+        "key": "quest.seventh_name.mausoleum",
+        "fallback": "Мавзолей и склеп"
+      },
+      "position": {
+        "dimension": "minecraft:overworld",
+        "x": 0,
+        "y": 100,
+        "z": 0
+      },
+      "rotation": 0,
+      "points": [
+        {
+          "id": "entry",
+          "x": 6,
+          "y": 9,
+          "z": 25
+        },
+        {
+          "id": "prokhor",
+          "x": 5,
+          "y": 9,
+          "z": 28
+        },
+        {
+          "id": "yarina",
+          "x": 8,
+          "y": 9,
+          "z": 28
+        },
+        {
+          "id": "c01",
+          "x": 5,
+          "y": 10,
+          "z": 23
+        },
+        {
+          "id": "c02",
+          "x": 4,
+          "y": 10,
+          "z": 22
+        },
+        {
+          "id": "c03",
+          "x": 9,
+          "y": 10,
+          "z": 22
+        },
+        {
+          "id": "c04",
+          "x": 5,
+          "y": 3,
+          "z": 14
+        },
+        {
+          "id": "skull",
+          "x": 10,
+          "y": 3,
+          "z": 9
+        },
+        {
+          "id": "spawn",
+          "x": 6,
+          "y": 2,
+          "z": 10
+        },
+        {
+          "id": "reserve",
+          "x": 8,
+          "y": 2,
+          "z": 11
+        },
+        {
+          "id": "near",
+          "x": 6,
+          "y": 2,
+          "z": 11
+        },
+        {
+          "id": "far",
+          "x": 5,
+          "y": 2,
+          "z": 5
+        },
+        {
+          "id": "c06",
+          "x": 3,
+          "y": 3,
+          "z": 5
+        },
+        {
+          "id": "c07",
+          "x": 6,
+          "y": 2,
+          "z": 5
+        },
+        {
+          "id": "c08",
+          "x": 9,
+          "y": 1,
+          "z": 3
+        },
+        {
+          "id": "c09",
+          "x": 6,
+          "y": 3,
+          "z": 2
+        },
+        {
+          "id": "d03",
+          "x": 7,
+          "y": 3,
+          "z": 2
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "nq02_s01",
+      "line": {
+        "key": "quest.seventh_name.nq02_s01",
+        "fallback": "Деньги получишь. Только не трогай ничего без нужды."
+      },
+      "choices": [
+        {
+          "id": "nq02_s01_r1",
+          "label": {
+            "key": "quest.seventh_name.nq02_s01.r1",
+            "fallback": "Поговорю с Яриной."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "nq02_s02",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "quest_started",
+              "value": "true"
+            }
+          ],
+          "close": true
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.s01.hud",
+        "fallback": "Подтвердить заказ Прохору"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "prokhor"
+        },
+        "distance": true
+      },
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "nq02_s02",
+      "line": {
+        "key": "quest.seventh_name.nq02_s02",
+        "fallback": "Ты к Прохору? Слышала, он кого-то искал."
+      },
+      "choices": [
+        {
+          "id": "nq02_s02_r1",
+          "label": {
+            "key": "quest.seventh_name.nq02_s02.r1",
+            "fallback": "Тебе тоже что-то нужно от склепа?"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "yar_search"
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.s02.hud",
+        "fallback": "Расспросить Ярину"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "yarina"
+        },
+        "distance": true
+      },
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "yar_search",
+      "line": {
+        "key": "quest.seventh_name.yar_search",
+        "fallback": "Да. Только я ищу не чудовище."
+      },
+      "choices": [
+        {
+          "id": "yar_search_r1",
+          "label": {
+            "key": "quest.seventh_name.yar_search.r1",
+            "fallback": "Кого ищешь?"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "yar_sister"
+        },
+        {
+          "id": "yar_search_r2",
+          "label": {
+            "key": "quest.seventh_name.yar_search.r2",
+            "fallback": "Почему не спросишь Прохора?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "yar_prokhor"
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "yar_prokhor",
+      "line": {
+        "key": "quest.seventh_name.yar_prokhor",
+        "fallback": "Спрашивала. Он сказал, что детские воспоминания редко бывают правдивыми. Может, и так. Только на мой вопрос он до сих пор не ответил."
+      },
+      "choices": [
+        {
+          "id": "yar_prokhor_r1",
+          "label": {
+            "key": "quest.seventh_name.yar_prokhor.r1",
+            "fallback": "Назад"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "yar_search"
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "yar_sister",
+      "line": {
+        "key": "quest.seventh_name.yar_sister",
+        "fallback": "Сестру. Мирену. Она исчезла во время горячки. Мне тогда девять было. Говорили, что она убежала и принесла болезнь в деревню."
+      },
+      "choices": [
+        {
+          "id": "yar_sister_r1",
+          "label": {
+            "key": "quest.seventh_name.yar_sister.r1",
+            "fallback": "Есть причины думать иначе?"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "yar_register"
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "yar_register",
+      "line": {
+        "key": "quest.seventh_name.yar_register",
+        "fallback": "Она бы мать не бросила. Мать лежала здесь, внизу. Мирена сама носила ей еду.\n\nА ещё я видела старую запись. На ней семь имён. На плите осталось шесть."
+      },
+      "choices": [
+        {
+          "id": "yar_register_r1",
+          "label": {
+            "key": "quest.seventh_name.yar_register.r1",
+            "fallback": "Посмотрю, что там за записи."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "vestibule",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "yarina_met",
+              "value": "true"
+            }
+          ]
+        },
+        {
+          "id": "yar_register_r2",
+          "label": {
+            "key": "quest.seventh_name.yar_register.r2",
+            "fallback": "Ты уверена, что она умерла?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "yar_uncertain"
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "yar_uncertain",
+      "line": {
+        "key": "quest.seventh_name.yar_uncertain",
+        "fallback": "Нет. В этом и дело. Двадцать один год прошёл, а я даже не знаю, кого оплакиваю."
+      },
+      "choices": [
+        {
+          "id": "yar_uncertain_r1",
+          "label": {
+            "key": "quest.seventh_name.yar_uncertain.r1",
+            "fallback": "Назад"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "yar_register"
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "vestibule",
+      "line": {
+        "key": "quest.seventh_name.vestibule",
+        "fallback": "Осмотри плиту и реестр."
+      },
+      "choices": [
+        {
+          "id": "vestibule_r1",
+          "label": {
+            "key": "quest.seventh_name.vestibule.r1",
+            "fallback": "На плите место под седьмое имя. Камень стёсан гораздо позже остальных букв."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "confront_01",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "name_erased_found",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "register_read",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "target": "seventh_name:c01",
+          "site": {
+            "location": "mausoleum",
+            "point": "c01",
+            "block": "minecraft:candle"
+          },
+          "label": {
+            "key": "quest.seventh_name.c01.label",
+            "fallback": "Свежие свечи"
+          },
+          "count": 1,
+          "remember": "fresh_candles_found",
+          "optional": true,
+          "feedback": {
+            "key": "quest.seventh_name.c01.feedback",
+            "fallback": "Свежий воск на старом основании. Свечи недавно заменили."
+          },
+          "visual": "DEBRIS"
+        },
+        {
+          "type": "investigate_clue",
+          "target": "seventh_name:c02",
+          "site": {
+            "location": "mausoleum",
+            "point": "c02",
+            "block": "minecraft:stone_bricks"
+          },
+          "label": {
+            "key": "quest.seventh_name.c02.label",
+            "fallback": "Стёртая строка плиты"
+          },
+          "count": 1,
+          "remember": "name_erased_found",
+          "optional": false,
+          "feedback": {
+            "key": "quest.seventh_name.c02.feedback",
+            "fallback": "Шесть имён. Камень на месте седьмой строки стёсан позже остальных букв."
+          },
+          "visual": "GASH"
+        },
+        {
+          "type": "read_document",
+          "target": "seventh_name:c03",
+          "site": {
+            "location": "mausoleum",
+            "point": "c03",
+            "block": "minecraft:stone_bricks"
+          },
+          "label": {
+            "key": "quest.seventh_name.c03.label",
+            "fallback": "Ящик с реестром"
+          },
+          "count": 1,
+          "remember": "register_read",
+          "optional": false,
+          "feedback": {
+            "key": "quest.seventh_name.c03.feedback",
+            "fallback": "Запись исправляли. Причём не сразу. В ящике остались мел и чистая ткань."
+          },
+          "document": {
+            "title": "Погребальный реестр",
+            "text": "Запись о захоронении\n\nОсенний мор. Последнее погребение.\n\nЗлата, дочь Савы.\n\nРоман, сын Кондрата.\n\nВедана, жена Романа.\n\nТимофей, сын Микула.\n\nНастасья, вдова.\n\nОстромир, каменщик.\n\nМирена, дочь Златы.\n\nСемеро положены в общей камере. Разбирать останки не велено.\n\nПриписка другим почерком: «Последняя запись ошибочна. Девица Мирена покинула карантин до окончания затвора».",
+            "translations": {
+              "en_us": {
+                "title": "Burial register",
+                "text": "Burial record\n\nAutumn pestilence. Final burial.\n\nZlata, daughter of Sava.\n\nRoman, son of Kondrat.\n\nVedana, wife of Roman.\n\nTimofey, son of Mikula.\n\nNastasya, widow.\n\nOstromir, mason.\n\nMirena, daughter of Zlata.\n\nSeven laid in the common chamber. The remains are to be left undisturbed.\n\nIn another hand: “The last entry is in error. The maiden Mirena left quarantine before the confinement ended.”"
+              }
+            }
+          },
+          "highlight": true
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.vest.hud",
+        "fallback": "Осмотреть вестибюль и вернуться к Прохору"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "entry"
+        },
+        "distance": true
+      },
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "confront_01",
+      "line": {
+        "key": "quest.seventh_name.confront_01",
+        "fallback": "За двадцать лет тут кто только не лазил."
+      },
+      "choices": [
+        {
+          "id": "confront_01_r1",
+          "label": {
+            "key": "quest.seventh_name.confront_01.r1",
+            "fallback": "А в реестре имя было. Мирена."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "confront_02"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "confront_02",
+      "line": {
+        "key": "quest.seventh_name.confront_02",
+        "fallback": "Реестры тоже ошибаются."
+      },
+      "choices": [
+        {
+          "id": "confront_02_r1",
+          "label": {
+            "key": "quest.seventh_name.confront_02.r1",
+            "fallback": "Это не объясняет следы инструмента."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "confront_work"
+        },
+        {
+          "id": "confront_02_r2",
+          "label": {
+            "key": "quest.seventh_name.confront_02.r2",
+            "fallback": "Ты знаешь, что она осталась внутри?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "confront_inside"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "confront_work",
+      "line": {
+        "key": "quest.seventh_name.confront_work",
+        "fallback": "У тебя есть работа. Делай её."
+      },
+      "choices": [
+        {
+          "id": "confront_work_r1",
+          "label": {
+            "key": "quest.seventh_name.confront_work.r1",
+            "fallback": "Проверю склеп."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "nq02_s03"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "confront_inside",
+      "line": {
+        "key": "quest.seventh_name.confront_inside",
+        "fallback": "Сначала проверь склеп. Потом обвиняй живых."
+      },
+      "choices": [
+        {
+          "id": "confront_inside_r1",
+          "label": {
+            "key": "quest.seventh_name.confront_inside.r1",
+            "fallback": "Назад"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "confront_02"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "nq02_s03",
+      "line": {
+        "key": "quest.seventh_name.nq02_s03",
+        "fallback": "Осмотреть следы запирания и погребальную отметку."
+      },
+      "choices": [
+        {
+          "id": "nq02_s03_r1",
+          "label": {
+            "key": "quest.seventh_name.nq02_s03.r1",
+            "fallback": "Продолжить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "nq02_s04"
+        }
+      ],
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "target": "seventh_name:c04",
+          "site": {
+            "location": "mausoleum",
+            "point": "c04",
+            "block": "minecraft:stone_bricks"
+          },
+          "label": {
+            "key": "quest.seventh_name.c04.label",
+            "fallback": "Следы задвижки"
+          },
+          "count": 1,
+          "remember": "old_latch_found",
+          "optional": false,
+          "feedback": {
+            "key": "quest.seventh_name.c04.feedback",
+            "fallback": "Следы крепления снаружи. Из дальней камеры эту задвижку было не отодвинуть."
+          },
+          "visual": "TRACE"
+        },
+        {
+          "type": "interact_with_object",
+          "target": "seventh_name:efim_marker",
+          "site": {
+            "location": "mausoleum",
+            "point": "skull",
+            "block": "minecraft:skeleton_skull"
+          },
+          "label": {
+            "key": "quest.seventh_name.efim_marker.label",
+            "fallback": "Погребальная отметка Ефима"
+          },
+          "count": 1,
+          "remember": "efim_marker_found",
+          "optional": false,
+          "feedback": {
+            "key": "quest.seventh_name.efim_marker.feedback",
+            "fallback": "Ефим. Захоронен спустя годы после горячки."
+          }
+        }
+      ],
+      "autoAdvance": true,
+      "autoAdvanceMessage": {
+        "key": "quest.seventh_name.ghost.trigger",
+        "fallback": "Звук похож на тяжёлую задвижку. Но дверь за спиной неподвижна.\nЕфим: Не открывать...\nВедьмак: Кого ты здесь сторожишь?\nЕфим: До утра... Сказано... До утра..."
+      },
+      "hud": {
+        "key": "quest.seventh_name.s03.hud",
+        "fallback": "Исследовать лестницу и ближнюю камеру"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "near"
+        },
+        "distance": true
+      }
+    },
+    {
+      "id": "nq02_s04",
+      "line": {
+        "key": "quest.seventh_name.nq02_s04",
+        "fallback": "Уничтожить призрака Ефима."
+      },
+      "choices": [
+        {
+          "id": "nq02_s04_r1",
+          "label": {
+            "key": "quest.seventh_name.nq02_s04.r1",
+            "fallback": "Продолжить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "nq02_s05",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "ghost_defeated",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "autoAdvance": true,
+      "autoAdvanceMessage": {
+        "key": "quest.seventh_name.ghost.aftermath",
+        "fallback": "Призрак исчезает. У стены лежит старый железный крюк, которым когда-то удерживали дверную задвижку."
+      },
+      "objectives": [
+        {
+          "type": "kill",
+          "label": {
+            "key": "quest.seventh_name.ghost.kill",
+            "fallback": "Призрак Ефима"
+          },
+          "count": 1,
+          "entity": "witchersbestiary:wraith",
+          "instanceBound": true
+        }
+      ],
+      "onEnter": [
+        {
+          "type": "combat",
+          "id": "efim",
+          "entity": "witchersbestiary:wraith",
+          "count": 1,
+          "points": [
+            {
+              "site": {
+                "location": "mausoleum",
+                "point": "spawn"
+              }
+            }
+          ],
+          "completion": "defeat_all",
+          "onDeath": "retain",
+          "onLogout": "retain",
+          "onRemoval": "retry_once"
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.s04.hud",
+        "fallback": "Победить Ефима"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "near"
+        },
+        "distance": true
+      }
+    },
+    {
+      "id": "nq02_s05",
+      "line": {
+        "key": "quest.seventh_name.nq02_s05",
+        "fallback": "Расследовать гибель людей в дальней камере."
+      },
+      "choices": [
+        {
+          "id": "nq02_s05_r1",
+          "label": {
+            "key": "quest.seventh_name.nq02_s05.r1",
+            "fallback": "Мирена не сбежала."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "nq02_s06",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "name_erased_found",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "register_read",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "old_latch_found",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "vent_blocked_found",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "brazier_found",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "last_message_found",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "ghost_defeated",
+              "value": "true"
+            },
+            {
+              "type": "flag_not_equals",
+              "key": "prokhor_confessed",
+              "value": "true"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "truth_established",
+              "value": "true"
+            }
+          ]
+        },
+        {
+          "id": "nq02_s05_r2",
+          "label": {
+            "key": "quest.seventh_name.nq02_s05.r2",
+            "fallback": "Вернусь к Ярине."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "nq02_s07",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "prokhor_confessed",
+              "value": "true"
+            }
+          ],
+          "close": true
+        }
+      ],
+      "objectives": [
+        {
+          "type": "read_document",
+          "target": "seventh_name:c05",
+          "site": {
+            "location": "mausoleum",
+            "point": "skull",
+            "block": "minecraft:skeleton_skull"
+          },
+          "label": {
+            "key": "quest.seventh_name.c05.label",
+            "fallback": "Свёрток Ефима"
+          },
+          "count": 1,
+          "remember": "efim_note_read",
+          "optional": true,
+          "feedback": {
+            "key": "quest.seventh_name.c05.feedback",
+            "fallback": "Ефим слышал крики, но даже не знал, что происходило внизу. У свёртка лежат крюк, ключ и старые инструменты."
+          },
+          "document": {
+            "title": "Запись Ефима",
+            "text": "Прохор велел держать проход закрытым до утра. Сказал, горячка может перейти на тех, кто наверху.\n\nСначала они звали нас по именам. Потом только стучали.\n\nДевушка кричала, чтобы мы убрали плиту. Я не понял, какую.\n\nСтарик сказал, что к утру всё утихнет.\n\nК утру и вправду стало тихо.\n\nНе знаю, зачем записываю. Наверное, чтобы хоть кто-нибудь знал, что я слышал.",
+            "translations": {
+              "en_us": {
+                "title": "Yefim’s account",
+                "text": "Prokhor told me to keep the passage shut until morning. Said the fever might spread to those above.\n\nAt first they called us by name. Then they only knocked.\n\nThe girl shouted for us to move the slab. I didn’t know which one.\n\nThe old man said it would all be quiet by morning.\n\nAnd in the morning it was quiet.\n\nI don’t know why I’m writing this. So someone knows what I heard, I suppose."
+              }
+            }
+          },
+          "highlight": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "seventh_name:c06",
+          "site": {
+            "location": "mausoleum",
+            "point": "c06",
+            "block": "minecraft:stone_brick_wall"
+          },
+          "label": {
+            "key": "quest.seventh_name.c06.label",
+            "fallback": "Перекрытая вентиляция"
+          },
+          "count": 1,
+          "remember": "vent_blocked_found",
+          "optional": false,
+          "feedback": {
+            "key": "quest.seventh_name.c06.feedback",
+            "fallback": "Кто-то намеренно перекрыл отверстие. Не завалом. Каменная плита подогнана вручную."
+          },
+          "visual": "GASH"
+        },
+        {
+          "type": "investigate_clue",
+          "target": "seventh_name:c07",
+          "site": {
+            "location": "mausoleum",
+            "point": "c07",
+            "block": "minecraft:andesite_stairs"
+          },
+          "label": {
+            "key": "quest.seventh_name.c07.label",
+            "fallback": "Остатки жаровни"
+          },
+          "count": 1,
+          "remember": "brazier_found",
+          "optional": false,
+          "feedback": {
+            "key": "quest.seventh_name.c07.feedback",
+            "fallback": "Угли в закрытой камере. Без вентиляции здесь было нечем дышать."
+          },
+          "visual": "DEBRIS"
+        },
+        {
+          "type": "read_document",
+          "target": "seventh_name:c08",
+          "site": {
+            "location": "mausoleum",
+            "point": "c08",
+            "block": "minecraft:stone_bricks"
+          },
+          "label": {
+            "key": "quest.seventh_name.c08.label",
+            "fallback": "Последняя надпись"
+          },
+          "count": 1,
+          "remember": "last_message_found",
+          "optional": false,
+          "feedback": {
+            "key": "quest.seventh_name.c08.feedback",
+            "fallback": "Буквы вырезаны с внутренней стороны. Значит, тот, кто писал, ещё был жив после закрытия двери."
+          },
+          "document": {
+            "title": "Последняя надпись",
+            "text": "ЗДЕСЬ НЕЧЕМ ДЫШАТЬ\nОТКРОЙТЕ",
+            "translations": {
+              "en_us": {
+                "title": "The last inscription",
+                "text": "WE CAN’T BREATHE IN HERE\nOPEN UP"
+              }
+            }
+          },
+          "highlight": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "seventh_name:c09",
+          "site": {
+            "location": "mausoleum",
+            "point": "c09",
+            "block": "minecraft:skeleton_skull"
+          },
+          "label": {
+            "key": "quest.seventh_name.c09.label",
+            "fallback": "Лента Мирены"
+          },
+          "count": 1,
+          "remember": "ribbon_found",
+          "optional": true,
+          "feedback": {
+            "key": "quest.seventh_name.c09.feedback",
+            "fallback": "Мирена была здесь. Значит, она не сбежала. Её оставили вместе с остальными. В свёртке остались лента и медальон."
+          },
+          "visual": "DEBRIS"
+        },
+        {
+          "type": "read_document",
+          "target": "seventh_name:d03",
+          "site": {
+            "location": "mausoleum",
+            "point": "d03",
+            "block": "minecraft:candle"
+          },
+          "label": {
+            "key": "quest.seventh_name.d03.label",
+            "fallback": "Письмо Мирены"
+          },
+          "count": 1,
+          "remember": "mirena_letter_found",
+          "optional": true,
+          "feedback": {
+            "key": "quest.seventh_name.d03.feedback",
+            "fallback": "Она собиралась вернуться. И не хотела, чтобы младшая сестра подвергалась опасности."
+          },
+          "document": {
+            "title": "Слова Мирены",
+            "text": "Ярина, если это когда-нибудь попадёт к тебе, не сердись, что я ушла без тебя.\n\nМама всё спрашивает, когда ты придёшь. Я говорю, что скоро.\n\nНе ходи сюда. Слышишь? Даже если позовут.\n\nЯ скоро вернусь.\n\nТвоя Мирена.",
+            "translations": {
+              "en_us": {
+                "title": "Mirena’s words",
+                "text": "Yarina, if this ever reaches you, don’t be angry that I left without you.\n\nMother keeps asking when you’ll come. I tell her it’ll be soon.\n\nDon’t come here. Do you hear? Even if someone calls for you.\n\nI’ll be home soon.\n\nYour Mirena."
+              }
+            }
+          },
+          "highlight": true
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.s05.hud",
+        "fallback": "Исследовать склеп и предъявить улики Прохору"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "far"
+        },
+        "distance": true
+      },
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "nq02_s06",
+      "line": {
+        "key": "quest.seventh_name.nq02_s06",
+        "fallback": "Нет."
+      },
+      "choices": [
+        {
+          "id": "nq02_s06_r1",
+          "label": {
+            "key": "quest.seventh_name.nq02_s06.r1",
+            "fallback": "И остальные погибли не только от горячки."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "conf_smoke"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "conf_smoke",
+      "line": {
+        "key": "quest.seventh_name.conf_smoke",
+        "fallback": "Я не знал, что дым сделает с ними такое."
+      },
+      "choices": [
+        {
+          "id": "conf_smoke_r1",
+          "label": {
+            "key": "quest.seventh_name.conf_smoke.r1",
+            "fallback": "Зато знал, что они стучали."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "conf_knock"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "conf_knock",
+      "line": {
+        "key": "quest.seventh_name.conf_knock",
+        "fallback": "Знал.\n\nВверху было четверо. Двое детей. Если бы открыл, зараза могла вырваться наружу."
+      },
+      "choices": [
+        {
+          "id": "conf_knock_r1",
+          "label": {
+            "key": "quest.seventh_name.conf_knock.r1",
+            "fallback": "Ты мог хотя бы убрать плиту с вентиляции."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "conf_vent"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "conf_vent",
+      "line": {
+        "key": "quest.seventh_name.conf_vent",
+        "fallback": "Теперь знаю. Тогда думал, что оттуда идёт заражённый воздух."
+      },
+      "choices": [
+        {
+          "id": "conf_vent_r1",
+          "label": {
+            "key": "quest.seventh_name.conf_vent.r1",
+            "fallback": "Почему стёр имя Мирены?"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "conf_name"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "conf_name",
+      "line": {
+        "key": "quest.seventh_name.conf_name",
+        "fallback": "Потому что люди начали говорить, будто она принесла горячку. Я должен был сказать, что она осталась внутри.\n\nА тогда пришлось бы рассказать, кто её там оставил."
+      },
+      "choices": [
+        {
+          "id": "conf_name_r1",
+          "label": {
+            "key": "quest.seventh_name.conf_name.r1",
+            "fallback": "И ты позволил обвинить мёртвую девушку."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "conf_admit"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "conf_admit",
+      "line": {
+        "key": "quest.seventh_name.conf_admit",
+        "fallback": "Да.\n\nМне нечего на это ответить."
+      },
+      "choices": [
+        {
+          "id": "conf_admit_r1",
+          "label": {
+            "key": "quest.seventh_name.conf_admit.r1",
+            "fallback": "Я расскажу Ярине."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "nq02_s07",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "prokhor_confessed",
+              "value": "true"
+            }
+          ],
+          "close": true
+        },
+        {
+          "id": "conf_admit_r2",
+          "label": {
+            "key": "quest.seventh_name.conf_admit.r2",
+            "fallback": "Почему не признался позже?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "conf_later"
+        },
+        {
+          "id": "conf_admit_r3",
+          "label": {
+            "key": "quest.seventh_name.conf_admit.r3",
+            "fallback": "Ефим записал, что слышал крики."
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "conf_efim",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "efim_note_read",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "conf_later",
+      "line": {
+        "key": "quest.seventh_name.conf_later",
+        "fallback": "Каждый год думал, что скажу. Потом видел, как Ярина взрослеет, как люди строят дома, рожают детей. И казалось, что правда сделает только хуже."
+      },
+      "choices": [
+        {
+          "id": "conf_later_r1",
+          "label": {
+            "key": "quest.seventh_name.conf_later.r1",
+            "fallback": "Кому хуже?"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "conf_for_whom"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "conf_for_whom",
+      "line": {
+        "key": "quest.seventh_name.conf_for_whom",
+        "fallback": "Мне. Наверное, прежде всего мне."
+      },
+      "choices": [
+        {
+          "id": "conf_for_whom_r1",
+          "label": {
+            "key": "quest.seventh_name.conf_for_whom.r1",
+            "fallback": "Назад"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "conf_admit"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "conf_efim",
+      "line": {
+        "key": "quest.seventh_name.conf_efim",
+        "fallback": "Знал.\n\nМне нечего на это ответить."
+      },
+      "choices": [
+        {
+          "id": "conf_efim_r1",
+          "label": {
+            "key": "quest.seventh_name.conf_efim.r1",
+            "fallback": "Назад"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "conf_admit"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "nq02_s07",
+      "line": {
+        "key": "quest.seventh_name.nq02_s07",
+        "fallback": "Ты нашёл что-нибудь?"
+      },
+      "choices": [
+        {
+          "id": "nq02_s07_r1",
+          "label": {
+            "key": "quest.seventh_name.nq02_s07.r1",
+            "fallback": "Я нашёл Мирену. Она похоронена в дальней камере."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "yar_here",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "truth_established",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "prokhor_confessed",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.s07.hud",
+        "fallback": "Рассказать Ярине о Мирене"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "yarina"
+        },
+        "distance": true
+      },
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "yar_here",
+      "line": {
+        "key": "quest.seventh_name.yar_here",
+        "fallback": "Значит, всё это время была здесь."
+      },
+      "choices": [
+        {
+          "id": "yar_here_r1",
+          "label": {
+            "key": "quest.seventh_name.yar_here.r1",
+            "fallback": "Она осталась с матерью. Прохор запер дверь и перекрыл вентиляцию. Он слышал, как они просили открыть."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "yar_lied"
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "yar_lied",
+      "line": {
+        "key": "quest.seventh_name.yar_lied",
+        "fallback": "Подожди.\n\nОн говорил мне, что она сбежала."
+      },
+      "choices": [
+        {
+          "id": "yar_lied_r1",
+          "label": {
+            "key": "quest.seventh_name.yar_lied.r1",
+            "fallback": "Он солгал."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "yar_react"
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "yar_react",
+      "line": {
+        "key": "quest.seventh_name.yar_react",
+        "fallback": "Я двадцать один год боялась, что сестра была плохим человеком.\n\nОказывается, плохой человек всё это время жил рядом."
+      },
+      "choices": [
+        {
+          "id": "yar_react_r1",
+          "label": {
+            "key": "quest.seventh_name.yar_react.r1",
+            "fallback": "Прохор пытался защитить других."
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "yar_defend"
+        },
+        {
+          "id": "yar_react_r2",
+          "label": {
+            "key": "quest.seventh_name.yar_react.r2",
+            "fallback": "В ту ночь он не мог знать всего."
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "yar_uncertain_night"
+        },
+        {
+          "id": "yar_react_r3",
+          "label": {
+            "key": "quest.seventh_name.yar_react.r3",
+            "fallback": "Мирена оставила тебе письмо."
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "yar_letter",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "mirena_letter_found",
+              "value": "true"
+            }
+          ]
+        },
+        {
+          "id": "yar_react_r4",
+          "label": {
+            "key": "quest.seventh_name.yar_react.r4",
+            "fallback": "Он готов признаться."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "yar_context",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "yarina_informed",
+              "value": "true"
+            }
+          ]
+        },
+        {
+          "id": "yar_react_r5",
+          "label": {
+            "key": "quest.seventh_name.yar_react.r5",
+            "fallback": "Сначала закончу осмотр."
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "nq02_s05",
+          "close": true
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "yar_defend",
+      "line": {
+        "key": "quest.seventh_name.yar_defend",
+        "fallback": "Тогда почему он не рассказал правду, когда опасность миновала?"
+      },
+      "choices": [
+        {
+          "id": "yar_defend_r1",
+          "label": {
+            "key": "quest.seventh_name.yar_defend.r1",
+            "fallback": "Назад"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "yar_react"
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "yar_uncertain_night",
+      "line": {
+        "key": "quest.seventh_name.yar_uncertain_night",
+        "fallback": "За ошибку я, может, и смогла бы простить. Но за двадцать один год лжи — не знаю."
+      },
+      "choices": [
+        {
+          "id": "yar_uncertain_night_r1",
+          "label": {
+            "key": "quest.seventh_name.yar_uncertain_night.r1",
+            "fallback": "Назад"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "yar_react"
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "yar_letter",
+      "line": {
+        "key": "quest.seventh_name.yar_letter",
+        "fallback": "Значит, всё это время была здесь."
+      },
+      "choices": [
+        {
+          "id": "yar_letter_r1",
+          "label": {
+            "key": "quest.seventh_name.yar_letter.r1",
+            "fallback": "Назад"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "yar_react"
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "yar_context",
+      "line": {
+        "key": "quest.seventh_name.yar_context",
+        "fallback": "Я хочу, чтобы Мирену перестали называть беглянкой.\n\nНо Прохор стар. У него внучка. Она не виновата в том, что случилось."
+      },
+      "choices": [
+        {
+          "id": "yar_context_r1",
+          "label": {
+            "key": "quest.seventh_name.yar_context.r1",
+            "fallback": "Что ты предлагаешь?"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "nq02_s08"
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "nq02_s08",
+      "line": {
+        "key": "quest.seventh_name.nq02_s08",
+        "fallback": "Не знаю. Я слишком долго ждала правды, чтобы теперь понимать, что с ней делать."
+      },
+      "choices": [
+        {
+          "id": "nq02_s08_r1",
+          "label": {
+            "key": "quest.seventh_name.nq02_s08.r1",
+            "fallback": "Ты должен рассказать людям всё. И восстановить имя Мирены."
+          },
+          "presentation": {
+            "type": "important_choice"
+          },
+          "next": "nq02_s09a",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "truth_established",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "prokhor_confessed",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "yarina_informed",
+              "value": "true"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "ending",
+              "value": "public"
+            }
+          ],
+          "close": true
+        },
+        {
+          "id": "nq02_s08_r2",
+          "label": {
+            "key": "quest.seventh_name.nq02_s08.r2",
+            "fallback": "Ярина знает правду. Можно не превращать это в суд над стариком. Но он должен отдать ей все документы."
+          },
+          "presentation": {
+            "type": "important_choice"
+          },
+          "next": "nq02_s09b",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "truth_established",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "prokhor_confessed",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "yarina_informed",
+              "value": "true"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "ending",
+              "value": "private"
+            }
+          ],
+          "close": true
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "nq02_s09a",
+      "line": {
+        "key": "quest.seventh_name.nq02_s09a",
+        "fallback": "Я так и думал.\n\nЗнаешь, чего боюсь больше всего? Не того, что меня выгонят. А что кто-нибудь спросит, почему я не признался раньше."
+      },
+      "choices": [
+        {
+          "id": "nq02_s09a_r1",
+          "label": {
+            "key": "quest.seventh_name.nq02_s09a.r1",
+            "fallback": "И что ответишь?"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "public_fear"
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.public.hud",
+        "fallback": "Поговорить с Прохором о публичном признании"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "prokhor"
+        },
+        "distance": true
+      },
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "public_fear",
+      "line": {
+        "key": "quest.seventh_name.public_fear",
+        "fallback": "Правду. Что мне было страшно. И что я слишком долго называл этот страх заботой о других."
+      },
+      "choices": [
+        {
+          "id": "public_fear_r1",
+          "label": {
+            "key": "quest.seventh_name.public_fear.r1",
+            "fallback": "Выслушать Ярину."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "public_yarina",
+          "close": true
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "public_yarina",
+      "line": {
+        "key": "quest.seventh_name.public_yarina",
+        "fallback": "Я хочу, чтобы они знали.\n\nНе потому, что мне станет легче, когда Прохору станет хуже. Просто пусть перестанут говорить, будто Мирена убежала."
+      },
+      "choices": [
+        {
+          "id": "public_yarina_r1",
+          "label": {
+            "key": "quest.seventh_name.public_yarina.r1",
+            "fallback": "Вернуться к Прохору."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "public_sign",
+          "close": true
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.public.yar.hud",
+        "fallback": "Выслушать Ярину"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "yarina"
+        },
+        "distance": true
+      },
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "public_sign",
+      "line": {
+        "key": "quest.seventh_name.public_sign",
+        "fallback": "Я сам напишу признание. Пока руки ещё слушаются."
+      },
+      "choices": [
+        {
+          "id": "public_sign_r1",
+          "label": {
+            "key": "quest.seventh_name.public_sign.r1",
+            "fallback": "Передать Ярине признание и реестр."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "public_memory",
+          "close": true
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.public.sign.hud",
+        "fallback": "Получить свидетельство Прохора"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "prokhor"
+        },
+        "distance": true
+      },
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "public_memory",
+      "line": {
+        "key": "quest.seventh_name.public_memory",
+        "fallback": "Всё детство я пыталась вспомнить, какой Мирена была.\n\nА теперь, кажется, впервые могу перестать вспоминать, какой её считали другие."
+      },
+      "choices": [
+        {
+          "id": "public_memory_r1",
+          "label": {
+            "key": "quest.seventh_name.public_memory.r1",
+            "fallback": "Это не вернёт её."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "nq02_complete_a"
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.public.memory.hud",
+        "fallback": "Передать Ярине свидетельство"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "yarina"
+        },
+        "distance": true
+      },
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "nq02_complete_a",
+      "line": {
+        "key": "quest.seventh_name.nq02_complete_a",
+        "fallback": "Знаю.\n\nНо имя хотя бы вернёт."
+      },
+      "choices": [
+        {
+          "id": "nq02_complete_a_r1",
+          "label": {
+            "key": "quest.seventh_name.nq02_complete_a.r1",
+            "fallback": "Завершить дело."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "ending",
+              "value": "public"
+            }
+          ],
+          "ending": {
+            "id": "public",
+            "text": {
+              "key": "quest.seventh_name.ending.public",
+              "fallback": "Имя на камне. Ярина предъявила признание и реестр деревне, чтобы восстановить имя сестры. Прохор оставил обязанности смотрителя. Его внучка осталась в деревне и столкнулась с последствиями поступка деда. Ярина не простила Прохора, но теперь могла говорить о сестре без стыда."
+            },
+            "crowns": 90,
+            "rewards": [
+              {
+                "type": "item",
+                "item": "minecraft:iron_ingot",
+                "count": 2
+              },
+              {
+                "type": "item",
+                "item": "minecraft:candle",
+                "count": 1
+              }
+            ],
+            "failed": false
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "reward_claimed",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "nq02_s09b",
+      "line": {
+        "key": "quest.seventh_name.nq02_s09b",
+        "fallback": "Отдам.\n\nИ заплачу, как обещал."
+      },
+      "choices": [
+        {
+          "id": "nq02_s09b_r1",
+          "label": {
+            "key": "quest.seventh_name.nq02_s09b.r1",
+            "fallback": "Выслушать Ярину."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "private_yarina",
+          "close": true
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.private.hud",
+        "fallback": "Получить документы у Прохора"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "prokhor"
+        },
+        "distance": true
+      },
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "private_yarina",
+      "line": {
+        "key": "quest.seventh_name.private_yarina",
+        "fallback": "А в деревне так и будут говорить, что Мирена убежала?"
+      },
+      "choices": [
+        {
+          "id": "private_yarina_r1",
+          "label": {
+            "key": "quest.seventh_name.private_yarina.r1",
+            "fallback": "Можно сохранить свидетельство. Ты сама решишь, когда и кому его показать."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "private_accept"
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.private.yar.hud",
+        "fallback": "Передать Ярине документы"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "yarina"
+        },
+        "distance": true
+      },
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "private_accept",
+      "line": {
+        "key": "quest.seventh_name.private_accept",
+        "fallback": "Значит, мне придётся носить эту правду с собой.\n\nХорошо. Пока оставим так. Но не думайте, что я его простила."
+      },
+      "choices": [
+        {
+          "id": "private_accept_r1",
+          "label": {
+            "key": "quest.seventh_name.private_accept.r1",
+            "fallback": "Вернуться к Прохору."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "private_prokhor",
+          "close": true
+        }
+      ],
+      "speaker": "seventh_name:yarina"
+    },
+    {
+      "id": "private_prokhor",
+      "line": {
+        "key": "quest.seventh_name.private_prokhor",
+        "fallback": "Не думаю."
+      },
+      "choices": [
+        {
+          "id": "private_prokhor_r1",
+          "label": {
+            "key": "quest.seventh_name.private_prokhor.r1",
+            "fallback": "Продолжить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "private_memory"
+        }
+      ],
+      "hud": {
+        "key": "quest.seventh_name.private.pro.hud",
+        "fallback": "Вернуться к Прохору"
+      },
+      "navigation": {
+        "site": {
+          "location": "mausoleum",
+          "point": "prokhor"
+        },
+        "distance": true
+      },
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "private_memory",
+      "line": {
+        "key": "quest.seventh_name.private_memory",
+        "fallback": "Столько лет думал, что если никто не узнает, значит, однажды и сам забуду."
+      },
+      "choices": [
+        {
+          "id": "private_memory_r1",
+          "label": {
+            "key": "quest.seventh_name.private_memory.r1",
+            "fallback": "Не получилось?"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "nq02_complete_b"
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    },
+    {
+      "id": "nq02_complete_b",
+      "line": {
+        "key": "quest.seventh_name.nq02_complete_b",
+        "fallback": "Нет.\n\nТолько теперь стук прекратился. А мне отчего-то стало ещё хуже."
+      },
+      "choices": [
+        {
+          "id": "nq02_complete_b_r1",
+          "label": {
+            "key": "quest.seventh_name.nq02_complete_b.r1",
+            "fallback": "Завершить дело."
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "ending",
+              "value": "private"
+            }
+          ],
+          "ending": {
+            "id": "private",
+            "text": {
+              "key": "quest.seventh_name.ending.private",
+              "fallback": "То, что останется между нами. Ярина унесла письменное признание, исправленную копию реестра и вещи Мирены. Деревенская запись пока осталась прежней. Прохор остался смотрителем и добавил тридцать крон за то, что признание осталось в узком кругу."
+            },
+            "crowns": 120,
+            "rewards": [
+              {
+                "type": "item",
+                "item": "minecraft:iron_ingot",
+                "count": 2
+              },
+              {
+                "type": "item",
+                "item": "minecraft:candle",
+                "count": 2
+              }
+            ],
+            "failed": false
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "reward_claimed",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "speaker": "seventh_name:prokhor"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "quest.sdk_cooperative.title": "Шаблон совместного патруля",
+  "quest.sdk_cooperative.intro": "Технический шаблон для авторинга.",
+  "quest.sdk_cooperative.captain": "Начальник дозора",
+  "quest.sdk_cooperative.council": "Вместе выберите маршрут патруля.",
+  "quest.sdk_cooperative.road": "Наблюдать за дорогой",
+  "quest.sdk_cooperative.road.summary": "Наблюдать за дорогой",
+  "quest.sdk_cooperative.road.done": "Начальник записывает результат.",
+  "quest.sdk_cooperative.bridge": "Наблюдать за мостом",
+  "quest.sdk_cooperative.bridge.summary": "Наблюдать за мостом",
+  "quest.sdk_cooperative.bridge.done": "Начальник записывает результат."
+}

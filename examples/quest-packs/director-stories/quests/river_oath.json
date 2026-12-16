@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "director_stories:river_oath",
+  "type": "PERSONAL",
+  "title": "The River Oath",
+  "description": "Help settle a ferryman’s vow.",
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_director_keeper"
+  },
+  "access": {
+    "mode": "INDEPENDENT"
+  },
+  "repeatable": false,
+  "start": "council",
+  "director": {
+    "enabled": true,
+    "category": "village",
+    "themes": [
+      "social"
+    ],
+    "mechanics": [
+      "dialogue"
+    ],
+    "estimatedMinutes": 5,
+    "journey": "LOCAL",
+    "weight": 80,
+    "repeat": {
+      "mode": "ONCE"
+    },
+    "offerSources": [
+      "STORY_NPC"
+    ],
+    "dimensions": [
+      "minecraft:overworld"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "council",
+      "speaker": "director_stories:keeper",
+      "line": "He swore to leave the crossing if his daughter returned. She wants him to stay.",
+      "choices": [
+        {
+          "label": "Let the ferryman speak to his daughter.",
+          "ending": {
+            "id": "resolved",
+            "text": "The keeper records your answer.",
+            "crowns": 3,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ]
+}

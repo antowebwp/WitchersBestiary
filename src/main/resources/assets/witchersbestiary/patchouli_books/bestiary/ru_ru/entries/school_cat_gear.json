@@ -1,0 +1,31 @@
+{
+  "name": "Школа Кота",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:cat_silver_sword",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Танец клинков$()$(br)До четырёх зарядов. Каждый даёт 3,5% к скорости атаки и 4% к урону критического удара. Следующее попадание после четвёртого заряда рассекает цели в радиусе 2 блоков. Потеря 3 ед. здоровья или поглощения за удар, пауза 3,25 с или смена оружия сбрасывают серию."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Мастерская броня, 4 части$()$(br)Три удара с потерей здоровья чудовищем с интервалами до 2 с дают +8% скорости движения и +9% урона при падении на 3 с.$(br)Связанный навык — Ритм."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:cat_steel_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:cat_silver_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:cat_enhanced_template"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:cat_mastercrafted_template"
+    }
+  ]
+}

@@ -7,7 +7,7 @@ public record ProgressiveSettings(boolean enabled, int interval, double healthIn
         double damageCap, double bypassCap, Set<String> excluded, Set<String> elites) {
     public static final String DEFAULTS = """
 
-        # Progressive wild WB monsters; live settings. Overworld calendar days.
+        # Progressive wild WB monsters; live settings. Overworld age in 24000-tick days.
         progressiveEnabled=true
         progressiveDayInterval=25
         progressiveHealthIncrement=0.30

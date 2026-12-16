@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:copper_ores",
+    {
+      "id": "#c:ores",
+      "required": false
+    },
+    "minecraft:mossy_cobblestone"
+  ]
+}

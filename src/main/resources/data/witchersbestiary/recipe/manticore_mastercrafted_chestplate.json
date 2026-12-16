@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "witchersbestiary:manticore_mastercrafted_template"
+  },
+  "base": {
+    "item": "witchersbestiary:manticore_enhanced_chestplate"
+  },
+  "addition": {
+    "item": "witchersbestiary:fiend_eye"
+  },
+  "result": {
+    "id": "witchersbestiary:manticore_mastercrafted_chestplate"
+  }
+}

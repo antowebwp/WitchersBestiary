@@ -26,7 +26,7 @@ public final class HunterElixirItem extends Item {
     @Override public TypedActionResult<ItemStack> use(World world,PlayerEntity user,Hand hand){return ItemUsage.consumeHeldItem(world,user,hand);}
     @Override public ItemStack finishUsing(ItemStack stack,World world,LivingEntity user){
         if(world.isClient)return stack;
-        user.addStatusEffect(new StatusEffectInstance(effect,RelictElixirItem.DURATION,0)); user.emitGameEvent(GameEvent.DRINK);
+        user.addStatusEffect(new StatusEffectInstance(effect,com.witchersbestiary.equipment.armory.SchoolArmor.elixirDuration(user,RelictElixirItem.DURATION),0)); user.emitGameEvent(GameEvent.DRINK);
         if(user instanceof PlayerEntity player){
             if(player instanceof ServerPlayerEntity server)Criteria.CONSUME_ITEM.trigger(server,stack);
             player.incrementStat(Stats.USED.getOrCreateStat(this));

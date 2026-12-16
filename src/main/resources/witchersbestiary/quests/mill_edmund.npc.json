@@ -1,0 +1,24 @@
+{
+  "id": "witchersbestiary:mill_edmund",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_mill_edmund",
+  "name": {
+    "key": "quest.witchersbestiary.mill.npc.edmund",
+    "fallback": "Эдмунд"
+  },
+  "line": {
+    "key": "quest.witchersbestiary.mill.greeting.edmund",
+    "fallback": "Мельница? Я всё сказал, что знал."
+  },
+  "quest": "witchersbestiary:blood_at_old_mill",
+  "appearance": {
+    "body": "male",
+    "face": "male_02",
+    "hair": "short_gray",
+    "outfit": "traveler",
+    "accessories": [
+      "satchel",
+      "scarf"
+    ]
+  }
+}

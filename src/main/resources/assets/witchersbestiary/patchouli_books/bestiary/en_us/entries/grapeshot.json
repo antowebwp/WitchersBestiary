@@ -1,0 +1,27 @@
+{
+  "name": "Grapeshot",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:grapeshot",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/grapeshot.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Impact fragmentation hits enemies within 2.5 blocks with line of sight. The Manticore radius skills add up to 0.5 blocks."
+    },
+    {
+      "type": "witchersbestiary:weapon_balance",
+      "id": "grapeshot",
+      "profile": "GRAPESHOT",
+      "bomb": true
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/grapeshot"
+    }
+  ]
+}

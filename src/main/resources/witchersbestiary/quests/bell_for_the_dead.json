@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "id": "witchersbestiary:bell_for_the_dead",
+  "type": "COOPERATIVE",
+  "title": {
+    "key": "quest.witchersbestiary.bell.title",
+    "fallback": "A Bell for the Dead"
+  },
+  "description": {
+    "key": "quest.witchersbestiary.bell.greeting.radomir",
+    "fallback": "The second one vanished yesterday. The first went after the bell. The second went after him. The chapel was shut in my grandfather's day. There's nothing left to ring, but people still go. Find out why before the next night and I'll pay."
+  },
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_bell_radomir"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "witchersbestiary:bell_chapel_scene"
+  },
+  "repeatable": false,
+  "start": "witnesses",
+  "party": {
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "checkpointMembership": true
+  },
+  "nodes": [
+    {
+      "id": "witnesses",
+      "speaker": "witchersbestiary:bell_saveliy",
+      "line": {
+        "key": "quest.witchersbestiary.bell.witnesses.line",
+        "fallback": "My grandmother lived by the road when the fever came. She saw carts go up to the chapel and come back with empty blankets. Then the wind tore down the bell. Or that's what they told her to say."
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.bell.witnesses.hud",
+        "fallback": "Compare accounts with Saveliy"
+      },
+      "hint": {
+        "key": "quest.witchersbestiary.bell.witnesses.hint",
+        "fallback": "Mirena waits by the path. Saveliy is by the graves nearer the chapel."
+      },
+      "checkpoint": true,
+      "objectives": [
+        {
+          "type": "talk_to_npc",
+          "target": "witchersbestiary:bell_mirena",
+          "count": 1,
+          "label": {
+            "key": "quest.witchersbestiary.bell.goal.mirena",
+            "fallback": "Ask Mirena about the voice"
+          },
+          "line": {
+            "key": "quest.witchersbestiary.bell.testimony.mirena",
+            "fallback": "My son called me with one short 'Ma.' Last night I thought I heard it between the strokes. But when you want to hear someone that badly, even the wind sounds like kin."
+          }
+        },
+        {
+          "type": "talk_to_npc",
+          "target": "witchersbestiary:bell_saveliy",
+          "count": 1,
+          "label": {
+            "key": "quest.witchersbestiary.bell.goal.saveliy",
+            "fallback": "Ask Saveliy about the chapel"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "search",
+          "label": {
+            "key": "quest.witchersbestiary.bell.choice.search",
+            "fallback": "Let's see what's left by the door."
+          },
+          "next": "approach"
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "speaker": "witchersbestiary:bell_saveliy",
+      "line": {
+        "key": "quest.witchersbestiary.bell.approach.line",
+        "fallback": "They fitted a stout bar. As a boy I figured it was to keep the church silver safe. There'd never been any silver in there."
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.bell.approach.hud",
+        "fallback": "Show the finds to Saveliy"
+      },
+      "hint": {
+        "key": "quest.witchersbestiary.bell.approach.hint",
+        "fallback": "Use Witcher Senses. Start with the stones on the path, then check the door jamb."
+      },
+      "checkpoint": true,
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "target": "witchersbestiary:bell_drag_marks",
+          "site": {
+            "anchor": "witchersbestiary:bell_for_the_dead",
+            "x": 0,
+            "y": -1,
+            "z": 10,
+            "block": "minecraft:mossy_cobblestone"
+          },
+          "count": 1,
+          "order": 1,
+          "visual": "DRAG_MARKS",
+          "label": {
+            "key": "quest.witchersbestiary.bell.goal.drag_marks",
+            "fallback": "Examine the drag marks"
+          },
+          "feedback": {
+            "key": "quest.witchersbestiary.bell.feedback.drag_marks",
+            "fallback": "The grooves are old, but the splinter is fresh. Someone opened the door again."
+          }
+        },
+        {
+          "type": "investigate_clue",
+          "target": "witchersbestiary:bell_broken_bolt",
+          "site": {
+            "anchor": "witchersbestiary:bell_for_the_dead",
+            "x": 2,
+            "y": 0,
+            "z": 14,
+            "block": "minecraft:spruce_planks"
+          },
+          "count": 1,
+          "order": 2,
+          "visual": "GASH",
+          "label": {
+            "key": "quest.witchersbestiary.bell.goal.broken_bolt",
+            "fallback": "Examine the broken bar"
+          },
+          "feedback": {
+            "key": "quest.witchersbestiary.bell.feedback.broken_bolt",
+            "fallback": "The fastenings face out. The bar kept people in."
+          }
+        },
+        {
+          "type": "read_document",
+          "target": "witchersbestiary:bell_register",
+          "site": {
+            "anchor": "witchersbestiary:bell_for_the_dead",
+            "x": -2,
+            "y": 0,
+            "z": 16,
+            "block": "minecraft:chiseled_stone_bricks"
+          },
+          "count": 1,
+          "label": {
+            "key": "quest.witchersbestiary.bell.goal.register",
+            "fallback": "Read the closure record"
+          },
+          "feedback": {
+            "key": "quest.witchersbestiary.bell.feedback.register",
+            "fallback": "They counted the people they locked in. There is no separate tally of the sick."
+          },
+          "document": {
+            "title": "Chapel tally",
+            "text": "By order of the headman, bar the west door from the road. Seventeen souls from the far hamlet received before dusk. None to be let out until word comes. Two blankets returned dry.",
+            "translations": {
+              "ru_ru": {
+                "title": "Ведомость у часовни",
+                "text": "По приказу старосты запереть западную дверь со стороны дороги. До сумерек принято семнадцать душ из дальней слободы. Никого не выпускать без особого слова. Два одеяла возвращены сухими."
+              }
+            }
+          },
+          "order": 3
+        }
+      ],
+      "choices": [
+        {
+          "id": "compare",
+          "label": {
+            "key": "quest.witchersbestiary.bell.choice.compare",
+            "fallback": "That bar held the door shut from outside."
+          },
+          "next": "threshold"
+        }
+      ]
+    },
+    {
+      "id": "threshold",
+      "speaker": "witchersbestiary:bell_saveliy",
+      "line": {
+        "key": "quest.witchersbestiary.bell.threshold.line",
+        "fallback": "Stepa crawled out of the vestry at dawn. His friend ran for the woods when something in rags rose between the slabs. Stepa won't even open his shutters now."
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.bell.threshold.hud",
+        "fallback": "Prepare for the fight at the chapel"
+      },
+      "hint": {
+        "key": "quest.witchersbestiary.bell.threshold.hint",
+        "fallback": "Regroup with Saveliy. There is room to fight beyond the breach."
+      },
+      "checkpoint": true,
+      "choices": [
+        {
+          "id": "enter",
+          "label": {
+            "key": "quest.witchersbestiary.bell.choice.enter",
+            "fallback": "Stay by the gate. We'll clear the way."
+          },
+          "next": "fight"
+        }
+      ]
+    },
+    {
+      "id": "fight",
+      "speaker": "witchersbestiary:bell_saveliy",
+      "line": {
+        "key": "quest.witchersbestiary.bell.fight.line",
+        "fallback": "Stepa heard something scraping stone by the breach. He says it sounded nothing like a bell."
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.bell.fight.hud",
+        "fallback": "Return to Saveliy"
+      },
+      "hint": {
+        "key": "quest.witchersbestiary.bell.fight.hint",
+        "fallback": "Stay together in the yard beyond the entrance."
+      },
+      "objectives": [
+        {
+          "type": "kill",
+          "entity": "minecraft:zombie",
+          "count": 1,
+          "instanceBound": true,
+          "targetTag": "chapel_dead",
+          "label": {
+            "key": "quest.witchersbestiary.bell.goal.chapel_dead",
+            "fallback": "Defeat the chapel dead"
+          }
+        },
+        {
+          "type": "kill",
+          "entity": "minecraft:skeleton",
+          "count": 1,
+          "instanceBound": true,
+          "targetTag": "chapel_bones",
+          "label": {
+            "key": "quest.witchersbestiary.bell.goal.chapel_bones",
+            "fallback": "Defeat the skeleton by the breach"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "clear",
+          "label": {
+            "key": "quest.witchersbestiary.bell.choice.clear",
+            "fallback": "The way is clear. There's a recess behind the slabs."
+          },
+          "next": "last_signal"
+        }
+      ],
+      "onEnter": [
+        {
+          "type": "spawn_enemy",
+          "entity": "minecraft:zombie",
+          "tag": "chapel_dead",
+          "site": {
+            "anchor": "witchersbestiary:bell_for_the_dead",
+            "x": -2,
+            "y": 0,
+            "z": 20
+          }
+        },
+        {
+          "type": "spawn_enemy",
+          "entity": "minecraft:skeleton",
+          "tag": "chapel_bones",
+          "site": {
+            "anchor": "witchersbestiary:bell_for_the_dead",
+            "x": 2,
+            "y": 0,
+            "z": 21
+          }
+        }
+      ]
+    },
+    {
+      "id": "last_signal",
+      "speaker": "witchersbestiary:bell_saveliy",
+      "line": {
+        "key": "quest.witchersbestiary.bell.last_signal.line",
+        "fallback": "Grandmother used to hide letters under the windlass. She said the bell-ringer lowered them on a rope when there was nobody at the gate to take them. There may still be something in that recess."
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.bell.last_signal.hud",
+        "fallback": "Tell Saveliy about the note"
+      },
+      "hint": {
+        "key": "quest.witchersbestiary.bell.last_signal.hint",
+        "fallback": "Beyond the yard, look for a recess under what's left of the bell rope."
+      },
+      "checkpoint": true,
+      "objectives": [
+        {
+          "type": "read_document",
+          "target": "witchersbestiary:bell_last_note",
+          "site": {
+            "anchor": "witchersbestiary:bell_for_the_dead",
+            "x": 0,
+            "y": 0,
+            "z": 25,
+            "block": "minecraft:chiseled_stone_bricks"
+          },
+          "count": 1,
+          "label": {
+            "key": "quest.witchersbestiary.bell.goal.last_note",
+            "fallback": "Read the bell-ringer's note"
+          },
+          "feedback": {
+            "key": "quest.witchersbestiary.bell.feedback.last_note",
+            "fallback": "He rang for as long as he could. They never opened the door."
+          },
+          "document": {
+            "title": "Under the windlass",
+            "text": "The boy still has no fever. I asked them to let him out. The man behind the door said the headman's order stood, sick or well. Nobody answers now. If I can pull the rope once more, someone on the road might hear.",
+            "translations": {
+              "ru_ru": {
+                "title": "Под лебёдкой",
+                "text": "У мальчика так и нет жара. Просил выпустить его. За дверью сказали: приказ старосты один для больных и здоровых. Теперь за дверью молчат. Если дёрну верёвку ещё раз, кто-нибудь на дороге услышит."
+              }
+            }
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "tell_mirena",
+          "label": {
+            "key": "quest.witchersbestiary.bell.choice.tell_mirena",
+            "fallback": "He was calling for help. Mirena should know."
+          },
+          "next": "return"
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "speaker": "witchersbestiary:bell_mirena",
+      "line": {
+        "key": "quest.witchersbestiary.bell.return.line",
+        "fallback": "Maybe it wasn't my son I heard. But pull it all down and our children will remember only a story about a curse. We can fence off the stones. We can read the names out loud."
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.bell.return.hud",
+        "fallback": "Take Mirena's request to Radomir"
+      },
+      "hint": {
+        "key": "quest.witchersbestiary.bell.return.hint",
+        "fallback": "The headman waits at the start of the path. Regroup before you bring him a decision."
+      },
+      "checkpoint": true,
+      "choices": [
+        {
+          "id": "back",
+          "label": {
+            "key": "quest.witchersbestiary.bell.choice.back",
+            "fallback": "I'll tell Radomir what you said."
+          },
+          "next": "verdict"
+        }
+      ],
+      "objectives": [
+        {
+          "type": "talk_to_npc",
+          "target": "witchersbestiary:bell_mirena",
+          "count": 1,
+          "label": {
+            "key": "quest.witchersbestiary.bell.goal.mirena_return",
+            "fallback": "Hear Mirena out by the path"
+          }
+        }
+      ]
+    },
+    {
+      "id": "verdict",
+      "speaker": "witchersbestiary:bell_radomir",
+      "line": {
+        "key": "quest.witchersbestiary.bell.verdict.line",
+        "fallback": "They found the other man at the charcoal burners' hut. Alive. He saw a man at the windlass, with the stones showing through him, still pulling the rope. I'd take the walls down before anyone else goes in. Mirena wants the stones left for the names. Who'll guard the path this winter?"
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.bell.verdict.hud",
+        "fallback": "Decide the chapel's fate together"
+      },
+      "hint": {
+        "key": "quest.witchersbestiary.bell.verdict.hint",
+        "fallback": "Each party member votes with Radomir."
+      },
+      "choices": [
+        {
+          "id": "dismantle",
+          "label": {
+            "key": "quest.witchersbestiary.bell.choice.dismantle",
+            "fallback": "Dismantle the chapel"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "chapel_fate",
+              "value": "dismantle"
+            }
+          ],
+          "ending": {
+            "id": "chapel_marked_for_dismantling",
+            "text": {
+              "key": "quest.witchersbestiary.bell.ending.dismantle",
+              "fallback": "Radomir agreed to have the walls taken down and the path closed. He will give Mirena the note. She will have the paper, but the village will lose the names cut into the stones."
+            },
+            "crowns": 12,
+            "failed": false,
+            "summary": {
+              "key": "quest.witchersbestiary.bell.journal.dismantle",
+              "fallback": "The village will dismantle the chapel"
+            }
+          }
+        },
+        {
+          "id": "memorial",
+          "label": {
+            "key": "quest.witchersbestiary.bell.choice.memorial",
+            "fallback": "Keep the chapel as a memorial"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "chapel_fate",
+              "value": "memorial"
+            }
+          ],
+          "ending": {
+            "id": "chapel_marked_as_memorial",
+            "text": {
+              "key": "quest.witchersbestiary.bell.ending.memorial",
+              "fallback": "Radomir agreed to leave the walls and name the dead before the village. Mirena took on finding hands for a fence. Until it stands, the headman will have to keep a night watch on the path."
+            },
+            "crowns": 12,
+            "failed": false,
+            "summary": {
+              "key": "quest.witchersbestiary.bell.journal.memorial",
+              "fallback": "The chapel will stand as a memorial"
+            }
+          }
+        }
+      ],
+      "decision": {
+        "mode": "VOTE",
+        "rule": "MAJORITY",
+        "id": "chapel_fate"
+      }
+    }
+  ],
+  "location": {
+    "npcs": [
+      {
+        "profile": "witchersbestiary:bell_radomir",
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      {
+        "profile": "witchersbestiary:bell_mirena",
+        "x": 3,
+        "y": 0,
+        "z": 3
+      },
+      {
+        "profile": "witchersbestiary:bell_saveliy",
+        "x": -3,
+        "y": 0,
+        "z": 8
+      }
+    ],
+    "blocks": [
+      {
+        "x": 0,
+        "y": -1,
+        "z": 10,
+        "block": "minecraft:mossy_cobblestone"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 14,
+        "block": "minecraft:spruce_planks"
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "z": 16,
+        "block": "minecraft:chiseled_stone_bricks"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 25,
+        "block": "minecraft:chiseled_stone_bricks"
+      }
+    ]
+  }
+}

@@ -18,23 +18,32 @@ public final class ProceduralHunts {
  private static final Set<Identifier> IDS=ContractSpecies.ENTITIES.keySet().stream().map(ProceduralHunts::id).collect(java.util.stream.Collectors.toUnmodifiableSet());
  private static final Identifier FRENZY=Identifier.of("witchersbestiary:procedural_frenzy");
  public static Identifier id(String species){return Identifier.of("witchersbestiary:procedural_"+species);}
- public static boolean isDefinition(Identifier id){return IDS.contains(id);}
+ public static boolean regular(Identifier id){return IDS.contains(id);}
+ public static boolean isDefinition(Identifier id){return regular(id)||LegendaryHunts.variant(id);}
+ public static ProceduralProfile profile(ContractDefinition definition,long seed){
+  var species=ContractSpecies.species(definition.target().getPath());
+  return LegendaryHunts.variant(definition.id())?ProceduralProfile.legendary(seed,species):ProceduralProfile.generate(seed,species);
+ }
  public static ProceduralCombat combat(Entity e){return e instanceof DrownerEntity d?d.procedural:e instanceof GhoulEntity g?g.procedural:e instanceof FogletEntity f?f.procedural:e instanceof ContractTargetAccess a?a.witcher$combat():null;}
  public static UUID binding(Entity e){return e instanceof DrownerEntity d?d.huntContract:e instanceof GhoulEntity g?g.huntContract:e instanceof FogletEntity f?f.huntContract:e instanceof ContractTargetAccess a?a.witcher$contract():null;}
- public static void bind(MobEntity e,ContractInstance c){var data=new ProceduralCombat(c.procedural);if(e instanceof DrownerEntity d){d.huntContract=c.id();d.procedural=data;d.setBaby(false);}else if(e instanceof GhoulEntity g){g.huntContract=c.id();g.procedural=data;}else if(e instanceof FogletEntity f){f.huntContract=c.id();f.procedural=data;}else {((ContractTargetAccess)e).witcher$bind(c.id(),data);if(e instanceof WerewolfEntity wolf)wolf.prepareContractForm();}}
- public static ContractDefinition snapshot(ContractDefinition d,ProceduralProfile p){int ordinal=p.tier().ordinal();int[] range=switch(p.species()){
-  case "drowner","ghoul"->new int[]{80,160};
-  case "foglet","endrega"->new int[]{160,300};
-  case "noonwraith","specter"->new int[]{250,450};
-  case "katakan","werewolf"->new int[]{450,750};
-  case "leshen","fiend"->new int[]{700,1200};
-  case "griffin","grave_hag"->new int[]{800,1400};
-  default->throw new IllegalArgumentException("Unknown contract species: "+p.species());
- };int crowns=range[0]+(range[1]-range[0])*ordinal/3+Math.floorMod(p.seed(),(range[1]-range[0])/3+1);return new ContractDefinition(d.id(),d.name(),d.description(),d.target(),1,ordinal+1,new ContractDefinition.Reward((ordinal+1)*30,List.of(new ContractDefinition.ItemReward(Identifier.of("witchersbestiary:witcher_crown"),crowns))),d.minimumLevel(),d.dimension(),d.durationMillis());}
+ public static void bind(MobEntity e,ContractInstance c){var data=new ProceduralCombat(c.procedural);if(e instanceof DrownerEntity d){d.huntContract=c.id();d.procedural=data;d.setBaby(false);}else if(e instanceof GhoulEntity g){g.huntContract=c.id();g.procedural=data;}else if(e instanceof FogletEntity f){f.huntContract=c.id();f.procedural=data;}else ((ContractTargetAccess)e).witcher$bind(c.id(),data);}
+ public static ContractDefinition snapshot(ContractDefinition d,ProceduralProfile p){int ordinal=p.tier().ordinal();int minimum = switch (p.tier()) { case COMMON -> 35; case RARE -> 80; case EPIC -> 170; case LEGENDARY -> 240; };
+  int maximum = switch (p.tier()) { case COMMON -> 75; case RARE -> 160; case EPIC -> 300; case LEGENDARY -> 360; };
+  int crowns = minimum + Math.floorMod(p.seed(), maximum - minimum + 1);
+  return new ContractDefinition(d.id(),d.name(),d.description(),d.target(),1,ordinal+1,new ContractDefinition.Reward((ordinal+1)*30,List.of(new ContractDefinition.ItemReward(Identifier.of("witchersbestiary:witcher_crown"),crowns))),d.minimumLevel(),d.dimension(),d.durationMillis());}
  public static boolean safe(ServerWorld w,ContractInstance c,BlockPos at){
  if(!com.witchersbestiary.contracts.tracking.Investigations.safeClue(w,at)||w.isNearOccupiedPointOfInterest(at))return false;
  for(int dx=-3;dx<=3;dx++)for(int dz=-3;dz<=3;dz++){if(w.getChunkManager().getWorldChunk((at.getX()+dx)>>4,(at.getZ()+dz)>>4)==null)return false;for(int y=0;y<=5;y++){var state=w.getBlockState(at.add(dx,y,dz));if(state.hasBlockEntity()||state.isIn(net.minecraft.registry.tag.BlockTags.PLANKS)||state.isIn(net.minecraft.registry.tag.BlockTags.DOORS)||state.isIn(net.minecraft.registry.tag.BlockTags.STONE_BRICKS))return false;}}
- var type=ContractSpecies.type(c.procedural.species());double half=type.getWidth()/2.0;var box=new net.minecraft.util.math.Box(at.getX()+.5-half,at.getY(),at.getZ()+.5-half,at.getX()+.5+half,at.getY()+type.getHeight(),at.getZ()+.5+half);for(int x=net.minecraft.util.math.MathHelper.floor(box.minX)>>4;x<=net.minecraft.util.math.MathHelper.floor(box.maxX)>>4;x++)for(int z=net.minecraft.util.math.MathHelper.floor(box.minZ)>>4;z<=net.minecraft.util.math.MathHelper.floor(box.maxZ)>>4;z++)if(w.getChunkManager().getWorldChunk(x,z)==null)return false;for(double x:new double[]{box.minX+.01,box.maxX-.01})for(double z:new double[]{box.minZ+.01,box.maxZ-.01})if(!com.witchersbestiary.contracts.tracking.Investigations.safeClue(w,BlockPos.ofFloored(x,at.getY(),z)))return false;return !w.isOutOfHeightLimit(net.minecraft.util.math.BlockPos.ofFloored(box.maxX,box.maxY,box.maxZ))&&w.getWorldBorder().contains(box)&&!w.containsFluid(box)&&w.isSpaceEmpty(box);
+ var type=ContractSpecies.type(c.procedural.species());
+ if (c.procedural.species().equals("griffin")) {
+  var flightSpace = new net.minecraft.util.math.Box(at).expand(5, 0, 5).stretch(0, 11, 0);
+  for (int x = (at.getX() - 5) >> 4; x <= (at.getX() + 5) >> 4; x++)
+   for (int z = (at.getZ() - 5) >> 4; z <= (at.getZ() + 5) >> 4; z++)
+    if (w.getChunkManager().getWorldChunk(x,z) == null) return false;
+  if (w.isOutOfHeightLimit(at.up(12)) || !w.getWorldBorder().contains(flightSpace)
+      || !w.isSpaceEmpty(flightSpace) || w.containsFluid(flightSpace)) return false;
+ }
+ double half=type.getWidth()/2.0;var box=new net.minecraft.util.math.Box(at.getX()+.5-half,at.getY(),at.getZ()+.5-half,at.getX()+.5+half,at.getY()+type.getHeight(),at.getZ()+.5+half);for(int x=net.minecraft.util.math.MathHelper.floor(box.minX)>>4;x<=net.minecraft.util.math.MathHelper.floor(box.maxX)>>4;x++)for(int z=net.minecraft.util.math.MathHelper.floor(box.minZ)>>4;z<=net.minecraft.util.math.MathHelper.floor(box.maxZ)>>4;z++)if(w.getChunkManager().getWorldChunk(x,z)==null)return false;for(double x:new double[]{box.minX+.01,box.maxX-.01})for(double z:new double[]{box.minZ+.01,box.maxZ-.01})if(!com.witchersbestiary.contracts.tracking.Investigations.safeClue(w,BlockPos.ofFloored(x,at.getY(),z)))return false;return !w.isOutOfHeightLimit(net.minecraft.util.math.BlockPos.ofFloored(box.maxX,box.maxY,box.maxZ))&&w.getWorldBorder().contains(box)&&!w.containsFluid(box)&&w.isSpaceEmpty(box);
  }
 
  public static boolean spawn(ServerPlayerEntity p,ContractInstance c,BlockPos at){
@@ -53,7 +62,7 @@ public final class ProceduralHunts {
   if(!e.isAlive()){cleanup(e,w);return;}
   var c=ContractState.get(w.getServer()).find(binding(e));
   if(c==null||c.procedural==null||!c.procedural.equals(state.profile)||c.hunt==null||!e.getUuid().equals(c.hunt.target)||c.status()!=ContractInstance.Status.ACCEPTED){cleanup(e,w);e.discard();return;}
-  if(e.age%10==0)SwampLord.updateBar(e,state.displayName,switch(state.profile.tier()){case COMMON->BossBar.Color.WHITE;case RARE->BossBar.Color.BLUE;case EPIC->BossBar.Color.PURPLE;});
+  if(e.age%10==0)SwampLord.updateBar(e,state.displayName,switch(state.profile.tier()){case COMMON->BossBar.Color.WHITE;case RARE->BossBar.Color.BLUE;case EPIC->BossBar.Color.PURPLE;case LEGENDARY->BossBar.Color.RED;});
   if(state.poison>0)state.poison--;
   if(e instanceof GhoulEntity g)GraveDevourer.combatTick(g,w,state.profile.has(ContractAbility.FRENZY));
   if(e instanceof DrownerEntity d){

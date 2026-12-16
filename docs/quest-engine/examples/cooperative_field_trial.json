@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "id": "example:cooperative_field_trial",
+  "type": "COOPERATIVE",
+  "title": {
+    "key": "quest.witchersbestiary.field_trial.title",
+    "fallback": "Cooperative field trial"
+  },
+  "description": "Investigate the storehouse together and defeat its guard.",
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_field_keeper"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "example:field_storehouse"
+  },
+  "repeatable": false,
+  "start": "search",
+  "nodes": [
+    {
+      "id": "search",
+      "line": "Read the marked inscription and examine the mossy clue with Witcher Senses.",
+      "checkpoint": true,
+      "objectives": [
+        {
+          "type": "read_document",
+          "label": "Read the inscription",
+          "count": 1,
+          "target": "example:anchor_document",
+          "document": {
+            "title": "Storehouse ledger",
+            "text": "A guard is posted at the far end."
+          },
+          "site": {
+            "anchor": "example:cooperative_field_trial",
+            "x": 2,
+            "y": 0,
+            "z": 0,
+            "block": "minecraft:chiseled_stone_bricks"
+          }
+        },
+        {
+          "type": "investigate_clue",
+          "label": "Inspect mossy stone",
+          "count": 1,
+          "target": "example:anchor_clue",
+          "site": {
+            "anchor": "example:cooperative_field_trial",
+            "x": 4,
+            "y": 0,
+            "z": 0,
+            "block": "minecraft:mossy_cobblestone"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "label": "Clear the guard.",
+          "next": "fight",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "searched",
+              "value": "yes"
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "mode": "LEADER"
+      }
+    },
+    {
+      "id": "fight",
+      "line": "Defeat the guard and return to me.",
+      "objectives": [
+        {
+          "type": "kill",
+          "label": "Defeat the guard",
+          "entity": "minecraft:husk",
+          "count": 1,
+          "instanceBound": true,
+          "targetTag": "guard"
+        }
+      ],
+      "onEnter": [
+        {
+          "type": "spawn_enemy",
+          "tag": "guard",
+          "entity": "minecraft:husk",
+          "site": {
+            "anchor": "example:cooperative_field_trial",
+            "x": 7,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "key": "quest.witchersbestiary.field_trial.guard_gone",
+            "fallback": "The guard is gone."
+          },
+          "next": "regroup"
+        }
+      ]
+    },
+    {
+      "id": "regroup",
+      "line": {
+        "key": "quest.witchersbestiary.field_trial.regroup",
+        "fallback": "Regroup here. New members can join this run before the decision."
+      },
+      "checkpoint": true,
+      "choices": [
+        {
+          "label": {
+            "key": "quest.witchersbestiary.field_trial.discuss",
+            "fallback": "Discuss what to do with the storehouse."
+          },
+          "next": "verdict"
+        }
+      ]
+    },
+    {
+      "id": "verdict",
+      "line": {
+        "key": "quest.witchersbestiary.field_trial.verdict",
+        "fallback": "Should the storehouse stay open or be sealed?"
+      },
+      "decision": {
+        "mode": "VOTE",
+        "rule": "MAJORITY",
+        "id": "storehouse"
+      },
+      "choices": [
+        {
+          "id": "open",
+          "label": {
+            "key": "quest.witchersbestiary.field_trial.open",
+            "fallback": "Keep the storehouse open."
+          },
+          "ending": {
+            "id": "opened",
+            "text": {
+              "key": "quest.witchersbestiary.field_trial.opened",
+              "fallback": "The storehouse is open to travelers."
+            },
+            "crowns": 10,
+            "failed": false
+          }
+        },
+        {
+          "id": "seal",
+          "label": {
+            "key": "quest.witchersbestiary.field_trial.seal",
+            "fallback": "Seal the storehouse."
+          },
+          "ending": {
+            "id": "sealed",
+            "text": {
+              "key": "quest.witchersbestiary.field_trial.sealed",
+              "fallback": "The storehouse has been sealed."
+            },
+            "crowns": 10,
+            "failed": false
+          }
+        },
+        {
+          "id": "claim_storehouse",
+          "label": {
+            "key": "quest.witchersbestiary.field_trial.claim",
+            "fallback": "Claim it with a diamond seal."
+          },
+          "conditions": [
+            {
+              "type": "has_item",
+              "item": "minecraft:diamond",
+              "count": 1
+            }
+          ],
+          "ending": {
+            "id": "claimed",
+            "text": {
+              "key": "quest.witchersbestiary.field_trial.claimed",
+              "fallback": "The group takes charge of the storehouse."
+            },
+            "crowns": 10,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ],
+  "location": {
+    "npcs": [
+      {
+        "profile": "example:field_keeper",
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    ],
+    "blocks": [
+      {
+        "x": 2,
+        "y": 0,
+        "z": 0,
+        "block": "minecraft:chiseled_stone_bricks"
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "z": 0,
+        "block": "minecraft:mossy_cobblestone"
+      }
+    ]
+  },
+  "party": {
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "checkpointMembership": true
+  },
+  "revision": 2
+}

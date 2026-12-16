@@ -1,27 +1,96 @@
 {
   "parent": "witchersbestiary:block/foglet_head",
+  "gui_light": "side",
   "display": {
     "gui": {
       "rotation": [
-        25,
-        215,
+        12,
+        161,
         0
       ],
       "translation": [
         0,
-        0,
+        1.322,
         0
       ],
       "scale": [
-        0.68,
-        0.68,
-        0.68
+        1.04,
+        1.04,
+        1.04
       ]
     },
     "ground": {
       "rotation": [
         0,
         0,
+        -12
+      ],
+      "translation": [
+        0,
+        2.8,
+        0
+      ],
+      "scale": [
+        0.52,
+        0.52,
+        0.52
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        1.373,
+        -0.55
+      ],
+      "scale": [
+        1.08,
+        1.08,
+        1.08
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        5,
+        151,
+        -8
+      ],
+      "translation": [
+        -2.4,
+        4.5,
+        0
+      ],
+      "scale": [
+        0.52,
+        0.52,
+        0.52
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        5,
+        151,
+        -8
+      ],
+      "translation": [
+        -2.4,
+        4.5,
+        0
+      ],
+      "scale": [
+        0.52,
+        0.52,
+        0.52
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        4,
+        -115,
         0
       ],
       "translation": [
@@ -30,94 +99,26 @@
         0
       ],
       "scale": [
-        0.4,
-        0.4,
-        0.4
-      ]
-    },
-    "fixed": {
-      "rotation": [
-        0,
-        180,
-        0
-      ],
-      "translation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.7,
-        0.7,
-        0.7
-      ]
-    },
-    "thirdperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        0
-      ],
-      "translation": [
-        0,
-        1,
-        0
-      ],
-      "scale": [
-        0.32,
-        0.32,
-        0.32
+        0.57,
+        0.57,
+        0.57
       ]
     },
     "thirdperson_lefthand": {
       "rotation": [
-        0,
-        90,
+        4,
+        -115,
         0
       ],
       "translation": [
         0,
-        1,
+        2,
         0
       ],
       "scale": [
-        0.32,
-        0.32,
-        0.32
-      ]
-    },
-    "firstperson_righthand": {
-      "rotation": [
-        5,
-        135,
-        0
-      ],
-      "translation": [
-        -1.5,
-        3,
-        -1
-      ],
-      "scale": [
-        0.48,
-        0.48,
-        0.48
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        5,
-        -135,
-        0
-      ],
-      "translation": [
-        1.5,
-        3,
-        -1
-      ],
-      "scale": [
-        0.48,
-        0.48,
-        0.48
+        0.57,
+        0.57,
+        0.57
       ]
     }
   }

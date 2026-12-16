@@ -1,0 +1,7 @@
+{
+  "id": "broken_fish_trap:net_mender",
+  "quest": "broken_fish_trap:broken_fish_trap",
+  "entity": "minecraft:villager",
+  "tag": "net_mender",
+  "name": "Net mender"
+}

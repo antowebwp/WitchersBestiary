@@ -1,0 +1,2493 @@
+{
+  "schemaVersion": 1,
+  "id": "last_candle:last_candle",
+  "type": "PERSONAL",
+  "title": "Пока не погаснет последняя свеча",
+  "description": "Свечник Велимир просит разобраться со стуком за запертой дверью.",
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_last_candle_velimir"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "last_candle:last_candle"
+  },
+  "repeatable": false,
+  "start": "st10",
+  "dialogueLoops": true,
+  "prologue": {
+    "start": "d_intro_01",
+    "pages": [
+      {
+        "id": "d_intro_01",
+        "line": "Вы охотник? Простите за беспорядок. Я уже неделю не сплю как следует. За дверью кто-то стучит. А огни гаснут, сколько ни ставь свечей",
+        "replies": [
+          {
+            "label": "Какая дверь?",
+            "next": "d_intro_02",
+            "presentation": {
+              "type": "main"
+            }
+          },
+          {
+            "label": "Кто ещё живёт в доме?",
+            "next": "d_intro_03",
+            "presentation": {
+              "type": "optional"
+            }
+          },
+          {
+            "label": "Почему не позвали соседей?",
+            "next": "d_intro_04",
+            "presentation": {
+              "type": "optional"
+            }
+          }
+        ],
+        "emotion": "greet"
+      },
+      {
+        "id": "d_intro_02",
+        "line": "В конце коридора. Комната пустует. Я её не открываю. Не могу",
+        "replies": [
+          {
+            "label": "Почему?",
+            "next": "d_intro_05",
+            "presentation": {
+              "type": "optional"
+            }
+          },
+          {
+            "label": "Что слышали?",
+            "next": "d_intro_06",
+            "presentation": {
+              "type": "optional"
+            }
+          },
+          {
+            "label": "Я осмотрю дом",
+            "next": "d_intro_accept",
+            "presentation": {
+              "type": "main"
+            }
+          }
+        ],
+        "emotion": "think"
+      },
+      {
+        "id": "d_intro_03",
+        "line": "Один живу. Жена давно умерла. Дочь... уехала. Это всё, что вам нужно знать сейчас",
+        "replies": [
+          {
+            "label": "Куда уехала дочь?",
+            "next": "d_intro_07",
+            "presentation": {
+              "type": "optional"
+            }
+          },
+          {
+            "label": "Расскажите о звуках",
+            "next": "d_intro_06",
+            "presentation": {
+              "type": "optional"
+            }
+          },
+          {
+            "label": "Осмотрю дом",
+            "next": "d_intro_accept",
+            "presentation": {
+              "type": "main"
+            }
+          }
+        ],
+        "emotion": "think"
+      },
+      {
+        "id": "d_intro_04",
+        "line": "Соседи умеют только шум поднимать. В прошлый раз чуть дверь с петель не сняли. Заплачу, если сделаете дело тихо",
+        "replies": [
+          {
+            "label": "Что за дверь?",
+            "next": "d_intro_02",
+            "presentation": {
+              "type": "optional"
+            }
+          },
+          {
+            "label": "Согласен осмотреть",
+            "next": "d_intro_accept",
+            "presentation": {
+              "type": "main"
+            }
+          },
+          {
+            "label": "Пока не берусь",
+            "next": "d_decline",
+            "presentation": {
+              "type": "exit"
+            }
+          }
+        ],
+        "emotion": "think"
+      },
+      {
+        "id": "d_intro_05",
+        "line": "Потому что там всё осталось на своих местах. Не люблю, когда чужие трогают семейное",
+        "replies": [
+          {
+            "label": "Без осмотра ничего не обещаю",
+            "next": "d_intro_accept",
+            "presentation": {
+              "type": "main"
+            }
+          },
+          {
+            "label": "Так откуда стук?",
+            "next": "d_intro_06",
+            "presentation": {
+              "type": "optional"
+            }
+          }
+        ],
+        "emotion": "think"
+      },
+      {
+        "id": "d_intro_06",
+        "line": "Три удара. Иногда голос. Слова разобрать не всегда могу. И каждый раз тухнет свеча у двери",
+        "replies": [
+          {
+            "label": "Призрак мог остаться привязан к вещи",
+            "next": "d_intro_08",
+            "presentation": {
+              "type": "main"
+            }
+          },
+          {
+            "label": "Осмотрю дом",
+            "next": "d_intro_accept",
+            "presentation": {
+              "type": "main"
+            }
+          },
+          {
+            "label": "Мне это не подходит",
+            "next": "d_decline",
+            "presentation": {
+              "type": "exit"
+            }
+          }
+        ],
+        "emotion": "think"
+      },
+      {
+        "id": "d_intro_07",
+        "line": "Давно. Там, где тепло. Не спрашивайте о ней, прошу",
+        "replies": [
+          {
+            "label": "Ладно. Осмотрю дом",
+            "next": "d_intro_accept",
+            "presentation": {
+              "type": "main"
+            }
+          },
+          {
+            "label": "Тогда обойдусь без вашего заказа",
+            "next": "d_decline",
+            "presentation": {
+              "type": "exit"
+            }
+          }
+        ],
+        "emotion": "think"
+      },
+      {
+        "id": "d_intro_08",
+        "line": "К вещи? Здесь половина вещей старше меня. Найдите её — я заплачу вдвое больше, чем могу",
+        "replies": [
+          {
+            "label": "Сначала осмотр",
+            "next": "d_intro_accept",
+            "presentation": {
+              "type": "main"
+            }
+          },
+          {
+            "label": "Не обещаю чуда",
+            "next": "d_intro_09",
+            "presentation": {
+              "type": "main"
+            }
+          }
+        ],
+        "emotion": "think"
+      },
+      {
+        "id": "d_intro_09",
+        "line": "Я тоже давно перестал себе обещать",
+        "replies": [
+          {
+            "label": "Приступим",
+            "next": "d_intro_accept",
+            "presentation": {
+              "type": "main"
+            }
+          },
+          {
+            "label": "Пока не берусь",
+            "next": "d_decline",
+            "presentation": {
+              "type": "exit"
+            }
+          }
+        ],
+        "emotion": "think"
+      },
+      {
+        "id": "d_intro_accept",
+        "line": "Кухню и коридор смотрите. В сундуки не лезьте без нужды. А к той двери пока не подходите с топором",
+        "replies": [
+          {
+            "label": "Договорились",
+            "next": "accept",
+            "presentation": {
+              "type": "main"
+            }
+          },
+          {
+            "label": "Сначала хочу подумать",
+            "next": "d_decline",
+            "presentation": {
+              "type": "exit"
+            }
+          }
+        ],
+        "emotion": "think"
+      },
+      {
+        "id": "d_decline",
+        "line": "Понимаю. Если передумаете, я дома. Ночью всё равно не спится",
+        "replies": [
+          {
+            "label": "Я вернусь",
+            "next": "decline",
+            "presentation": {
+              "type": "exit"
+            }
+          }
+        ],
+        "emotion": "think"
+      }
+    ]
+  },
+  "director": {
+    "enabled": true,
+    "category": "investigation",
+    "themes": [
+      "family",
+      "tragedy",
+      "mystery"
+    ],
+    "mechanics": [
+      "dialogue",
+      "clues"
+    ],
+    "estimatedMinutes": 21,
+    "journey": "LOCAL",
+    "repeat": {
+      "mode": "ONCE"
+    },
+    "offerSources": [
+      "STORY_NPC"
+    ],
+    "dimensions": [
+      "minecraft:overworld"
+    ]
+  },
+  "locations": [
+    {
+      "id": "cottage",
+      "name": "Дом Велимира",
+      "mode": "EXISTING",
+      "points": [
+        {
+          "id": "p_quest_start",
+          "x": 3,
+          "y": 0,
+          "z": -4
+        },
+        {
+          "id": "p_velimir_idle",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "id": "p_worktable",
+          "x": -1,
+          "y": 0,
+          "z": -1
+        },
+        {
+          "id": "p_family_wall",
+          "x": -5,
+          "y": 1,
+          "z": -1
+        },
+        {
+          "id": "p_cup_shelf",
+          "x": 0,
+          "y": 1,
+          "z": -3
+        },
+        {
+          "id": "p_bedroom_door",
+          "x": -1,
+          "y": 0,
+          "z": -6
+        },
+        {
+          "id": "p_bedroom_threshold",
+          "x": -1,
+          "y": 0,
+          "z": -5
+        },
+        {
+          "id": "p_bedroom_window",
+          "x": 0,
+          "y": 1,
+          "z": -8
+        },
+        {
+          "id": "p_bedroom_chest",
+          "x": -4,
+          "y": 0,
+          "z": -8
+        },
+        {
+          "id": "p_apple_tree",
+          "x": -10,
+          "y": -2,
+          "z": 4
+        },
+        {
+          "id": "p_epilog_table",
+          "x": -2,
+          "y": 0,
+          "z": -1
+        },
+        {
+          "id": "p_exit_safe",
+          "x": 6,
+          "y": -2,
+          "z": -4
+        },
+        {
+          "id": "note",
+          "x": 0,
+          "y": 0,
+          "z": -7
+        },
+        {
+          "id": "letter",
+          "x": -4,
+          "y": 0,
+          "z": -7
+        },
+        {
+          "id": "draft",
+          "x": -2,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    }
+  ],
+  "placement": {
+    "strategy": "PREEXISTING_SITE"
+  },
+  "nodes": [
+    {
+      "id": "st10",
+      "line": "Найдите, что вам нужно. Только огонь у той двери не гасите",
+      "hud": "Осмотрите дом Велимира. Найдено ключевых улик",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "report",
+          "label": "Рассказать Велимиру о находках",
+          "next": "d_investigate_01",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c01",
+          "label": "Царапины",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_door",
+            "block": "minecraft:dark_oak_door"
+          },
+          "remember": "f_clue_door",
+          "feedback": "Тонкие следы ногтей у самого замка. Изнутри дверь пытались открыть не раз. Следы старые. Ни когтей, ни магии»",
+          "repeatFeedback": "Старые царапины на внутренней стороне двери»",
+          "optional": false,
+          "visual": "GASH"
+        },
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c02",
+          "label": "Семейный рисунок",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_family_wall",
+            "block": "minecraft:blue_wall_banner"
+          },
+          "remember": "f_clue_portrait",
+          "feedback": "Трое у яблони: мужчина, женщина в синем платке и девочка с косой. Внизу детской рукой: “Папа, мама и я. Когда все дома”»",
+          "repeatFeedback": "Рисунок семьи под яблоней»",
+          "optional": false,
+          "visual": "TRACE"
+        },
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c03",
+          "label": "Книга свечника",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_worktable",
+            "block": "minecraft:lectern"
+          },
+          "remember": "f_clue_ledger",
+          "feedback": "За девять лет заказов хватает. На каждой странице пометки о воске. Но последние девять лет в конце месяца стоит одна строка без покупателя: “Свечи для комнаты Милы”»",
+          "repeatFeedback": "Регулярные свечи для Милы — даже после её исчезновения»",
+          "optional": false,
+          "visual": "TRACE"
+        },
+        {
+          "type": "interact_with_object",
+          "target": "last_candle:c04",
+          "label": "Чашка",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_cup_shelf",
+            "block": "minecraft:flower_pot"
+          },
+          "remember": "f_clue_cup",
+          "feedback": "Маленькую чашку вымыли недавно. Пыль на полке вокруг неё не тронута»",
+          "repeatFeedback": "Маленькая чашка вымыта»",
+          "optional": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c05",
+          "label": "Яблоня",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_apple_tree",
+            "block": "minecraft:mossy_stone_bricks"
+          },
+          "remember": "f_clue_grave",
+          "feedback": "Земля у корней просела, хотя дерево старое. Под мхом вырезано одно имя: “Мила”»",
+          "repeatFeedback": "Камень с именем Милы»",
+          "optional": true,
+          "visual": "TRACE"
+        }
+      ],
+      "minimumObjectives": 2,
+      "checkpoint": true
+    },
+    {
+      "id": "st20",
+      "line": "Ключ у вас. Я буду здесь",
+      "hud": "Откройте спальню Милы",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "continue",
+          "label": "Откройте спальню Милы",
+          "next": "st30",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "type": "interact_with_object",
+          "target": "last_candle:bedroom_unlock",
+          "label": "Откройте спальню Милы",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_door",
+            "block": "minecraft:dark_oak_door"
+          },
+          "remember": "f_door_opened"
+        },
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c02",
+          "label": "Семейный рисунок",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_family_wall",
+            "block": "minecraft:blue_wall_banner"
+          },
+          "remember": "f_clue_portrait",
+          "feedback": "Трое у яблони: мужчина, женщина в синем платке и девочка с косой. Внизу детской рукой: “Папа, мама и я. Когда все дома”»",
+          "repeatFeedback": "Рисунок семьи под яблоней»",
+          "optional": true,
+          "visual": "TRACE"
+        },
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c03",
+          "label": "Книга свечника",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_worktable",
+            "block": "minecraft:lectern"
+          },
+          "remember": "f_clue_ledger",
+          "feedback": "За девять лет заказов хватает. На каждой странице пометки о воске. Но последние девять лет в конце месяца стоит одна строка без покупателя: “Свечи для комнаты Милы”»",
+          "repeatFeedback": "Регулярные свечи для Милы — даже после её исчезновения»",
+          "optional": true,
+          "visual": "TRACE"
+        },
+        {
+          "type": "interact_with_object",
+          "target": "last_candle:c04",
+          "label": "Чашка",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_cup_shelf",
+            "block": "minecraft:flower_pot"
+          },
+          "remember": "f_clue_cup",
+          "feedback": "Маленькую чашку вымыли недавно. Пыль на полке вокруг неё не тронута»",
+          "repeatFeedback": "Маленькая чашка вымыта»",
+          "optional": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c05",
+          "label": "Яблоня",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_apple_tree",
+            "block": "minecraft:mossy_stone_bricks"
+          },
+          "remember": "f_clue_grave",
+          "feedback": "Земля у корней просела, хотя дерево старое. Под мхом вырезано одно имя: “Мила”»",
+          "repeatFeedback": "Камень с именем Милы»",
+          "optional": true,
+          "visual": "TRACE"
+        }
+      ],
+      "autoAdvance": true,
+      "checkpoint": true
+    },
+    {
+      "id": "st30",
+      "line": "Узнайте, что удерживает голос в комнате",
+      "hud": "Узнайте, что удерживает голос в комнате",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "continue",
+          "label": "Узнайте, что удерживает голос в комнате",
+          "next": "d_reveal_01",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_echo_understood",
+              "value": "true"
+            },
+            {
+              "type": "set_flag",
+              "key": "f_echo_seen",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c06",
+          "label": "Поминальный фитиль",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_window",
+            "block": "minecraft:white_candle"
+          },
+          "remember": "f_clue_wick",
+          "feedback": "Нить сплетена с засохшей каплей крови. Пламя не расходует воск как обычная свеча. Оно подхватывает огонь соседних свечей. В этом узле источник голосов»",
+          "repeatFeedback": "Фитиль удерживает одно повторяющееся воспоминание»",
+          "optional": false,
+          "visual": "BLOOD",
+          "effect": "Огонь дрогнул. На миг у окна проступил силуэт девочки — и исчез раньше, чем вы успели приблизиться. За дверью снова трижды стукнуло\n«Папа... не гаси, пока не вернёшься»."
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:c08",
+          "label": "Коробка Раданы",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_chest",
+            "block": "minecraft:barrel"
+          },
+          "remember": "f_clue_rules",
+          "feedback": "На крышке — знак свечника. Внутри сухая нить и наставление: поминальный фитиль возвращает отзвук последнего воспоминания, но не самого умершего»",
+          "repeatFeedback": "Отзвук — не душа. Узел можно развязать»",
+          "optional": false,
+          "document": {
+            "title": "О поминальном фитиле",
+            "text": "Поминальный узел не возвращает умерших. Он удерживает отзвук той минуты, в которую сердце сильнее всего боялось расставания.\n\nНе принимай услышанный голос за ответ. Это последнее слово, а не новая беседа.\n\nСвечи рядом будут меркнуть, потому что узел тянет их огонь к себе. Развяжи нить — и отзвук закончится. Не сжигай узел: тогда пламя только вспыхнет сильнее.\n\nРадана. На память, не для утешения."
+          },
+          "highlight": true
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:c07",
+          "label": "Последняя записка Милы",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "note",
+            "block": "minecraft:spruce_trapdoor"
+          },
+          "remember": "f_clue_last_note",
+          "feedback": "Детский почерк. Слова написаны неуверенно, на бумаге восковые пятна. Текст можно прочитать целиком»",
+          "repeatFeedback": "Последняя записка Милы по-прежнему здесь»",
+          "optional": true,
+          "document": {
+            "title": "Последняя записка",
+            "text": "Папа, не ругайся, что я опять жгу свечу днём. Когда не сплю, мне кажется, что вечер тянется дольше.\n\nЯ сама сказала запереть дверь. Ты же помнишь? Я не хочу, чтобы ты тоже заболел. Только говори со мной иногда. Хоть через дерево.\n\nЕсли уйдёшь за водой или за дровами, не гаси мою свечу, пока не вернёшься. Тогда я буду знать, что ты скоро придёшь.\n\nМила."
+          },
+          "highlight": true
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:c09",
+          "label": "Письмо Зоряны",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "letter",
+            "block": "minecraft:barrel"
+          },
+          "remember": "f_clue_zoryana",
+          "feedback": "Сложенное письмо, воск на печати треснул. Адресовано Велимиру. В письме лекарка предлагает помощь без платы и предупреждает об опасности болезни»",
+          "repeatFeedback": "Зоряна предлагала помощь без денег»",
+          "optional": true,
+          "document": {
+            "title": "Письмо лекарки",
+            "text": "Велимиру, мастеру свечей.\n\nУ вашей дочери, насколько я поняла по описанию, тяжёлая горячка. Не стану обещать исцеления: без осмотра я даже не знаю, подойдёт ли отвар. У меня осталась одна доза коры. Готова отдать её без платы.\n\nНо мне нужно увидеть больную, а вам — сообщить соседям, что в доме заразная болезнь. Никто не должен входить без предупреждения.\n\nЕсли решите впустить меня, оставьте фонарь у ворот до сумерек.\n\nЗоряна."
+          },
+          "highlight": true
+        }
+      ],
+      "autoAdvance": true,
+      "checkpoint": true
+    },
+    {
+      "id": "d_investigate_01",
+      "line": "Вы долго смотрели на дверь. Что нашли?",
+      "hud": "Поговорите с Велимиром о ключе",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Здесь жил ребёнок",
+          "next": "d_investigate_02",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "f_clue_portrait",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Следы на дереве оставлены изнутри",
+          "next": "d_investigate_03",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "f_clue_door",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "c",
+          "label": "В книге указана свеча, которую вы больше не продаёте",
+          "next": "d_investigate_04",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "f_clue_ledger",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "d",
+          "label": "Мне нужен ключ от спальни",
+          "next": "d_investigate_05",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true,
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c01",
+          "label": "Царапины",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_door",
+            "block": "minecraft:dark_oak_door"
+          },
+          "remember": "f_clue_door",
+          "feedback": "Тонкие следы ногтей у самого замка. Изнутри дверь пытались открыть не раз. Следы старые. Ни когтей, ни магии»",
+          "repeatFeedback": "Старые царапины на внутренней стороне двери»",
+          "optional": true,
+          "visual": "GASH"
+        },
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c02",
+          "label": "Семейный рисунок",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_family_wall",
+            "block": "minecraft:blue_wall_banner"
+          },
+          "remember": "f_clue_portrait",
+          "feedback": "Трое у яблони: мужчина, женщина в синем платке и девочка с косой. Внизу детской рукой: “Папа, мама и я. Когда все дома”»",
+          "repeatFeedback": "Рисунок семьи под яблоней»",
+          "optional": true,
+          "visual": "TRACE"
+        },
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c03",
+          "label": "Книга свечника",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_worktable",
+            "block": "minecraft:lectern"
+          },
+          "remember": "f_clue_ledger",
+          "feedback": "За девять лет заказов хватает. На каждой странице пометки о воске. Но последние девять лет в конце месяца стоит одна строка без покупателя: “Свечи для комнаты Милы”»",
+          "repeatFeedback": "Регулярные свечи для Милы — даже после её исчезновения»",
+          "optional": true,
+          "visual": "TRACE"
+        },
+        {
+          "type": "interact_with_object",
+          "target": "last_candle:c04",
+          "label": "Чашка",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_cup_shelf",
+            "block": "minecraft:flower_pot"
+          },
+          "remember": "f_clue_cup",
+          "feedback": "Маленькую чашку вымыли недавно. Пыль на полке вокруг неё не тронута»",
+          "repeatFeedback": "Маленькая чашка вымыта»",
+          "optional": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c05",
+          "label": "Яблоня",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_apple_tree",
+            "block": "minecraft:mossy_stone_bricks"
+          },
+          "remember": "f_clue_grave",
+          "feedback": "Земля у корней просела, хотя дерево старое. Под мхом вырезано одно имя: “Мила”»",
+          "repeatFeedback": "Камень с именем Милы»",
+          "optional": true,
+          "visual": "TRACE"
+        }
+      ]
+    },
+    {
+      "id": "d_investigate_02",
+      "line": "Детские вещи годами не выбрасывают. Всякому отцу это знакомо",
+      "hud": "Поговорите с Велимиром о ключе",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Дочь действительно уехала?",
+          "next": "d_investigate_06",
+          "presentation": {
+            "type": "optional"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Мне нужен ключ",
+          "next": "d_investigate_05",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_investigate_03",
+      "line": "Она болела. Иногда бредила. Я не хотел, чтобы кто-нибудь пострадал",
+      "hud": "Поговорите с Велимиром о ключе",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Кто — она?",
+          "next": "d_investigate_06",
+          "presentation": {
+            "type": "optional"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Откройте комнату",
+          "next": "d_investigate_05",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_investigate_04",
+      "line": "Не все свечи идут на продажу. Некоторые оставляют возле могил",
+      "hud": "Поговорите с Велимиром о ключе",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Возле чьей могилы?",
+          "next": "d_investigate_06",
+          "presentation": {
+            "type": "optional"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Дайте ключ",
+          "next": "d_investigate_05",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_investigate_05",
+      "line": "Значит, не отстанете. Ладно. Только не гасите ту, что на подоконнике. Слышите? Ни за что",
+      "hud": "Поговорите с Велимиром о ключе",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Почему именно её?",
+          "next": "d_investigate_07",
+          "presentation": {
+            "type": "optional"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Открою аккуратно",
+          "next": "d_key_transfer",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_investigate_06",
+      "line": "Мила. Моё дитя. Я сказал, что она уехала. Не уехала она. Если хотите знать остальное, откройте комнату",
+      "hud": "Поговорите с Велимиром о ключе",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Дайте ключ",
+          "next": "d_key_transfer",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Почему солгали?",
+          "next": "d_investigate_08",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_investigate_07",
+      "line": "Потому что пока она горит, я слышу Милу. Мне страшно остаться без этого",
+      "hud": "Поговорите с Велимиром о ключе",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Вы уверены, что слышите именно её?",
+          "next": "d_investigate_09",
+          "presentation": {
+            "type": "optional"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Это точно её голос?",
+          "next": "d_investigate_09",
+          "presentation": {
+            "type": "optional"
+          }
+        },
+        {
+          "id": "c",
+          "label": "Ключ",
+          "next": "d_key_transfer",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_investigate_08",
+      "line": "Стыдился. И боялся, что соседям понадобится виноватый. Оказалось, я нашёл его сам",
+      "hud": "Поговорите с Велимиром о ключе",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Поговорим после осмотра",
+          "next": "d_key_transfer",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_investigate_09",
+      "line": "Голос дочери я не перепутаю ни с чьим",
+      "hud": "Поговорите с Велимиром о ключе",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Проверим",
+          "next": "d_key_transfer",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_key_transfer",
+      "line": "Ключ лежит под подсвечником. Верните, если дверь придётся закрыть",
+      "hud": "Поговорите с Велимиром о ключе",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Я открою",
+          "next": "st20",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_key_granted",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_01",
+      "line": "Вы видели? Она ведь там? Я слышал, как она ждёт меня",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Это отзвук последних минут, не сама Мила",
+          "next": "d_reveal_02",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Что вы сделали с фитилём?",
+          "next": "d_reveal_03",
+          "presentation": {
+            "type": "optional"
+          }
+        },
+        {
+          "id": "c",
+          "label": "Расскажите о болезни",
+          "next": "d_reveal_04",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true,
+      "objectives": [
+        {
+          "type": "read_document",
+          "target": "last_candle:c07",
+          "label": "Последняя записка Милы",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "note",
+            "block": "minecraft:spruce_trapdoor"
+          },
+          "remember": "f_clue_last_note",
+          "feedback": "Детский почерк. Слова написаны неуверенно, на бумаге восковые пятна. Текст можно прочитать целиком»",
+          "repeatFeedback": "Последняя записка Милы по-прежнему здесь»",
+          "optional": true,
+          "document": {
+            "title": "Последняя записка",
+            "text": "Папа, не ругайся, что я опять жгу свечу днём. Когда не сплю, мне кажется, что вечер тянется дольше.\n\nЯ сама сказала запереть дверь. Ты же помнишь? Я не хочу, чтобы ты тоже заболел. Только говори со мной иногда. Хоть через дерево.\n\nЕсли уйдёшь за водой или за дровами, не гаси мою свечу, пока не вернёшься. Тогда я буду знать, что ты скоро придёшь.\n\nМила."
+          },
+          "highlight": true
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:c09",
+          "label": "Письмо Зоряны",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "letter",
+            "block": "minecraft:barrel"
+          },
+          "remember": "f_clue_zoryana",
+          "feedback": "Сложенное письмо, воск на печати треснул. Адресовано Велимиру. В письме лекарка предлагает помощь без платы и предупреждает об опасности болезни»",
+          "repeatFeedback": "Зоряна предлагала помощь без денег»",
+          "optional": true,
+          "document": {
+            "title": "Письмо лекарки",
+            "text": "Велимиру, мастеру свечей.\n\nУ вашей дочери, насколько я поняла по описанию, тяжёлая горячка. Не стану обещать исцеления: без осмотра я даже не знаю, подойдёт ли отвар. У меня осталась одна доза коры. Готова отдать её без платы.\n\nНо мне нужно увидеть больную, а вам — сообщить соседям, что в доме заразная болезнь. Никто не должен входить без предупреждения.\n\nЕсли решите впустить меня, оставьте фонарь у ворот до сумерек.\n\nЗоряна."
+          },
+          "highlight": true
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:c10",
+          "label": "Черновик обвинения",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "draft",
+            "block": "minecraft:chiseled_bookshelf"
+          },
+          "remember": "f_clue_accusation",
+          "feedback": "Неровный почерк Велимира. Слова о краже зачёркнуты и написаны снова — будто их трудно было заставить лечь на бумагу»",
+          "repeatFeedback": "Черновик обвинения в краже»",
+          "optional": true,
+          "document": {
+            "title": "Черновик обвинения",
+            "text": "Странница Зоряна потребовала плату за лечение дочери и скрылась с деньгами и отваром. Виновата она, и искать её следует на восточной дороге.\n\nЯ не позволил ей войти.\n\nСвидетель: Велимир, свечник."
+          },
+          "highlight": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c06",
+          "label": "Поминальный фитиль",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_window",
+            "block": "minecraft:white_candle"
+          },
+          "remember": "f_clue_wick",
+          "feedback": "Нить сплетена с засохшей каплей крови. Пламя не расходует воск как обычная свеча. Оно подхватывает огонь соседних свечей. В этом узле источник голосов»",
+          "repeatFeedback": "Фитиль удерживает одно повторяющееся воспоминание»",
+          "optional": true,
+          "visual": "BLOOD",
+          "effect": "Огонь дрогнул. На миг у окна проступил силуэт девочки — и исчез раньше, чем вы успели приблизиться. За дверью снова трижды стукнуло\n«Папа... не гаси, пока не вернёшься»."
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:c08",
+          "label": "Коробка Раданы",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_chest",
+            "block": "minecraft:barrel"
+          },
+          "remember": "f_clue_rules",
+          "feedback": "На крышке — знак свечника. Внутри сухая нить и наставление: поминальный фитиль возвращает отзвук последнего воспоминания, но не самого умершего»",
+          "repeatFeedback": "Отзвук — не душа. Узел можно развязать»",
+          "optional": true,
+          "document": {
+            "title": "О поминальном фитиле",
+            "text": "Поминальный узел не возвращает умерших. Он удерживает отзвук той минуты, в которую сердце сильнее всего боялось расставания.\n\nНе принимай услышанный голос за ответ. Это последнее слово, а не новая беседа.\n\nСвечи рядом будут меркнуть, потому что узел тянет их огонь к себе. Развяжи нить — и отзвук закончится. Не сжигай узел: тогда пламя только вспыхнет сильнее.\n\nРадана. На память, не для утешения."
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "d_reveal_02",
+      "line": "Нет. Когда она зовёт, это моя дочь",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Она повторяет одни слова и не знает, что вы здесь",
+          "next": "d_reveal_05",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Расскажите о последней ночи",
+          "next": "d_reveal_06",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_03",
+      "line": "Вплёл в старый поминальный узел нить её свечи. У матери такой хранился. Я хотел услышать её хоть раз",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "И оставили гореть девять лет?",
+          "next": "d_reveal_05",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Что было в последнюю ночь?",
+          "next": "d_reveal_06",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_04",
+      "line": "Горячка. Сначала кашель, потом жар. Она сама просила запереть дверь. Боялась меня заразить",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "А лекарка Зоряна?",
+          "next": "d_reveal_07",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Вы были рядом, когда дочь умерла?",
+          "next": "d_reveal_06",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_05",
+      "line": "Каждый вечер думал: ещё одну свечу. Ещё раз услышу, и хватит. Так и не хватило",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Пора сказать, что произошло",
+          "next": "d_reveal_06",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Что с Зоряной?",
+          "next": "d_reveal_07",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_06",
+      "line": "Стоял на лестнице. Слышал, как дважды стукнула. Думал — опять бредит. Дверь не открыл. А утром... не стало третьего стука. Только её свеча догорела",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Вы боялись заразиться?",
+          "next": "d_reveal_08",
+          "presentation": {
+            "type": "optional"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Она оставила записку",
+          "next": "d_reveal_09",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "f_clue_last_note",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "c",
+          "label": "А кто такая Зоряна?",
+          "next": "d_reveal_07",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true,
+      "objectives": [
+        {
+          "type": "read_document",
+          "target": "last_candle:c07",
+          "label": "Последняя записка Милы",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "note",
+            "block": "minecraft:spruce_trapdoor"
+          },
+          "remember": "f_clue_last_note",
+          "feedback": "Детский почерк. Слова написаны неуверенно, на бумаге восковые пятна. Текст можно прочитать целиком»",
+          "repeatFeedback": "Последняя записка Милы по-прежнему здесь»",
+          "optional": true,
+          "document": {
+            "title": "Последняя записка",
+            "text": "Папа, не ругайся, что я опять жгу свечу днём. Когда не сплю, мне кажется, что вечер тянется дольше.\n\nЯ сама сказала запереть дверь. Ты же помнишь? Я не хочу, чтобы ты тоже заболел. Только говори со мной иногда. Хоть через дерево.\n\nЕсли уйдёшь за водой или за дровами, не гаси мою свечу, пока не вернёшься. Тогда я буду знать, что ты скоро придёшь.\n\nМила."
+          },
+          "highlight": true
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:c09",
+          "label": "Письмо Зоряны",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "letter",
+            "block": "minecraft:barrel"
+          },
+          "remember": "f_clue_zoryana",
+          "feedback": "Сложенное письмо, воск на печати треснул. Адресовано Велимиру. В письме лекарка предлагает помощь без платы и предупреждает об опасности болезни»",
+          "repeatFeedback": "Зоряна предлагала помощь без денег»",
+          "optional": true,
+          "document": {
+            "title": "Письмо лекарки",
+            "text": "Велимиру, мастеру свечей.\n\nУ вашей дочери, насколько я поняла по описанию, тяжёлая горячка. Не стану обещать исцеления: без осмотра я даже не знаю, подойдёт ли отвар. У меня осталась одна доза коры. Готова отдать её без платы.\n\nНо мне нужно увидеть больную, а вам — сообщить соседям, что в доме заразная болезнь. Никто не должен входить без предупреждения.\n\nЕсли решите впустить меня, оставьте фонарь у ворот до сумерек.\n\nЗоряна."
+          },
+          "highlight": true
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:c10",
+          "label": "Черновик обвинения",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "draft",
+            "block": "minecraft:chiseled_bookshelf"
+          },
+          "remember": "f_clue_accusation",
+          "feedback": "Неровный почерк Велимира. Слова о краже зачёркнуты и написаны снова — будто их трудно было заставить лечь на бумагу»",
+          "repeatFeedback": "Черновик обвинения в краже»",
+          "optional": true,
+          "document": {
+            "title": "Черновик обвинения",
+            "text": "Странница Зоряна потребовала плату за лечение дочери и скрылась с деньгами и отваром. Виновата она, и искать её следует на восточной дороге.\n\nЯ не позволил ей войти.\n\nСвидетель: Велимир, свечник."
+          },
+          "highlight": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c06",
+          "label": "Поминальный фитиль",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_window",
+            "block": "minecraft:white_candle"
+          },
+          "remember": "f_clue_wick",
+          "feedback": "Нить сплетена с засохшей каплей крови. Пламя не расходует воск как обычная свеча. Оно подхватывает огонь соседних свечей. В этом узле источник голосов»",
+          "repeatFeedback": "Фитиль удерживает одно повторяющееся воспоминание»",
+          "optional": true,
+          "visual": "BLOOD",
+          "effect": "Огонь дрогнул. На миг у окна проступил силуэт девочки — и исчез раньше, чем вы успели приблизиться. За дверью снова трижды стукнуло\n«Папа... не гаси, пока не вернёшься»."
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:c08",
+          "label": "Коробка Раданы",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_chest",
+            "block": "minecraft:barrel"
+          },
+          "remember": "f_clue_rules",
+          "feedback": "На крышке — знак свечника. Внутри сухая нить и наставление: поминальный фитиль возвращает отзвук последнего воспоминания, но не самого умершего»",
+          "repeatFeedback": "Отзвук — не душа. Узел можно развязать»",
+          "optional": true,
+          "document": {
+            "title": "О поминальном фитиле",
+            "text": "Поминальный узел не возвращает умерших. Он удерживает отзвук той минуты, в которую сердце сильнее всего боялось расставания.\n\nНе принимай услышанный голос за ответ. Это последнее слово, а не новая беседа.\n\nСвечи рядом будут меркнуть, потому что узел тянет их огонь к себе. Развяжи нить — и отзвук закончится. Не сжигай узел: тогда пламя только вспыхнет сильнее.\n\nРадана. На память, не для утешения."
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "d_reveal_07",
+      "line": "Лекарка. Предлагала отвар. Хотела осмотреть Милу и предупредить всех о горячке. Я выгнал её",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Почему?",
+          "next": "d_reveal_10",
+          "presentation": {
+            "type": "optional"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Вы написали, что она украла деньги",
+          "next": "d_reveal_11",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "f_clue_zoryana",
+              "value": "true"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_medic_confession",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "c",
+          "label": "Что говорили соседям?",
+          "next": "d_reveal_12",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_medic_confession",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true,
+      "objectives": [
+        {
+          "type": "read_document",
+          "target": "last_candle:c07",
+          "label": "Последняя записка Милы",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "note",
+            "block": "minecraft:spruce_trapdoor"
+          },
+          "remember": "f_clue_last_note",
+          "feedback": "Детский почерк. Слова написаны неуверенно, на бумаге восковые пятна. Текст можно прочитать целиком»",
+          "repeatFeedback": "Последняя записка Милы по-прежнему здесь»",
+          "optional": true,
+          "document": {
+            "title": "Последняя записка",
+            "text": "Папа, не ругайся, что я опять жгу свечу днём. Когда не сплю, мне кажется, что вечер тянется дольше.\n\nЯ сама сказала запереть дверь. Ты же помнишь? Я не хочу, чтобы ты тоже заболел. Только говори со мной иногда. Хоть через дерево.\n\nЕсли уйдёшь за водой или за дровами, не гаси мою свечу, пока не вернёшься. Тогда я буду знать, что ты скоро придёшь.\n\nМила."
+          },
+          "highlight": true
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:c09",
+          "label": "Письмо Зоряны",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "letter",
+            "block": "minecraft:barrel"
+          },
+          "remember": "f_clue_zoryana",
+          "feedback": "Сложенное письмо, воск на печати треснул. Адресовано Велимиру. В письме лекарка предлагает помощь без платы и предупреждает об опасности болезни»",
+          "repeatFeedback": "Зоряна предлагала помощь без денег»",
+          "optional": true,
+          "document": {
+            "title": "Письмо лекарки",
+            "text": "Велимиру, мастеру свечей.\n\nУ вашей дочери, насколько я поняла по описанию, тяжёлая горячка. Не стану обещать исцеления: без осмотра я даже не знаю, подойдёт ли отвар. У меня осталась одна доза коры. Готова отдать её без платы.\n\nНо мне нужно увидеть больную, а вам — сообщить соседям, что в доме заразная болезнь. Никто не должен входить без предупреждения.\n\nЕсли решите впустить меня, оставьте фонарь у ворот до сумерек.\n\nЗоряна."
+          },
+          "highlight": true
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:c10",
+          "label": "Черновик обвинения",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "draft",
+            "block": "minecraft:chiseled_bookshelf"
+          },
+          "remember": "f_clue_accusation",
+          "feedback": "Неровный почерк Велимира. Слова о краже зачёркнуты и написаны снова — будто их трудно было заставить лечь на бумагу»",
+          "repeatFeedback": "Черновик обвинения в краже»",
+          "optional": true,
+          "document": {
+            "title": "Черновик обвинения",
+            "text": "Странница Зоряна потребовала плату за лечение дочери и скрылась с деньгами и отваром. Виновата она, и искать её следует на восточной дороге.\n\nЯ не позволил ей войти.\n\nСвидетель: Велимир, свечник."
+          },
+          "highlight": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "last_candle:c06",
+          "label": "Поминальный фитиль",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_window",
+            "block": "minecraft:white_candle"
+          },
+          "remember": "f_clue_wick",
+          "feedback": "Нить сплетена с засохшей каплей крови. Пламя не расходует воск как обычная свеча. Оно подхватывает огонь соседних свечей. В этом узле источник голосов»",
+          "repeatFeedback": "Фитиль удерживает одно повторяющееся воспоминание»",
+          "optional": true,
+          "visual": "BLOOD",
+          "effect": "Огонь дрогнул. На миг у окна проступил силуэт девочки — и исчез раньше, чем вы успели приблизиться. За дверью снова трижды стукнуло\n«Папа... не гаси, пока не вернёшься»."
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:c08",
+          "label": "Коробка Раданы",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_chest",
+            "block": "minecraft:barrel"
+          },
+          "remember": "f_clue_rules",
+          "feedback": "На крышке — знак свечника. Внутри сухая нить и наставление: поминальный фитиль возвращает отзвук последнего воспоминания, но не самого умершего»",
+          "repeatFeedback": "Отзвук — не душа. Узел можно развязать»",
+          "optional": true,
+          "document": {
+            "title": "О поминальном фитиле",
+            "text": "Поминальный узел не возвращает умерших. Он удерживает отзвук той минуты, в которую сердце сильнее всего боялось расставания.\n\nНе принимай услышанный голос за ответ. Это последнее слово, а не новая беседа.\n\nСвечи рядом будут меркнуть, потому что узел тянет их огонь к себе. Развяжи нить — и отзвук закончится. Не сжигай узел: тогда пламя только вспыхнет сильнее.\n\nРадана. На память, не для утешения."
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "d_reveal_08",
+      "line": "Боялся. И того, что она умрёт, и того, что я увижу. Не знаю, чего больше. Наутро уже ничего нельзя было изменить",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "А лекарка?",
+          "next": "d_reveal_07",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Что было дальше?",
+          "next": "d_reveal_13",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_09",
+      "line": "Она всегда оставляла мне записки. В детстве — под чашкой. Подросла — за наличником. Я думал, последней не было",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Она просила вас вернуться",
+          "next": "d_reveal_13",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Расскажите про Зоряну",
+          "next": "d_reveal_07",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_10",
+      "line": "Если бы все узнали, Милу увезли бы за деревню. В сарай для больных. Там холодно. Я не отдал бы её туда. Пусть хоть в своей кровати",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Вы не знаете, помогло бы лекарство",
+          "next": "d_reveal_14",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Почему назвали лекарку воровкой?",
+          "next": "d_reveal_12",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_medic_confession",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_11",
+      "line": "Не украла. Я не дал ей ни монеты. Это я написал. Люди спрашивали, отчего Мила умерла. А я не хотел, чтобы спрашивали, почему не впустил помощь",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Вы погубили её имя",
+          "next": "d_reveal_15",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_medic_confession",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Вы хоть пытались исправить ложь?",
+          "next": "d_reveal_16",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_medic_confession",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_12",
+      "line": "Сказал, что лекарка забрала деньги и сбежала. И что Мила уехала к тётке. Одному соседу соврал, другому — всем. С тех пор так и живу",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Зоряна не брала денег?",
+          "next": "d_reveal_11",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_medic_confession",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Почему не признались?",
+          "next": "d_reveal_16",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_medic_confession",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_13",
+      "line": "Потом похоронил Милу под яблоней. А через неделю нашёл фитиль. С тех пор отвечаю не дочери, а последнему её страху. Даже это я понял не сразу",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Как остановить отзвук?",
+          "next": "d_reveal_17",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Что с Зоряной?",
+          "next": "d_reveal_07",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_14",
+      "line": "Не знаю. Тогда твердил, что она всё равно умрёт. Удобные слова для того, кто решил ничего не пробовать",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "С лекаркой нужно разобраться",
+          "next": "d_reveal_15",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Расскажите, что было после смерти",
+          "next": "d_reveal_13",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_15",
+      "line": "Да. Она хотела помочь. А я сделал так, что ей перестали верить",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Вы ещё можете сказать правду",
+          "next": "d_reveal_18",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Как прекратить стук?",
+          "next": "d_reveal_17",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_16",
+      "line": "Каждый год собирался. Каждый год говорил себе — поздно. Может, так и было. Только извиниться я ни разу не попытался",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Пора решать",
+          "next": "d_reveal_18",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Как убрать отзвук?",
+          "next": "d_reveal_17",
+          "presentation": {
+            "type": "optional"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_17",
+      "line": "Развязать узел. Я пробовал, но руки сами его снова затягивали. Сделайте это со мной. Одному не справиться",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Сначала нужно решить судьбу вашего обвинения",
+          "next": "d_reveal_18",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_18",
+      "line": "Хотите, чтобы я пошёл к людям и сказал: лекарка не виновата? Они спросят, почему я молчал девять лет",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a_return",
+          "label": "Да. Но решать вам тоже придётся",
+          "next": "d_reveal_07",
+          "conditions": [
+            {
+              "type": "flag_not_equals",
+              "key": "f_medic_confession",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "a",
+          "label": "Да. Но решать вам тоже придётся",
+          "next": "d_reveal_19",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "f_medic_confession",
+              "value": "true"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_truth_known",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b_return",
+          "label": "Не уверен. Есть и другой путь",
+          "next": "d_reveal_07",
+          "conditions": [
+            {
+              "type": "flag_not_equals",
+              "key": "f_medic_confession",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Не уверен. Есть и другой путь",
+          "next": "d_reveal_19",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "f_medic_confession",
+              "value": "true"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_truth_known",
+              "value": "true"
+            }
+          ],
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_reveal_19",
+      "line": "Тогда скажите, ведьмак. Что мне делать с правдой?",
+      "hud": "Поговорите с Велимиром о прошлом",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Напишите свидетельство. Зоряну оговорили — это должны узнать",
+          "next": "d_choice_testimony",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "f_medic_confession",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "f_truth_known",
+              "value": "true"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_ending_testimony",
+              "value": "true"
+            },
+            {
+              "type": "set_flag",
+              "key": "qp01_ending",
+              "value": "a"
+            }
+          ],
+          "presentation": {
+            "type": "important_choice"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Не станем предавать это огласке. Но отзвук пора отпустить",
+          "next": "d_choice_silence",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "f_medic_confession",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "f_truth_known",
+              "value": "true"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_ending_silence",
+              "value": "true"
+            },
+            {
+              "type": "set_flag",
+              "key": "qp01_ending",
+              "value": "b"
+            }
+          ],
+          "presentation": {
+            "type": "important_choice"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_choice_testimony",
+      "line": "Я подпишу. Не стану просить вас говорить за меня. Только подождите, пока рука перестанет дрожать",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Пишите. Потом развяжем узел",
+          "next": "d_end_a_01",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_choice_silence",
+      "line": "Тогда молчание останется моим. Но я знаю, что сделали для меня. И знаю, чего не сделали для неё",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Пойдём к двери",
+          "next": "d_end_b_01",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_end_a_01",
+      "line": "Я, Велимир, свидетельствую: Зоряна не брала у меня платы и не крала лекарств. Я отказал ей в осмотре больной дочери. Обвинил её, чтобы скрыть свой отказ. Подписываю без принуждения",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Подпишите",
+          "next": "d_end_a_02",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_end_a_02",
+      "line": "Держите за край. Если опять потянусь завязать, остановите",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Развяжем",
+          "next": "st50a_wick",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_end_a_03",
+      "line": "Я всю жизнь просил её не оставлять меня. А сам не вышел, когда она звала",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Вы можете сказать правду теперь",
+          "next": "d_end_a_04",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Милу это не вернёт",
+          "next": "d_end_a_05",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_end_a_04",
+      "line": "Не вернёт. Но хотя бы у другого человека не отниму ещё один год",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Берегите себя",
+          "next": "d_end_a_06",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_end_a_05",
+      "line": "Нет. И дело не в том, чтобы вернуть. Пора перестать делать вид, что я могу",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Берегите себя",
+          "next": "d_end_a_06",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_end_a_06",
+      "line": "Вот плата. А свидетельство передам писцу сам. Что люди решат — не вам и не мне выбирать",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Прощайте, Велимир",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "f_echo_released",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "qp01_ending",
+              "value": "a"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_quest_done",
+              "value": "true"
+            }
+          ],
+          "ending": {
+            "id": "testimony",
+            "text": "Свидетельство написано. Остальное мне придётся сделать самому",
+            "summary": "Признание",
+            "crowns": 22,
+            "failed": false,
+            "document": {
+              "title": "Свидетельство Велимира",
+              "text": "Я, Велимир, свечник, свидетельствую: лекарка Зоряна не получала от меня денег и не крала лекарств.\n\nОна предложила осмотреть мою дочь Милу и дать ей отвар без платы. Я отказал, потому что боялся, что ребёнка отправят из дома в карантин.\n\nКогда Мила умерла, я назвал Зоряну воровкой, чтобы скрыть свой отказ. Я не знаю, мог ли отвар помочь. Виновен я в том, что солгал о Зоряне.\n\nПодписано: Велимир."
+            }
+          },
+          "presentation": {
+            "type": "exit"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_end_b_01",
+      "line": "Здесь я написал про неё всё, что хотел услышать от других. Ни слова правды",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Уничтожьте черновик",
+          "next": "d_end_b_02",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_end_b_02",
+      "line": "Держите узел. Руки никак не разожму",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Развяжем",
+          "next": "st50b_wick",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_end_b_03",
+      "line": "Здесь Мила. Каждый год яблоки падают раньше срока. Она смеялась: мол, дерево спешит, как и я",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Вы не вернули Зоряне доброе имя",
+          "next": "d_end_b_04",
+          "presentation": {
+            "type": "main"
+          }
+        },
+        {
+          "id": "b",
+          "label": "Вы наконец можете попрощаться",
+          "next": "d_end_b_05",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_end_b_04",
+      "line": "Не вернул. Ты мне не дал наказания, ведьмак. Только время подумать, как жить с этим",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Прощайте",
+          "next": "d_end_b_06",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_end_b_05",
+      "line": "Попрощаться — да. Простить себя — совсем другое дело",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Прощайте",
+          "next": "d_end_b_06",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "d_end_b_06",
+      "line": "Возьмите. Я больше не стану платить за то, чтобы слышать стук",
+      "hud": "Помогите Велимиру прекратить отзвук",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Пусть здесь будет тихо",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "f_echo_released",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "qp01_ending",
+              "value": "b"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "f_quest_done",
+              "value": "true"
+            }
+          ],
+          "ending": {
+            "id": "silence",
+            "text": "Дома тихо. Я ещё не привык",
+            "summary": "Последняя свеча",
+            "crowns": 18,
+            "failed": false
+          },
+          "presentation": {
+            "type": "exit"
+          }
+        }
+      ],
+      "emotion": "think",
+      "checkpoint": true
+    },
+    {
+      "id": "st50a_wick",
+      "line": "Развяжите поминальный фитиль",
+      "hud": "Развяжите поминальный фитиль",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "continue",
+          "label": "Развяжите поминальный фитиль",
+          "next": "d_end_a_03",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "type": "interact_with_object",
+          "target": "last_candle:release_wick",
+          "label": "Развяжите поминальный фитиль",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_window",
+            "block": "minecraft:white_candle"
+          },
+          "remember": "f_echo_released"
+        },
+        {
+          "type": "read_document",
+          "target": "last_candle:doc05",
+          "label": "Свидетельство Велимира",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_epilog_table",
+            "block": "minecraft:lectern"
+          },
+          "document": {
+            "title": "Свидетельство Велимира",
+            "text": "Я, Велимир, свечник, свидетельствую: лекарка Зоряна не получала от меня денег и не крала лекарств.\n\nОна предложила осмотреть мою дочь Милу и дать ей отвар без платы. Я отказал, потому что боялся, что ребёнка отправят из дома в карантин.\n\nКогда Мила умерла, я назвал Зоряну воровкой, чтобы скрыть свой отказ. Я не знаю, мог ли отвар помочь. Виновен я в том, что солгал о Зоряне.\n\nПодписано: Велимир."
+          },
+          "optional": true,
+          "remember": "f_testimony_read"
+        }
+      ],
+      "autoAdvance": true,
+      "checkpoint": true
+    },
+    {
+      "id": "st50b_wick",
+      "line": "Развяжите поминальный фитиль",
+      "hud": "Развяжите поминальный фитиль",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "continue",
+          "label": "Развяжите поминальный фитиль",
+          "next": "st50b_grave",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "type": "interact_with_object",
+          "target": "last_candle:release_wick",
+          "label": "Развяжите поминальный фитиль",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_bedroom_window",
+            "block": "minecraft:white_candle"
+          },
+          "remember": "f_echo_released"
+        }
+      ],
+      "autoAdvance": true,
+      "checkpoint": true
+    },
+    {
+      "id": "st50b_grave",
+      "line": "Подойдите к яблоне и осмотрите камень",
+      "hud": "Подойдите к яблоне и осмотрите камень",
+      "speaker": "last_candle:velimir",
+      "choices": [
+        {
+          "id": "continue",
+          "label": "Подойдите к яблоне и осмотрите камень",
+          "next": "d_end_b_03",
+          "presentation": {
+            "type": "main"
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "type": "interact_with_object",
+          "target": "last_candle:grave_farewell",
+          "label": "Попрощайтесь под яблоней",
+          "count": 1,
+          "site": {
+            "location": "cottage",
+            "point": "p_apple_tree",
+            "block": "minecraft:mossy_stone_bricks"
+          },
+          "remember": "f_grave_visited"
+        }
+      ],
+      "autoAdvance": true,
+      "checkpoint": true
+    }
+  ]
+}

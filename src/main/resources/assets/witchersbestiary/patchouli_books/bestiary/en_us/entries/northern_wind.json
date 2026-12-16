@@ -1,0 +1,21 @@
+{
+  "name": "Northern Wind",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:northern_wind",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/northern_wind.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Freezes susceptible Witcher monsters in place for 2.25 seconds. Bosses resist it. A thawed target gains six seconds of frost resistance."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/northern_wind"
+    }
+  ]
+}

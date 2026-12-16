@@ -1,0 +1,31 @@
+{
+  "name": "Griffin School",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:griffin_silver_sword",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Conduit$()$(br)Up to four confirmed hits store 6% Sign power each for 9s. Your next successful cast spends the charges on Igni damage, Aard force, Quen capacity, Yrden radius or Axii duration. Sustained casts take the bonus once."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Mastercrafted armor, 4 pieces$()$(br)Every fourth eligible Sign gains 40% before skills.$(br)Related skill — Supremacy."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:griffin_steel_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:griffin_silver_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:griffin_enhanced_template"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:griffin_mastercrafted_template"
+    }
+  ]
+}

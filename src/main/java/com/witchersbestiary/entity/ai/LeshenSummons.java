@@ -15,34 +15,54 @@ import java.util.UUID;
 public final class LeshenSummons {
     public static final int MAX_WOLVES = 4;
     private final Map<UUID, Long> leases = new HashMap<>();
-    private static final int[][] OFFSETS = {{2,0},{-2,0},{0,2},{0,-2},{2,2},{-2,-2},{2,-2},{-2,2}};
+    private static final int[] HEIGHT_OFFSETS = {0, 1, -1, 2, -2};
 
     public void tick(ServerWorld world) {
         leases.entrySet().removeIf(entry -> {
             Entity entity = world.getEntity(entry.getKey());
-            return world.getTime() >= entry.getValue() || (entity != null && !entity.isAlive());
+            if (world.getTime() >= entry.getValue()) {
+                if (entity instanceof LeshenWolfEntity wolf) wolf.discard();
+                return true;
+            }
+            return entity != null && !entity.isAlive();
         });
     }
+    public boolean forget(UUID wolf) { return leases.remove(wolf) != null; }
+    public boolean hasLease(UUID wolf, long time) { return leases.getOrDefault(wolf, Long.MIN_VALUE) > time; }
     public int size() { return leases.size(); }
 
     public void summon(ServerWorld world, LeshenEntity owner, int requested) {
         tick(world);
         int remaining = Math.min(requested, MAX_WOLVES - size());
-        for (int[] offset : OFFSETS) {
-            if (remaining <= 0) break;
-            BlockPos pos = owner.getBlockPos().add(offset[0], 0, offset[1]);
-            int descent = 0;
-            while (descent++ < 4 && world.getBlockState(pos.down()).isAir()) pos = pos.down();
-            if (!world.getBlockState(pos.down()).isSolidBlock(world, pos.down())) continue;
-            LeshenWolfEntity wolf = ModEntities.LESHEN_WOLF.create(world);
-            if (wolf == null) continue;
-            wolf.refreshPositionAndAngles(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, owner.getYaw(), 0);
-            if (!world.isSpaceEmpty(wolf)) continue;
-            wolf.bindTo(owner);
-            wolf.setTarget(owner.getTarget());
-            if (world.spawnEntity(wolf)) {
-                leases.put(wolf.getUuid(), world.getTime() + LeshenWolfEntity.LIFETIME);
-                remaining--;
+        if (remaining <= 0) return;
+        double rotation = owner.getRandom().nextDouble() * Math.PI * 2;
+        var origin = owner.getBlockPos();
+        for (int attempt = 0; attempt < 24 && remaining > 0; attempt++) {
+            // Alternate opposite sectors before filling the gaps.
+            double angle = rotation + (attempt % 8) * Math.PI * .75 + (attempt / 8) * .19;
+            double radius = 5 + (attempt / 8) * 1.5;
+            var column = origin.add((int)Math.round(Math.cos(angle)*radius), 0,
+                    (int)Math.round(Math.sin(angle)*radius));
+            if (!world.isChunkLoaded(column)) continue;
+            for (int height : HEIGHT_OFFSETS) {
+                var pos = column.up(height);
+                if (!world.isInBuildLimit(pos) || !world.getBlockState(pos.down()).isSolidBlock(world, pos.down())
+                        || !world.getFluidState(pos.down()).isEmpty()) continue;
+                var wolf = ModEntities.LESHEN_WOLF.create(world);
+                if (wolf == null) return;
+                wolf.refreshPositionAndAngles(pos.getX()+.5, pos.getY(), pos.getZ()+.5, owner.getYaw(), 0);
+                var box = wolf.getBoundingBox();
+                if (!world.getWorldBorder().contains(box) || !world.isSpaceEmpty(wolf)
+                        || world.containsFluid(box) || !world.getOtherEntities(wolf, box).isEmpty()
+                        || !world.getEntitiesByClass(LeshenWolfEntity.class, box.expand(2.5, 2, 2.5),
+                                other -> leases.containsKey(other.getUuid())).isEmpty()) continue;
+                wolf.bindTo(owner);
+                wolf.followTarget(owner.getTarget());
+                if (world.spawnEntity(wolf)) {
+                    leases.put(wolf.getUuid(), world.getTime() + LeshenWolfEntity.LIFETIME);
+                    remaining--;
+                    break;
+                }
             }
         }
     }

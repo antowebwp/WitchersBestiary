@@ -9,7 +9,27 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Learning is free. Hold R to select a sign, press G to cast it. Rebind these keys in Controls."
+      "text": "Force Wave pushes enemies and interrupts vulnerable attacks. Concussive Pulse is wider, hits harder and briefly stuns smaller enemies. Katakans recover sooner. Griffins can still be forced out of a dive."
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "aard",
+      "form": 0
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "aard",
+      "form": 1
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "aard",
+      "form": 2
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "aard",
+      "form": 3
     }
   ]
 }

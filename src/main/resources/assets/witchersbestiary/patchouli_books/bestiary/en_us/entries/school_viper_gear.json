@@ -1,0 +1,51 @@
+{
+  "name": "Viper School",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:viper_silver_sword",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Deadly Venom$()$(br)Three confirmed strikes within 6s trigger witcher venom. It deals damage over time, reduces healing and adds up to 10% incoming damage from players. Bosses suffer reduced effects and have a longer recovery window. Witcher venom uses shared buildup."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The full base set applies vanilla Poison once every 6s. The mastercrafted set builds shared witcher venom."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Either Viper sword adds one charge per hit. Against Bestiary monsters, full mastercrafted gear or Toxic Blood adds one charge even with another sword. At 3/3, venom lasts 6s without a Poison icon. Green bursts mark health loss. Each duration rank adds 5 ticks."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_steel_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_silver_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_helmet"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_leggings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_boots"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_enhanced_template"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_mastercrafted_template"
+    }
+  ]
+}

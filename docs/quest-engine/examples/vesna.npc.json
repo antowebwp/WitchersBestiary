@@ -1,0 +1,16 @@
+{
+  "id": "example:vesna",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_vesna",
+  "name": "Весна",
+  "line": "В лесу костёр виден издалека. Спрячь его за валуном, если останешься на ночь.",
+  "appearance": {
+    "body": "female",
+    "face": "female_02",
+    "hair": "loose_brown",
+    "outfit": "traveler",
+    "accessories": [
+      "scarf"
+    ]
+  }
+}

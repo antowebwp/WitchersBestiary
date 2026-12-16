@@ -1,0 +1,27 @@
+{
+  "name": "Contracts and investigations",
+  "category": "witchersbestiary:hunter_guide",
+  "icon": "witchersbestiary:bestiary",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Village boards rotate five regular contracts and up to three distinct Legends every three in-game days. Named Legends are tougher variants of existing monsters. A blocked trail or lair can be surveyed again from a board."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Near the approximate search area, toggle Witcher Senses (V by default). Study the two clues in order. Tracks, scratched surfaces, remains and mist tell you what to prepare for. Approach the revealed lair to start the fight. To abandon a hunt, use /wbcontract abandon."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Hunts pay crowns. The board shows a saved bonus of one or two vanilla items. Rarity affects supplies and books. A full bag leaves the whole payout ready to claim."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The first Higher Vampire hunt pays 600 crowns and Blood Legacy. Keep your original sealed Crimson Phylactery. If the board offers a repeat hunt, accept it and use the phylactery in a clear area after its cooldown. Seal the vampire again for 180 crowns and two golden apples."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A blank phylactery can seal a Higher Vampire after its final defeat, even outside a contract. Approach, aim, and hold use for five seconds. Only a bound hunt can pay its contract reward."
+    }
+  ]
+}

@@ -4,9 +4,15 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "client-witchersbestiary-refmap.json",
   "client": [
-    "RecipeCatalogReloadMixin",
+    "LegacyLabelMixin", "RecipeCatalogReloadMixin",
     "PlayerFistPoseMixin",
-    "FistFirstPersonMixin"
+    "FistFirstPersonMixin",
+    "PhylacteryUseMixin",
+    "JadeUnicornSpeedMixin",
+    "WhistleItemRendererMixin",
+    "BloodLegacyItemRendererMixin",
+    "IrisItemRendererMixin",
+    "QuestDrawingBannerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

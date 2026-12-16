@@ -45,11 +45,7 @@
       "rolls": 1,
       "conditions": [
         {
-          "condition": "witchersbestiary:player_or_tamed_kill"
-        },
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.1
+          "condition": "witchersbestiary:drowner_trophy"
         }
       ],
       "entries": [

@@ -1,0 +1,7 @@
+{
+  "parent": "witchersbestiary:item/heraldry_scroll",
+  "textures": {
+    "paper": "witchersbestiary:item/ghoul_banner_pattern",
+    "particle": "witchersbestiary:item/ghoul_banner_pattern"
+  }
+}

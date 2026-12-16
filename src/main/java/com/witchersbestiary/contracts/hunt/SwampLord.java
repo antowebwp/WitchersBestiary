@@ -1,5 +1,6 @@
 package com.witchersbestiary.contracts.hunt;
 
+import com.witchersbestiary.contracts.procedural.LegendaryHunts;
 import com.witchersbestiary.contracts.*;
 import com.witchersbestiary.entity.ModEntities;
 import com.witchersbestiary.entity.monster.DrownerEntity;
@@ -34,17 +35,60 @@ public final class SwampLord {
   if(!named(c))return;
   if(c.hunt==null)c.hunt=new SwampHunt(p.getServerWorld().getRegistryKey().getValue().toString(),p.getBlockPos());
   com.witchersbestiary.contracts.tracking.Investigations.accepted(p,c);
-  ContractState.get(p.getServer()).markDirty();enqueue(p,c);p.sendMessage(Text.translatable(c.procedural!=null?"hunt.witchersbestiary.proc.started":c.definition().id().equals(GraveDevourer.ID)?"hunt.witchersbestiary.grave_started":"hunt.witchersbestiary.started"),false);
+  ContractState.get(p.getServer()).markDirty();
+  if(!LegendaryHunts.variant(c.definition().id()))enqueue(p,c);
+  p.sendMessage(Text.translatable(c.procedural!=null?"hunt.witchersbestiary.proc.started":c.definition().id().equals(GraveDevourer.ID)?"hunt.witchersbestiary.grave_started":"hunt.witchersbestiary.started"),false);
  }
- public static void validateAccept(ServerPlayerEntity p,Identifier id){if((id.equals(ID)||id.equals(GraveDevourer.ID)||com.witchersbestiary.contracts.procedural.ProceduralHunts.isDefinition(id))&&ContractState.get(p.getServer()).ownedBy(p.getUuid()).stream().anyMatch(c->c.hunt!=null&&c.status()==ContractInstance.Status.ACCEPTED))throw new IllegalStateException("One active hunt per player");}
+ public static void validateAccept(ServerPlayerEntity p,Identifier id){if((id.equals(ID)||id.equals(GraveDevourer.ID)||com.witchersbestiary.contracts.procedural.ProceduralHunts.isDefinition(id))&&ContractState.get(p.getServer()).ownedBy(p.getUuid()).stream().anyMatch(c->c.hunt!=null&&c.status()==ContractInstance.Status.ACCEPTED))throw new IllegalStateException("hunt_active");}
  /** No world generation or chunk tickets: validate a complete route before a board acceptance is stored. */
  public static boolean prepareAcceptance(ServerPlayerEntity p,ContractInstance c){return prepareAcceptance(p,c,p.getBlockPos());}
+ public static boolean pendingPlacement(ContractInstance c){
+  return c.status()==ContractInstance.Status.ACCEPTED && c.hunt!=null && c.hunt.target==null
+      && (c.investigation==null || c.investigation.stage==com.witchersbestiary.contracts.tracking.ContractInvestigation.Stage.SEARCHING)
+      && (named(c) || VampireHunt.ID.equals(c.definition().id()));
+ }
+ public static boolean relocatable(ContractInstance c) {
+  return LegendaryHunts.variant(c.definition().id()) && c.status()==ContractInstance.Status.ACCEPTED
+      && c.hunt!=null && c.hunt.target==null && c.hunt.status==SwampHunt.Status.WAITING
+      && c.investigation!=null && c.investigation.stage==com.witchersbestiary.contracts.tracking.ContractInvestigation.Stage.LAIR_FOUND;
+ }
+ public static void survey(ServerPlayerEntity p,ContractInstance c){survey(p,c,c.hunt.origin);}
+ public static void survey(ServerPlayerEntity p,ContractInstance c,BlockPos board){
+  if(!pendingPlacement(c)&&!relocatable(c))return;
+  if(!c.hunt.dimension.equals(p.getServerWorld().getRegistryKey().getValue().toString()))throw new IllegalStateException("wrong_dimension");
+  if(p.getServerWorld().getDifficulty()==net.minecraft.world.Difficulty.PEACEFUL)throw new IllegalStateException("peaceful");
+  if(HuntTerrain.pending(p.getUuid()))throw new IllegalStateException("survey_busy");
+  if(VampireHunt.ID.equals(c.definition().id())){VampireHunt.place(p,c);return;}
+  boolean legendary=LegendaryHunts.variant(c.definition().id());
+  boolean relocate=relocatable(c) || legendary && !board.equals(c.hunt.origin);
+  BlockPos origin=relocate?board:c.hunt.origin;
+  int pass=legendary&&!relocate?Math.floorMod(c.hunt.attempts,4):0;
+  HuntTerrain.request(p,origin,pass*8,
+    ()->pendingPlacement(c)&&c.hunt.dimension.equals(p.getServerWorld().getRegistryKey().getValue().toString()),
+    ()->!pendingPlacement(c)||prepareAcceptance(p,c,c.hunt.origin),
+    success->{if(pendingPlacement(c)&&!success){
+      c.hunt.status=SwampHunt.Status.WAITING;
+      ContractState.get(p.getServer()).markDirty();
+    }else if(success&&c.status()==ContractInstance.Status.ACCEPTED){
+      com.witchersbestiary.contracts.tracking.Investigations.refresh(p);
+    }});
+  if(legendary){
+    if(relocate){
+      c.hunt=new SwampHunt(c.hunt.dimension,origin);
+      c.investigation=null;
+      com.witchersbestiary.contracts.tracking.Investigations.accepted(p,c);
+    }
+    c.hunt.status=SwampHunt.Status.SEARCHING;
+    c.hunt.attempts=(pass+1)%4;
+    ContractState.get(p.getServer()).markDirty();
+  }
+ }
  public static boolean prepareAcceptance(ServerPlayerEntity p,ContractInstance c,BlockPos origin){
   if(p.getServerWorld().getDifficulty()==net.minecraft.world.Difficulty.PEACEFUL)return false;
   if(c.procedural!=null){var type=com.witchersbestiary.contracts.procedural.ContractSpecies.type(c.procedural.species());var trial=type.create(p.getServerWorld());if(trial==null||!trial.getType().equals(type)||!(trial instanceof com.witchersbestiary.contracts.procedural.ContractTargetAccess)&&!(trial instanceof DrownerEntity)&&!(trial instanceof com.witchersbestiary.entity.monster.GhoulEntity)&&!(trial instanceof com.witchersbestiary.entity.monster.FogletEntity))return false;}
-  c.hunt=new SwampHunt(p.getServerWorld().getRegistryKey().getValue().toString(),origin);
-  c.investigation=new com.witchersbestiary.contracts.tracking.ContractInvestigation(c.id(),c.owner(),c.hunt.dimension);
-  var budget=new com.witchersbestiary.contracts.tracking.Investigations.RouteBudget();for(int probe=0;probe<128;probe++)if(prepareCandidate(p,c,probe,budget))return true;
+  if(c.hunt==null)c.hunt=new SwampHunt(p.getServerWorld().getRegistryKey().getValue().toString(),origin);
+  if(c.investigation==null)c.investigation=new com.witchersbestiary.contracts.tracking.ContractInvestigation(c.id(),c.owner(),c.hunt.dimension);
+  var budget=new com.witchersbestiary.contracts.tracking.Investigations.RouteBudget();for(int probe=0;probe<256;probe++)if(prepareCandidate(p,c,probe,budget))return true;
   return false;
  }
  public static boolean recoverSavedRoute(ServerPlayerEntity p,ContractInstance c){
@@ -58,13 +102,18 @@ public final class SwampLord {
  private static boolean prepareCandidate(ServerPlayerEntity p,ContractInstance c,int probe){return prepareCandidate(p,c,probe,new com.witchersbestiary.contracts.tracking.Investigations.RouteBudget());}
  private static boolean prepareCandidate(ServerPlayerEntity p,ContractInstance c,int probe,com.witchersbestiary.contracts.tracking.Investigations.RouteBudget budget){
   if(c.procedural==null)return prepareLegendaryCandidate(p,c,probe);
-  int n=probe%16;double angle=n*2.399963229728653;int radius=80+Math.floorMod(n*73,251);var origin=c.hunt.origin;
-  int[][] offsets={{0,0},{6,0},{-6,0},{0,6},{0,-6},{12,12},{-12,12},{12,-12}};var offset=offsets[probe/16];
+  int n=probe%16;double angle=n*2.399963229728653;int radius=probe<128?80+Math.floorMod(n*73,251):360+Math.floorMod(n*73,151);var origin=c.hunt.origin;
+  int[][] offsets={{0,0},{6,0},{-6,0},{0,6},{0,-6},{12,12},{-12,12},{12,-12}};var offset=offsets[(probe%128)/16];
   int x=origin.getX()+(int)(Math.cos(angle)*radius)+offset[0],z=origin.getZ()+(int)(Math.sin(angle)*radius)+offset[1];
-  if((long)(x-origin.getX())*(x-origin.getX())+(long)(z-origin.getZ())*(z-origin.getZ())>350*350)return false;
+  if((long)(x-origin.getX())*(x-origin.getX())+(long)(z-origin.getZ())*(z-origin.getZ())>512*512)return false;
   var w=p.getServerWorld();var chunk=w.getChunkManager().getWorldChunk(x>>4,z>>4);if(chunk==null)return false;
   var at=new BlockPos(x,chunk.sampleHeightmap(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,x&15,z&15)+1,z);
-  if(p.squaredDistanceTo(at.toCenterPos())<48*48||!(c.procedural!=null?com.witchersbestiary.contracts.procedural.ProceduralHunts.safe(w,c,at):c.definition().id().equals(GraveDevourer.ID)?GraveDevourer.safe(w,at,true):safe(w,at,true)))return false;
+  if(p.squaredDistanceTo(at.toCenterPos())<48*48||!com.witchersbestiary.contracts.procedural.ProceduralHunts.safe(w,c,at))return false;
+  var species=c.procedural.species();
+  if(com.witchersbestiary.contracts.procedural.ContractSpecies.aquatic(species)){
+   if(!com.witchersbestiary.contracts.tracking.Investigations.nearWater(w,at))return false;
+  }else if(probe<32 && com.witchersbestiary.contracts.procedural.ContractSpecies.prefers(species,w.getBiome(origin))
+           && !com.witchersbestiary.contracts.procedural.ContractSpecies.prefers(species,w.getBiome(at)))return false;
   for(var other:ContractState.get(w.getServer()).all()){if(other.id().equals(c.id())||other.status()!=ContractInstance.Status.ACCEPTED||other.hunt==null||!other.hunt.dimension.equals(c.hunt.dimension))continue;var reserved=other.investigation!=null?other.investigation.lair:other.hunt.target!=null?other.hunt.position:null;if(reserved!=null){long dx=(long)reserved.getX()-at.getX(),dz=(long)reserved.getZ()-at.getZ();if(dx*dx+dz*dz<16*16)return false;}}
   return com.witchersbestiary.contracts.tracking.Investigations.prepare(p,c,at,budget);
  }
@@ -95,7 +144,7 @@ public final class SwampLord {
  }
 
  private static void enqueue(ServerPlayerEntity p,ContractInstance c){
-  var h=c.hunt;if(h==null||h.target!=null||c.status()!=ContractInstance.Status.ACCEPTED||c.investigation!=null&&c.investigation.stage!=com.witchersbestiary.contracts.tracking.ContractInvestigation.Stage.SEARCHING)return;
+  var h=c.hunt;if(!named(c)||h==null||h.target!=null||c.status()!=ContractInstance.Status.ACCEPTED||c.investigation!=null&&c.investigation.stage!=com.witchersbestiary.contracts.tracking.ContractInvestigation.Stage.SEARCHING)return;
   QUEUES.computeIfAbsent(p.getServer(),s->new HuntSearchQueue()).enqueue(new HuntSearchQueue.Search(){int probes;
    public UUID owner(){return p.getUuid();}
    public HuntSearchQueue.Outcome step(){
@@ -157,10 +206,14 @@ public final class SwampLord {
   drownerAbilities(d,w,c,true,true);
  }
  public static void drownerAbilities(DrownerEntity d,ServerWorld w,ContractInstance c,boolean charge,boolean summoner){
+  if(com.witchersbestiary.combat.Stun.active(d))return;
   if(d.huntDash>0)d.huntDash--;if(d.huntSummon>0)d.huntSummon--;
+  if(d.tickHuntLunge())return;
   var target=d.getTarget();if(target==null||!target.isAlive())return;
-  if(d.huntWindup>0){d.getNavigation().stop();d.setVelocity(0,d.getVelocity().y,0);if(--d.huntWindup==0){var v=target.getPos().subtract(d.getPos()).multiply(1,0,1).normalize().multiply(.8);d.setVelocity(v.x,.2,v.z);d.velocityModified=true;d.huntDash=120;}return;}
-  if(charge&&d.huntDash==0&&d.squaredDistanceTo(target)>9&&d.squaredDistanceTo(target)<64){d.huntWindup=15;d.getNavigation().stop();w.playSound(null,d.getBlockPos(),SoundEvents.ENTITY_DROWNED_SHOOT,SoundCategory.HOSTILE,1,.65f);w.spawnParticles(ParticleTypes.SPLASH,d.getX(),d.getY()+1,d.getZ(),8,.3,.3,.3,0);}
+  if(charge&&d.startHuntLunge(target)){
+   w.playSound(null,d.getBlockPos(),SoundEvents.ENTITY_DROWNED_SHOOT,SoundCategory.HOSTILE,1,.65f);
+   w.spawnParticles(ParticleTypes.SPLASH,d.getX(),d.getY()+1,d.getZ(),8,.3,.3,.3,0);
+  }
   if(summoner&&d.huntSummon==0){
    for(int i=0;i<2;i++)if(d.huntHelpers[i]==null){var at=d.getBlockPos().add(i==0?2:-2,0,0);if(safe(w,at,false)){var helper=ModEntities.DROWNER.create(w);if(helper!=null){helper.huntParent=c.id();helper.setPersistent();helper.setBaby(false);helper.refreshPositionAndAngles(at.getX()+.5,at.getY(),at.getZ()+.5,0,0);helper.setTarget(target);if(w.spawnEntity(helper))d.huntHelpers[i]=helper.getUuid();}}}
    d.huntSummon=300;
@@ -181,7 +234,7 @@ public final class SwampLord {
   ServerTickEvents.END_SERVER_TICK.register(s->{var q=QUEUES.get(s);if(q!=null&&q.pending()>0)q.tick();if(s.getTicks()%20==0)for(var p:s.getPlayerManager().getPlayerList()){
    long chunk=p.getChunkPos().toLong();var previous=LAST_CHUNK.put(p.getUuid(),chunk);
    if(previous!=null&&previous==chunk)continue;
-   for(var c:ContractState.get(s).ownedBy(p.getUuid()))if(c.hunt!=null&&c.hunt.target==null&&c.status()==ContractInstance.Status.ACCEPTED)enqueue(p,c);
+   for(var c:ContractState.get(s).ownedBy(p.getUuid()))if(c.hunt!=null&&c.hunt.target==null&&c.status()==ContractInstance.Status.ACCEPTED&&!LegendaryHunts.variant(c.definition().id()))enqueue(p,c);
   }});
   net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler,s)->{LAST_CHUNK.remove(handler.player.getUuid());var q=QUEUES.get(s);if(q!=null)q.cancel(handler.player.getUuid());BARS.values().forEach(b->b.removePlayer(handler.player));});
   ServerEntityEvents.ENTITY_LOAD.register((e,w)->{GraveDevourer.loaded(e,w);com.witchersbestiary.contracts.procedural.ProceduralHunts.loaded(e,w);if(e instanceof DrownerEntity d&&d.huntContract!=null){var store=ContractState.get(w.getServer());var c=store.find(d.huntContract);if(c!=null&&c.hunt!=null&&d.getUuid().equals(c.hunt.target)&&c.hunt.status==SwampHunt.Status.RESERVED){c.hunt.status=SwampHunt.Status.ACTIVE;store.markDirty();}}});

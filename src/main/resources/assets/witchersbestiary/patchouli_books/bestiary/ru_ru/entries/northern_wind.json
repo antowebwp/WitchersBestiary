@@ -1,0 +1,21 @@
+{
+  "name": "Северный ветер",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:northern_wind",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/northern_wind.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "На 2,25 секунды обездвиживает восприимчивых ведьмачьих чудовищ. Боссы устойчивы. После оттаивания цель шесть секунд сопротивляется новому замораживанию."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/northern_wind"
+    }
+  ]
+}

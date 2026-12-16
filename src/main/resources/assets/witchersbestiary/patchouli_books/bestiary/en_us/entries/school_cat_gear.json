@@ -1,0 +1,31 @@
+{
+  "name": "Cat School",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:cat_silver_sword",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Blade Dance$()$(br)Build up to four charges. Each adds 3.5% attack speed and 4% critical-hit damage. At full charge your next hit spends the sequence on a cleave within 2 blocks. Losing 3 health or absorption to an attack, taking a 3.25s break, or switching weapons resets it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Mastercrafted armor, 4 pieces$()$(br)Three hits costing Bestiary monsters health up to 2s apart grant +8% movement and +9% descending damage for 3s.$(br)Related skill — Rhythm."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:cat_steel_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:cat_silver_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:cat_enhanced_template"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:cat_mastercrafted_template"
+    }
+  ]
+}

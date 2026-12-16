@@ -1,5 +1,13 @@
 package com.witchersbestiary.test;
+import com.mojang.authlib.GameProfile;
 import com.witchersbestiary.fist.*;
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.fabricmc.fabric.impl.networking.ChannelInfoHolder;
+import net.minecraft.network.ClientConnection;
+import net.minecraft.network.NetworkPhase;
+import net.minecraft.network.NetworkSide;
+import net.minecraft.server.network.ConnectedClientData;
+import net.minecraft.util.Identifier;
 import com.witchersbestiary.economy.*;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.block.Blocks;
@@ -14,8 +22,35 @@ public final class DuelTests implements FabricGameTest {
  private static java.util.UUID protectedPlayer;static {DuelPermissions.ALLOW.register((a,b)->!a.getUuid().equals(protectedPlayer));}
  private static final String ARENA="witchersbestiary:village_board_arena";
  private BlockPos field(TestContext c){c.getWorld().getServer().setPvpEnabled(true);for(int x=0;x<48;x++)for(int z=0;z<48;z++){c.setBlockState(new BlockPos(x,1,z),Blocks.STONE);for(int y=2;y<10;y++)c.setBlockState(new BlockPos(x,y,z),Blocks.AIR);}var pos=c.getAbsolutePos(new BlockPos(12,2,24));c.getWorld().setBlockState(pos,DuelStone.BLOCK.getDefaultState());return pos;}
- private ServerPlayerEntity player(TestContext c,BlockPos stone,int offset){var p=c.createMockCreativeServerPlayerInWorld();p.changeGameMode(net.minecraft.world.GameMode.SURVIVAL);p.setInvulnerable(false);p.getInventory().clear();p.getInventory().setStack(8,new ItemStack(com.witchersbestiary.economy.Currency.WALLET));p.getInventory().getStack(8).set(WalletComponents.BALANCE,47L);p.getInventory().setStack(7,new ItemStack(Items.DIAMOND,3));p.refreshPositionAndAngles(stone.getX()+.5,stone.getY(),stone.getZ()+offset,0,0);p.setHealth(2);p.getHungerManager().setFoodLevel(10);p.getHungerManager().setSaturationLevel(0);return p;}
- private DuelSessions.Session confirm(TestContext c,BlockPos stone,ServerPlayerEntity a,ServerPlayerEntity b){c.assertTrue(DuelSessions.interact(a,stone),"A waits");var d=DuelSessions.get(a);c.assertTrue(DuelSessions.interact(b,stone),"B invited");DuelSessions.control(b,d.id,0);c.assertTrue(d.stage==DuelSessions.Stage.CONFIRMING&&d.acceptedB&&!d.acceptedA,"One consent cannot start");DuelSessions.control(a,d.id,0);c.assertTrue(d.stage==DuelSessions.Stage.COUNTDOWN,"Both consent before countdown");return d;}
+ private ServerPlayerEntity player(TestContext test, BlockPos stone, int offset) {
+  var world = test.getWorld();
+  var server = world.getServer();
+  var id = UUID.randomUUID();
+  var profile = new GameProfile(id, "duel-" + id.toString().substring(0, 8));
+  var data = ConnectedClientData.createDefault(profile, false);
+  var player = new ServerPlayerEntity(server, world, profile, data.syncedOptions());
+  var connection = new ClientConnection(NetworkSide.SERVERBOUND);
+  new EmbeddedChannel(connection);
+  // Embedded players skip configuration. Advertise the channel an installed CCA client would negotiate.
+  ((ChannelInfoHolder) connection).fabric_getPendingChannelsNames(NetworkPhase.PLAY)
+      .add(Identifier.of("cardinal-components", "entity_sync"));
+  server.getPlayerManager().onPlayerConnect(connection, player, data);
+  test.assertTrue(server.getPlayerManager().getPlayer(id) == player && !player.isRemoved(),
+      "Embedded duelist must stay connected through component sync");
+  player.changeGameMode(net.minecraft.world.GameMode.SURVIVAL);
+  player.setInvulnerable(false);
+  player.getInventory().clear();
+  player.getInventory().selectedSlot = 0;
+  player.getInventory().setStack(8, new ItemStack(com.witchersbestiary.economy.Currency.WALLET));
+  player.getInventory().getStack(8).set(WalletComponents.BALANCE, 47L);
+  player.getInventory().setStack(7, new ItemStack(Items.DIAMOND, 3));
+  player.refreshPositionAndAngles(stone.getX() + .5, stone.getY(), stone.getZ() + offset, 0, 0);
+  player.setHealth(2);
+  player.getHungerManager().setFoodLevel(10);
+  player.getHungerManager().setSaturationLevel(0);
+  return player;
+ }
+ private DuelSessions.Session confirm(TestContext c,BlockPos stone,ServerPlayerEntity a,ServerPlayerEntity b){c.assertTrue(DuelSessions.interact(a,stone),"A waits");var d=DuelSessions.get(a);c.assertTrue(DuelSessions.interact(b,stone),"B invited");DuelSessions.control(b,d.id,0);c.assertTrue(d.stage==DuelSessions.Stage.CONFIRMING&&d.acceptedB()&&!d.acceptedA(),"One consent cannot start");DuelSessions.control(a,d.id,0);c.assertTrue(d.stage==DuelSessions.Stage.COUNTDOWN,"Both consent before countdown");return d;}
  private void close(TestContext c,ServerPlayerEntity...players){for(var p:players)DuelSessions.leave(p,DuelSessions.Result.DISCONNECT);for(int n=0;n<22;n++){for(var d:DuelSessions.sessions(c.getWorld().getServer()))if(d.stage==DuelSessions.Stage.FINISHED)d.deadline=0;DuelSessions.tick(c.getWorld().getServer());}for(var p:players)p.discard();}
  @GameTest(templateName=ARENA,batchId="duel-registration",tickLimit=40)
  public void recipeStoneConsentReplayAndPvpDisabled(TestContext c){var pos=field(c);var a=player(c,pos,-2);var b=player(c,pos,2);var outsider=player(c,pos,4);var s=a.getServer();boolean pvp=s.isPvpEnabled();try{s.setPvpEnabled(false);c.assertTrue(!DuelSessions.interact(a,pos)&&DuelSessions.get(a)==null,"Safe refusal under real pvp=false flag");s.setPvpEnabled(true);

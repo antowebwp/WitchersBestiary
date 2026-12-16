@@ -9,12 +9,8 @@
     "experience": 120,
     "items": [
       {
-        "item": "witchersbestiary:drowner_essence",
-        "count": 3
-      },
-      {
         "item": "witchersbestiary:witcher_crown",
-        "count": 1800
+        "count": 420
       }
     ]
   },

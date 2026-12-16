@@ -1,0 +1,21 @@
+{
+  "name": "Dancing Star",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:dancing_star",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/dancing_star.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ignites enemies on impact and leaves a five-second field of fire. Enemies that enter catch fire."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/dancing_star"
+    }
+  ]
+}

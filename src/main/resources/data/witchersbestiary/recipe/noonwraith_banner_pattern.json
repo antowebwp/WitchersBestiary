@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "witchersbestiary:noonwraith_remains"
+    }
+  ],
+  "result": {
+    "id": "witchersbestiary:noonwraith_banner_pattern",
+    "count": 1
+  }
+}

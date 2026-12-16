@@ -1,0 +1,13 @@
+{
+  "quest.sdk_investigation.title": "Шаблон расследования",
+  "quest.sdk_investigation.intro": "Технический шаблон для авторинга.",
+  "quest.sdk_investigation.witness": "Свидетель",
+  "quest.sdk_investigation.trace_site": "Место следа",
+  "quest.sdk_investigation.note_site": "Место записки",
+  "quest.sdk_investigation.line": "Осмотрите след и прочитайте записку перед докладом.",
+  "quest.sdk_investigation.trace": "Осмотреть след",
+  "quest.sdk_investigation.note": "Прочитать записку",
+  "quest.sdk_investigation.report": "Доложить об уликах",
+  "quest.sdk_investigation.reported": "Доклад записан.",
+  "quest.sdk_investigation.summary": "Улики переданы"
+}

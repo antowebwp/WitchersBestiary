@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "id": "example:two_at_the_old_stone",
+  "type": "COOPERATIVE",
+  "title": {
+    "key": "quest.witchersbestiary.old_stone.title",
+    "fallback": "Two at the Old Stone"
+  },
+  "description": {
+    "key": "quest.witchersbestiary.old_stone.description",
+    "fallback": "A keeper needs two readers to settle an old promise."
+  },
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_old_stone_keeper"
+  },
+  "access": {
+    "mode": "INDEPENDENT"
+  },
+  "repeatable": false,
+  "start": "testimony",
+  "party": {
+    "minPlayers": 2,
+    "maxPlayers": 2,
+    "lobby": {
+      "requireReady": true,
+      "allowNpcJoin": true,
+      "allowInvites": true
+    }
+  },
+  "prologue": {
+    "start": "offer",
+    "pages": [
+      {
+        "id": "offer",
+        "line": {
+          "key": "quest.witchersbestiary.old_stone.offer",
+          "fallback": "Two families left accounts of the same boundary stone. One asks that the names remain visible. The other fears what people will do with them. Will you hear both accounts?"
+        },
+        "replies": [
+          {
+            "id": "background",
+            "label": {
+              "key": "quest.witchersbestiary.old_stone.ask",
+              "fallback": "Why do you need two readers?"
+            },
+            "next": "background"
+          },
+          {
+            "label": {
+              "key": "quest.witchersbestiary.old_stone.offer_accept",
+              "fallback": "Take the task"
+            },
+            "next": "accept"
+          },
+          {
+            "label": {
+              "key": "quest.witchersbestiary.old_stone.later",
+              "fallback": "Later"
+            },
+            "next": "decline"
+          }
+        ]
+      },
+      {
+        "id": "background",
+        "line": {
+          "key": "quest.witchersbestiary.old_stone.background",
+          "fallback": "A single account leaves half of the promise untold. Each of you will read one account privately. Tell each other what you learned, then agree on what to leave at the stone."
+        },
+        "replies": [
+          {
+            "label": {
+              "key": "quest.witchersbestiary.old_stone.back",
+              "fallback": "Back"
+            },
+            "next": "offer"
+          }
+        ]
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "testimony",
+      "line": {
+        "key": "quest.witchersbestiary.old_stone.testimony",
+        "fallback": "Read your account. Share what you learned with your partner and decide together."
+      },
+      "personalClues": [
+        {
+          "id": "diary",
+          "slot": 1,
+          "label": {
+            "key": "quest.witchersbestiary.old_stone.diary",
+            "fallback": "Read the old diary"
+          },
+          "line": {
+            "key": "quest.witchersbestiary.old_stone.diary_line",
+            "fallback": "The families promised to keep the names visible so their children would remember whose hands rebuilt the bridge."
+          }
+        },
+        {
+          "id": "rubbing",
+          "slot": 2,
+          "label": {
+            "key": "quest.witchersbestiary.old_stone.rubbing",
+            "fallback": "Read the rubbing from the altar"
+          },
+          "line": {
+            "key": "quest.witchersbestiary.old_stone.rubbing_line",
+            "fallback": "Someone later carved a warning. A feud began when a creditor used the names on the stone to trace the builders’ descendants."
+          }
+        }
+      ],
+      "decision": {
+        "mode": "VOTE",
+        "rule": "UNANIMOUS",
+        "id": "stone"
+      },
+      "choices": [
+        {
+          "id": "uncover",
+          "label": {
+            "key": "quest.witchersbestiary.old_stone.uncover_label",
+            "fallback": "Keep the names visible"
+          },
+          "presentation": {
+            "type": "important_choice"
+          },
+          "ending": {
+            "id": "uncover",
+            "text": {
+              "key": "quest.witchersbestiary.old_stone.uncover_text",
+              "fallback": "The keeper cleans the carving and makes a note of the feud beside it."
+            },
+            "summary": {
+              "key": "quest.witchersbestiary.old_stone.uncover_summary",
+              "fallback": "The names remain visible."
+            },
+            "crowns": 6,
+            "failed": false
+          }
+        },
+        {
+          "id": "cover",
+          "label": {
+            "key": "quest.witchersbestiary.old_stone.cover_label",
+            "fallback": "Cover the names"
+          },
+          "presentation": {
+            "type": "important_choice"
+          },
+          "ending": {
+            "id": "cover",
+            "text": {
+              "key": "quest.witchersbestiary.old_stone.cover_text",
+              "fallback": "The keeper covers the carving and preserves the full account in her records."
+            },
+            "summary": {
+              "key": "quest.witchersbestiary.old_stone.cover_summary",
+              "fallback": "The names were covered."
+            },
+            "crowns": 6,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ]
+}

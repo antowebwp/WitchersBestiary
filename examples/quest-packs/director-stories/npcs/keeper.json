@@ -1,0 +1,22 @@
+{
+  "id": "director_stories:keeper",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_director_keeper",
+  "name": "Crossing keeper",
+  "pool": {
+    "categories": [
+      "village"
+    ],
+    "count": 2,
+    "ttlMinutes": 30,
+    "manual": true
+  },
+  "line": "Ask me again when you have time for a story.",
+  "appearance": {
+    "body": "male",
+    "face": "male_01",
+    "hair": "hood",
+    "outfit": "guard",
+    "accessories": []
+  }
+}

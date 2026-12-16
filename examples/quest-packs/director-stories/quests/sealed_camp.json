@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "director_stories:sealed_camp",
+  "type": "PERSONAL",
+  "title": "The Sealed Camp",
+  "description": "A surveyor must approve the old camp.",
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_director_keeper"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "director_stories:sealed_camp"
+  },
+  "repeatable": true,
+  "start": "tracks",
+  "director": {
+    "enabled": true,
+    "category": "village",
+    "themes": [
+      "investigation"
+    ],
+    "mechanics": [
+      "witcher_senses"
+    ],
+    "estimatedMinutes": 10,
+    "journey": "JOURNEY",
+    "weight": 1000,
+    "repeat": {
+      "mode": "AFTER_COOLDOWN",
+      "cooldownMinutes": 45,
+      "minimumOtherQuests": 1
+    },
+    "offerSources": [
+      "STORY_NPC"
+    ],
+    "dimensions": [
+      "minecraft:overworld"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "tracks",
+      "line": "Examine the old camp.",
+      "autoAdvance": true,
+      "navigation": {
+        "site": {
+          "location": "camp",
+          "point": "ash"
+        },
+        "distance": true
+      },
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "target": "director_stories:ash",
+          "count": 1,
+          "label": "Inspect the tracks",
+          "visual": "BLOOD",
+          "site": {
+            "location": "camp",
+            "point": "ash",
+            "block": "minecraft:red_wool"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "label": "Return to the crossing",
+          "next": "council"
+        }
+      ]
+    },
+    {
+      "id": "council",
+      "speaker": "director_stories:keeper",
+      "line": "That mark belongs to someone who has crossed the river before.",
+      "choices": [
+        {
+          "label": "Tell the keeper where the trail leads.",
+          "ending": {
+            "id": "resolved",
+            "text": "The keeper records your answer.",
+            "crowns": 0,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ],
+  "placement": {
+    "strategy": "ON_ACCEPT",
+    "clearPlants": true,
+    "maxCandidates": 24
+  },
+  "locations": [
+    {
+      "id": "crossing",
+      "name": "Crossing",
+      "mode": "EXISTING",
+      "points": [
+        {
+          "id": "keeper",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "id": "camp",
+      "name": "Old camp",
+      "mode": "GENERATED",
+      "from": "crossing",
+      "structure": "director_stories:camp",
+      "distance": {
+        "min": 120,
+        "max": 240
+      },
+      "points": [
+        {
+          "id": "ash",
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      ],
+      "policy": "OPERATOR_APPROVED"
+    }
+  ]
+}

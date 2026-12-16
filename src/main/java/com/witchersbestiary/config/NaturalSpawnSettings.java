@@ -13,11 +13,34 @@ public final class NaturalSpawnSettings {
     public boolean enabled(String id){return Boolean.parseBoolean(values.getProperty(id+"NaturalSpawnEnabled","true"));}
     public double effectiveWeight(String id,int fallback){
         int base=fallback;try{base=Math.clamp(Integer.parseInt(values.getProperty(id+"SpawnWeight",Integer.toString(fallback))),0,100);}catch(NumberFormatException ignored){}
-        double encounter=id.equals("fiend")||id.equals("griffin")?.25:1;
+        double encounter = switch (id) {
+            case "fiend", "griffin" -> .25;
+            case "wraith" -> .75;
+            default -> 1;
+        };
         return enabled(id)?base*natural*(RARE.contains(id)?rare:1)*encounter:0;
     }
     public int weight(String id,int fallback){return (int)Math.ceil(effectiveWeight(id,fallback));}
     public double admissionChance(String id,int fallback){int n=weight(id,fallback);return n==0?0:effectiveWeight(id,fallback)/n;}
-    public ModConfig.GroupSize group(String id,int min,int max){int a=groupValue(id+"MinGroupSize",min),b=groupValue(id+"MaxGroupSize",max);return id.equals("wraith")?new ModConfig.GroupSize(Math.min(a,2),Math.min(Math.max(a,b),2)):new ModConfig.GroupSize(a,Math.max(a,b));}
+    public ModConfig.GroupSize group(String id, int min, int max) {
+        int a = groupValue(id + "MinGroupSize", min), b = groupValue(id + "MaxGroupSize", max);
+        if (id.equals("wraith")) {
+            if (a == 1 && b == 2) return new ModConfig.GroupSize(2, 4); // Previous generated defaults.
+            a = Math.clamp(a, 2, 4);
+            b = Math.clamp(b, a, 4);
+        }
+        if (id.equals("ghoul")) {
+            // Existing default installations used exactly 2–4. Keep other in-range overrides.
+            if (a == 2 && b == 4) return new ModConfig.GroupSize(3, 5);
+            a = Math.clamp(a, 3, 5);
+            b = Math.clamp(b, a, 5);
+        }
+        if (id.equals("nekker")) {
+            if (a == 3 && b == 5) return new ModConfig.GroupSize(4, 7);
+            a = Math.clamp(a, 4, 7);
+            b = Math.clamp(b, a, 7);
+        }
+        return new ModConfig.GroupSize(a, Math.max(a, b));
+    }
     private int groupValue(String key,int fallback){try{return Math.clamp(Integer.parseInt(values.getProperty(key,Integer.toString(fallback))),1,8);}catch(NumberFormatException e){return fallback;}}
 }

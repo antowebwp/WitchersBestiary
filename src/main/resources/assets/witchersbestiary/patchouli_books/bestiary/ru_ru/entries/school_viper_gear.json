@@ -1,0 +1,51 @@
+{
+  "name": "Школа Змеи",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:viper_silver_sword",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Смертельный яд$()$(br)Три попадания с интервалами до 6 с активируют ведьмачий яд. Он наносит периодический урон, ослабляет лечение и повышает получаемый от игроков урон до 10%. Боссы получают ослабленный эффект и дольше сохраняют устойчивость. Источники ведьмачьего яда используют общие заряды."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Полный обычный комплект накладывает ванильный яд раз в 6 с. Мастерский комплект добавляет заряды общего ведьмачьего яда."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Оба меча дают по заряду за удар. По чудовищу Бестиария полный мастерский комплект или «Ядовитая кровь» добавляет один заряд даже с другим мечом. На 3/3 яд действует 6 с без значка Poison. Зелёные вспышки отмечают потерю здоровья. Навыки длительности добавляют по 5 тактов."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_steel_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_silver_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_helmet"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_leggings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_boots"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_enhanced_template"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_mastercrafted_template"
+    }
+  ]
+}

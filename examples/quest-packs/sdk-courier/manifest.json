@@ -1,0 +1,10 @@
+{
+  "id": "sdk_courier:template",
+  "name": "Courier template",
+  "version": "1.0.0",
+  "requires": {
+    "minecraft": "1.21.1",
+    "witchersbestiary": "0.23.0"
+  },
+  "clientPack": "sdk_courier:translations"
+}

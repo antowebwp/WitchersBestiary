@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "witchersbestiary:missing_hunter",
+  "type": "PERSONAL",
+  "title": "Пропавший охотник",
+  "description": "Житель ищет охотника, который не вернулся к вечеру. Убери мертвеца с тропы и возвращайся с вестями.",
+  "npc": {
+    "entity": "minecraft:villager",
+    "tag": "wb_missing_hunter"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "witchersbestiary:hunter_trail"
+  },
+  "repeatable": false,
+  "start": "trail",
+  "nodes": [
+    {
+      "id": "trail",
+      "line": "Сначала убей зомби на тропе. Потом расскажи, что ты решил делать с поисками.",
+      "objectives": [
+        {
+          "type": "kill",
+          "label": "Убить зомби",
+          "entity": "minecraft:zombie",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "label": "Скажу, что поиски пора прекратить.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "advice",
+              "value": "stop"
+            }
+          ],
+          "next": "report"
+        },
+        {
+          "label": "Посоветую искать охотника дальше.",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "advice",
+              "value": "continue"
+            }
+          ],
+          "next": "report"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "line": "Дорога теперь свободна. Что передать его семье?",
+      "choices": [
+        {
+          "label": "Пусть готовятся к худшему.",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "advice",
+              "value": "stop"
+            }
+          ],
+          "ending": {
+            "id": "closed_trail",
+            "text": "Житель обещает поговорить с семьёй и платит за безопасную дорогу.",
+            "crowns": 12,
+            "failed": false
+          }
+        },
+        {
+          "label": "Пусть соберут людей и продолжат поиски.",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "advice",
+              "value": "continue"
+            }
+          ],
+          "ending": {
+            "id": "search_party",
+            "text": "Житель собирает поисковый отряд и платит за безопасную дорогу.",
+            "crowns": 8,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ]
+}

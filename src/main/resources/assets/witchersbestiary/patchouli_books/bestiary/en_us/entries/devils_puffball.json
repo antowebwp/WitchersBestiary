@@ -1,0 +1,21 @@
+{
+  "name": "Devil’s Puffball",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:devils_puffball",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/devils_puffball.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A six-second poison cloud. The thrower can be poisoned. Bosses and poison-immune enemies resist it. Witcher venom takes precedence."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/devils_puffball"
+    }
+  ]
+}

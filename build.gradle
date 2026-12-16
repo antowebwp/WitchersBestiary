@@ -12,7 +12,17 @@ loom {
 }
 repositories { maven { url = 'https://maven.terraformersmc.com/releases/' } }
 dependencies {
+ def signSkillsJar = providers.gradleProperty('signSkillsJar')
+ def signSkills = signSkillsJar.isPresent() ? files(signSkillsJar.get()) : 'maven.modrinth:skills:6o8Iousb'
+ modCompileOnly signSkills
+ if (providers.gradleProperty('signSkillsReview').isPresent()) {
+  modRuntimeOnly signSkills
+  modRuntimeOnly fileTree(dir: 'build/sign-skills-compat', include: '*.jar', excludes: ['default_skill_trees-*.jar', 'puffish_attributes-*.jar'])
+  runtimeOnly fileTree(dir: 'build/sign-skills-compat/libraries', include: '*.jar')
+ }
  modCompileOnly 'com.terraformersmc:modmenu:11.0.3'
+ modImplementation 'maven.modrinth:cascademc:oSSE53mh'
+ if (project.hasProperty('unicornSpeedReview')) modRuntimeOnly 'maven.modrinth:jade:adpNvTZS'
  if(project.hasProperty('stage18WithMenu')) modRuntimeOnly 'com.terraformersmc:modmenu:11.0.3'
  if(project.hasProperty('stage19fProfile')) modCompileOnly 'maven.modrinth:5aaWibi9:JagCscwi'
  else modImplementation 'maven.modrinth:5aaWibi9:JagCscwi'
@@ -41,7 +51,7 @@ sourceSets {
   runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
  }
  clientSmoke {
-  compileClasspath += sourceSets.client.compileClasspath + sourceSets.main.output + sourceSets.client.output
+  compileClasspath += sourceSets.client.compileClasspath + sourceSets.main.compileClasspath + sourceSets.main.output + sourceSets.client.output
   runtimeClasspath += sourceSets.client.runtimeClasspath + sourceSets.main.output + sourceSets.client.output
  }
 }
@@ -51,6 +61,185 @@ loom {
   'witchersbestiary-client-tests' { sourceSet sourceSets.clientSmoke }
  }
  runs {
+  stage23nReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.stage23nReview=true'
+   programArgs '--width', '960', '--height', '540'
+   runDir 'build/stage23n/client'
+  }
+  stage22qBookReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.stage22qBookReview=true'
+   programArgs '--width', '960', '--height', '540'
+   runDir 'build/stage22q/client'
+  }
+  unicornSpeedReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.unicornSpeedReview=true'
+   runDir 'build/unicorn-speed/client'
+  }
+  signatureWeaponReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.signatureWeaponReview=true'
+   programArgs '--username','SwordReview','--width','1440','--height','960'
+   runDir providers.gradleProperty('signatureReviewDir').getOrElse('build/signature-review/client')
+  }
+  stage22rReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.stage22rReview=true'
+   if (project.hasProperty('stage22rVampireOnly')) vmArg '-Dwitchersbestiary.stage22rVampireOnly=true'
+   if (project.hasProperty('stage22rArmorOnly')) vmArg '-Dwitchersbestiary.stage22rArmorOnly=true'
+   programArgs '--width', '960', '--height', '540'
+   if (project.hasProperty('armorRevision')) vmArg '-Dwitchersbestiary.armorRevision=true'
+   runDir(project.hasProperty('armorRevision') ? 'build/armor-r3/client' : project.hasProperty('stage17WithBC') ? 'build/ws-bc/client' : 'build/stage22r/client')
+  }
+  stage23b8ExtensionReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.stage23b8ExtensionReview=true'
+   programArgs '--width','1152','--height','648'
+   runDir 'build/stage23b8-extension/client'
+  }
+  stage23b8Review {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.stage23b8Review=true'
+   programArgs '--width','1152','--height','648'
+   runDir 'build/stage23b8/client'
+  }
+  katakanReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.katakanReview=true'
+   programArgs '--width', '1152', '--height', '648'
+   runDir 'build/katakan-reforge-fix/client'
+  }
+  nekkerReforgedReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.nekkerReforgedReview=true'
+   programArgs '--width', '1152', '--height', '648'
+   runDir 'build/stage23b7/client'
+  }
+  ghoulReforgedReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.ghoulReforgedReview=true'
+   programArgs '--width', '960', '--height', '540'
+   runDir 'build/stage23b6/client'
+  }
+  drownerReforgedReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.drownerReforgedReview=true'
+   if (project.hasProperty('drownerHeadHotfix')) vmArg '-Dwitchersbestiary.drownerHeadHotfix=true'
+   if (project.hasProperty('drownerReviewRc3')) vmArg '-Dwitchersbestiary.drownerReviewRc3=true'
+   if (project.hasProperty('drownerReviewRc3SwimOnly')) vmArg '-Dwitchersbestiary.drownerReviewRc3SwimOnly=true'
+   if (project.hasProperty('drownerReviewFinishOnly')) vmArg '-Dwitchersbestiary.drownerReviewFinishOnly=true'
+   programArgs '--width', '960', '--height', '540'
+   runDir(providers.gradleProperty('drownerReviewRunDir').getOrElse('build/stage23b4/client'))
+  }
+  griffinReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.griffinReview=true'
+   if (project.hasProperty('basiliskReforgedReview')) vmArg '-Dwitchersbestiary.basiliskReforgedReview=true'
+   if (project.hasProperty('griffinTrophyReview')) vmArg '-Dwitchersbestiary.griffinTrophyReview=true'
+   if (project.hasProperty('griffinPoseReview')) vmArg '-Dwitchersbestiary.griffinPoseReview=true'
+   if (project.hasProperty('griffinDeathReview')) vmArg '-Dwitchersbestiary.griffinDeathReview=true'
+   if (project.hasProperty('griffinScalePortrait')) vmArg '-Dwitchersbestiary.griffinScalePortrait=true'
+   if (project.hasProperty('griffinRc3Review')) {
+    vmArg '-Dwitchersbestiary.griffinRc3Review=true'
+    if (project.hasProperty('griffinMovementHotfix')) vmArg '-Dwitchersbestiary.griffinMovementHotfix=true'
+    if (project.hasProperty('griffinRc3GaitOnly')) vmArg '-Dwitchersbestiary.griffinRc3GaitOnly=true'
+    if (project.hasProperty('griffinPolishFlightOnly')) vmArg '-Dwitchersbestiary.griffinPolishFlightOnly=true'
+    programArgs '--width', '768', '--height', '432'
+   } else {
+    programArgs '--width', '960', '--height', '540'
+   }
+   runDir(providers.gradleProperty('griffinReviewRunDir').getOrElse('build/griffin-reforged/client'))
+  }
+  rpgSchoolsReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.rpgSchoolsReview=true'
+   programArgs '--width', '1440', '--height', '900'
+   runDir 'build/rpg02-review/client'
+  }
+  signReforgedReview {
+   client()
+   source sourceSets.clientSmoke
+   if (project.hasProperty('signsVfxReview')) vmArg '-Dwitchersbestiary.signsVfxReview=true'
+   if (project.hasProperty('arcaneAtmosphereReview')) vmArg '-Dwitchersbestiary.arcaneAtmosphereReview=true'
+   else vmArg '-Dwitchersbestiary.signReforgedReview=true'
+   programArgs '--width', project.hasProperty('arcaneAtmosphereReview') ? '960' : '1152',
+       '--height', project.hasProperty('arcaneAtmosphereReview') ? '540' : '648'
+   runDir project.hasProperty('arcaneAtmosphereReview') ? providers.gradleProperty('arcaneAtmosphereReviewDir').getOrElse('build/arcane-atmosphere/client') :
+       project.hasProperty('signsVfxReview') ? 'build/signs-vfx-review/client' : 'build/sign-reforged/client'
+  }
+  signAbilitiesReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.signAbilitiesReview=true'
+   if (project.hasProperty('signAbilitiesStart')) vmArg "-Dwitchersbestiary.signAbilitiesStart=${project.property('signAbilitiesStart')}"
+   programArgs '--width', '832', '--height', '468'
+   runDir 'build/arcane-fx-v2-abilities/client'
+  }
+  arcaneV2Review {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.arcaneV2Review=true'
+   if (project.hasProperty('rc1SmokeTail')) vmArg '-Dwitchersbestiary.rc1SmokeTail=true'
+   programArgs '--width', '960', '--height', '540'
+   runDir project.hasProperty('rc1ClientDir') ? project.property('rc1ClientDir') : 'build/arcane-fx-v2-final/client'
+  }
+  stage22jReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.stage22jReview=true'
+   programArgs '--width', '960', '--height', '540'
+   runDir 'build/stage22j-review/client'
+  }
+  stage22kmReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.stage22kmReview=true'
+   programArgs '--width', '960', '--height', '540'
+   runDir 'build/stage22km-review/client'
+  }
+  stage22hReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.stage22hReview=true'
+   programArgs '--width', '960', '--height', '540'
+   runDir 'build/stage22h-review/client'
+  }
+  stage22gReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.stage22gReview=true'
+   programArgs '--width', '960', '--height', '540'
+   runDir 'build/stage22g-review/client'
+  }
+  bloodLegacyHotfix {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.bloodLegacyHotfix=true'
+   programArgs '--width', '1280', '--height', '720'
+   runDir 'build/blood-legacy-hotfix/client'
+  }
+  arcaneFxCapture {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.arcaneFxCapture=true'
+   programArgs '--width', '960', '--height', '540'
+   runDir 'build/arcane-fx-preview/client'
+  }
   stage16Heads {
    client()
    source sourceSets.clientSmoke
@@ -277,9 +466,11 @@ loom {
    source sourceSets.gametest
    name 'WitcherвЂ™s Bestiary server GameTests'
    vmArg '-Dfabric-api.gametest'
+   if(project.hasProperty('qe02Crash')) vmArg "-Dwitchersbestiary.qe02Crash=${project.property('qe02Crash')}"
+   if(project.hasProperty('qe04cCrash')) vmArg "-Dwitchersbestiary.qe04cCrash=${project.property('qe04cCrash')}"
    if(project.hasProperty('testBatchPrefix')) vmArg "-Dwitchersbestiary.testBatchPrefix=${project.property('testBatchPrefix')}"
    vmArg "-Dfabric-api.gametest.report-file=${project.buildDir}/gametest-results.xml"
-   runDir 'build/gametest'
+   runDir(providers.gradleProperty('gameTestRunDir').getOrElse(project.hasProperty('stage22bBop') ? 'build/stage22b-bop-test' : 'build/gametest'))
   }
   stage19Review {
    client()
@@ -572,14 +763,29 @@ tasks.register('verifyReleaseMixins') {
     def refs = readJson(config.refmap).mappings
     ((config.mixins ?: []) + (config.client ?: [])).each { shortName ->
      def key = config.package.replace('.', '/') + '/' + shortName
-     if (!zip.getEntry(key + '.class') || !refs[key]) throw new GradleException("Missing class/refmap mapping for ${key} in ${name}")
-     refs[key].each { selector, target ->
-      if (!(target =~ /(?:method|field)_\d+/)) throw new GradleException("Unmapped release selector ${key}: ${selector} -> ${target}")
+     def entry = zip.getEntry(key + '.class')
+     if (!entry) throw new GradleException("Missing mixin class for ${key} in ${name}")
+     if (shortName == 'JadeUnicornSpeedMixin') {
+      // Jade owns this selector. Its optional hook carries both development and intermediary descriptors.
+      def bytecode = zip.getInputStream(entry).withCloseable { new String(it.bytes, java.nio.charset.StandardCharsets.ISO_8859_1) }
+      if (!bytecode.contains('switchText(Ljava/lang/String;ZDD)Lnet/minecraft/class_2561;'))
+       throw new GradleException("Jade's Unicorn speed hook lacks its intermediary descriptor")
+     } else {
+      if (!refs[key]) throw new GradleException("Missing refmap mapping for ${key} in ${name}")
+      refs[key].each { selector, target ->
+       if (!(target =~ /(?:method|field)_\d+/)) throw new GradleException("Unmapped release selector ${key}: ${selector} -> ${target}")
+      }
      }
      covered.add(shortName)
     }
    }
-   if (covered != ['LivingEntityMixin', 'BasiliskLavaContactMixin', 'ItemStackOilTooltipMixin', 'SpawnRestrictionAccessor', 'RootPlayerMovementMixin', 'MonsterAiMixin', 'RecipeCatalogReloadMixin', 'ProgressiveHealthAttributeMixin', 'VillageNoticeBoardMixin', 'CrownPickupMixin', 'SwordAttackMixin', 'PlayerFistPoseMixin', 'FistFirstPersonMixin'] as Set) throw new GradleException("Unexpected production mixins: ${covered}")
+   if (covered != ['LivingEntityMixin', 'BloodAuraPlayerMixin', 'BasiliskLavaContactMixin', 'ItemStackOilTooltipMixin',
+     'SpawnRestrictionAccessor', 'FogletSpawnProbeMixin', 'RootPlayerMovementMixin', 'TrollDismountOnLogout', 'MonsterAiMixin', 'BombCloudMixin', 'ProgressiveHealthAttributeMixin',
+     'VillageNoticeBoardMixin', 'CrownPickupMixin', 'ItemPickupOwner', 'SwordAttackMixin', 'EquipmentAnvilMixin',
+     'QuestPlayerSave', 'QuestEntitySave', 'QuestDamageMixin', 'QuestVillagerConversation', 'QuestChunkFuture', 'QuestSiteExplosion', 'QuestSitePiston',
+     'RecipeCatalogReloadMixin', 'PlayerFistPoseMixin', 'FistFirstPersonMixin', 'PhylacteryUseMixin',
+     'JadeUnicornSpeedMixin', 'WhistleItemRendererMixin', 'BloodLegacyItemRendererMixin', 'IrisItemRendererMixin', 'QuestDrawingBannerMixin'] as Set)
+    throw new GradleException("Unexpected production mixins: ${covered}")
    def client = readJson('witchersbestiary.client.mixins.json')
    def mappings = readJson(client.refmap).mappings['com/witchersbestiary/combat/mixin/RecipeCatalogReloadMixin']
    def selector = 'onSynchronizeRecipes(Lnet/minecraft/network/packet/s2c/play/SynchronizeRecipesS2CPacket;)V'
@@ -813,6 +1019,45 @@ tasks.named('runProceduralReview') {
  }
 }
 
+loom.runs {
+ stage22xClueReview {
+  client(); source sourceSets.clientSmoke
+  vmArg '-Dwitchersbestiary.investigationReview=true'
+  vmArg '-Dwitchersbestiary.stage22xReview=true'
+  vmArg '-Dwitchersbestiary.huntMinRadius=48'
+  vmArg '-Dwitchersbestiary.huntMaxRadius=96'
+  programArgs '--username', 'ContractReview', '--width', '1280', '--height', '900'
+  runDir 'build/contracts-reforged/clue-client'
+ }
+ stage22xMerchantReview {
+  client(); source sourceSets.clientSmoke
+  vmArg '-Dwitchersbestiary.stage22hReview=true'
+  vmArg '-Dwitchersbestiary.stage22xReview=true'
+  programArgs '--username', 'MerchantReview', '--width', '1280', '--height', '900'
+  runDir 'build/contracts-reforged/merchant-client'
+ }
+ stage22xBookReview {
+  client(); source sourceSets.clientSmoke
+  vmArg '-Dwitchersbestiary.stage22qBookReview=true'
+  vmArg '-Dwitchersbestiary.stage22xReview=true'
+  programArgs '--username', 'BestiaryReview', '--width', '1280', '--height', '900'
+  runDir 'build/contracts-reforged/book-client'
+ }
+ stage22xManualSealReview {
+  client(); source sourceSets.clientSmoke
+  vmArg '-Dwitchersbestiary.stage22gReview=true'
+  vmArg '-Dwitchersbestiary.manualVampireSealReview=true'
+  programArgs '--username', 'ManualSealReview', '--width', '960', '--height', '540'
+  runDir 'build/22x-manual-seal/client'
+ }
+ stage22xVampireReview {
+  client(); source sourceSets.clientSmoke
+  vmArg '-Dwitchersbestiary.stage22gReview=true'
+  vmArg '-Dwitchersbestiary.stage22xReview=true'
+  programArgs '--username', 'VampireReview', '--width', '1280', '--height', '900'
+  runDir 'build/contracts-reforged/vampire-client'
+ }
+}
 loom.runs { investigationReview { client(); source sourceSets.clientSmoke; vmArg "-Dwitchersbestiary.investigationReview=true"; vmArg "-Dwitchersbestiary.huntMinRadius=48"; vmArg "-Dwitchersbestiary.huntMaxRadius=96"; programArgs "--username", "TrackReview", "--width", "1280", "--height", "900"; runDir "build/stage20d-client" } }
 tasks.named('runInvestigationReview') {
  doLast {
@@ -867,6 +1112,10 @@ tasks.register('stage20ePrepareLaunch') {
 
 // Optional focused reruns retain the full default suite and all production resources.
 tasks.named('processGametestResources') {
+ from('examples/quest-packs') {
+  include 'price-of-silence/quests/*.json', 'price-of-silence/npcs/*.json', 'broken-fish-trap/quests/*.json'
+  into 'village-fixtures'
+ }
  inputs.property('gameTestClass', providers.gradleProperty('gameTestClass').orElse(''))
  doLast {
   def selected=providers.gradleProperty('gameTestClass').orElse('').get()
@@ -891,3 +1140,236 @@ if(project.hasProperty('stage21dCompat')) {
 if(project.hasProperty('stage21eVillageCompat')) {
  dependencies { modRuntimeOnly fileTree(dir:'build/stage20g-compat/mods',includes:['*ctov*.jar','lithostitched*.jar']) }
 }
+
+if (project.hasProperty('stage22bBop')) {
+ dependencies {
+  modRuntimeOnly files('build/stage22b-bop/BiomesOPlenty-fabric-1.21.1-21.1.0.14.jar',
+      'build/stage22b-bop/GlitchCore-fabric-1.21.1-2.1.0.2.jar',
+      'build/stage22b-bop/TerraBlender-fabric-1.21.1-4.1.0.8.jar')
+  // Loom's dev remapping omits these nested plain Java libraries.
+  runtimeOnly files('build/stage22b-bop/core-3.6.7.jar', 'build/stage22b-bop/toml-3.6.7.jar', 'build/stage22b-bop/typetools-0.6.3.jar')
+  if (project.hasProperty('stage20eCompat')) {
+   modRuntimeOnly fileTree(dir:'build/stage22b-bop/compat-mods',include:'*.jar')
+   runtimeOnly fileTree(dir:'build/stage22b-bop/compat-libraries',include:'*.jar')
+  }
+ }
+}
+if (providers.gradleProperty('cascadeExperiment').isPresent()) {
+
+ sourceSets.clientSmoke {
+  java.srcDir 'src/cascadeSmoke/java'
+  resources.srcDir 'src/cascadeSmoke/resources'
+ }
+ loom.runs {
+  cascadeReview {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.cascadeReview=true'
+   programArgs '--width', '960', '--height', '540'
+   runDir 'build/cascade-volume-review/client'
+  }
+ }
+}
+tasks.named('processClientSmokeResources') {
+ def cascadeEnabled = providers.gradleProperty('cascadeExperiment').isPresent()
+ inputs.property 'cascadeReview', cascadeEnabled
+ filesMatching('fabric.mod.json') {
+  expand cascadeMixin: cascadeEnabled ? ',"mixins":["witchersbestiary-cascade-review.mixins.json"]' : ''
+ }
+}
+
+tasks.register('arcaneRc1HarnessJar', Jar) {
+ dependsOn tasks.named('clientSmokeClasses')
+ destinationDirectory.set(layout.buildDirectory.dir('arcane-rc1-harness'))
+ archiveClassifier.set('arcane-rc1-review-dev')
+ from(sourceSets.clientSmoke.output) {
+  include 'com/witchersbestiary/test/ArcaneV2Review*.class', 'com/witchersbestiary/test/Rc1*.class'
+ }
+ from('src/clientSmoke/resources/arcane-rc1-production.fabric.json') { rename { 'fabric.mod.json' } }
+}
+tasks.register('remapArcaneRc1Harness', net.fabricmc.loom.task.RemapJarTask) {
+ dependsOn tasks.named('arcaneRc1HarnessJar')
+ inputFile = tasks.named('arcaneRc1HarnessJar').flatMap { it.archiveFile }
+ destinationDirectory.set(layout.buildDirectory.dir('arcane-rc1-harness'))
+ archiveClassifier.set('arcane-rc1-review')
+ classpath.from(sourceSets.clientSmoke.compileClasspath)
+}
+
+tasks.register('unicornRevivalHarnessJar', Jar) {
+ dependsOn tasks.named('clientSmokeClasses')
+ destinationDirectory.set(layout.buildDirectory.dir('unicorn-revival/harness'))
+ archiveClassifier.set('unicorn-revival-review-dev')
+ from(sourceSets.clientSmoke.output) { include 'com/witchersbestiary/test/UnicornRevivalReview*.class' }
+ from('src/clientSmoke/resources/unicorn-revival.fabric.json') { rename { 'fabric.mod.json' } }
+}
+tasks.register('remapUnicornRevivalHarness', net.fabricmc.loom.task.RemapJarTask) {
+ dependsOn tasks.named('unicornRevivalHarnessJar')
+ inputFile = tasks.named('unicornRevivalHarnessJar').flatMap { it.archiveFile }
+ destinationDirectory.set(layout.buildDirectory.dir('unicorn-revival/harness'))
+ archiveClassifier.set('unicorn-revival-review')
+ classpath.from(sourceSets.clientSmoke.compileClasspath)
+}
+
+
+tasks.register('prepareQuestDialogueReview') {
+ dependsOn 'configureLaunch', 'clientSmokeClasses'
+ doLast {
+  def run = tasks.named('runStage20eOne').get()
+  def launch = [java: run.javaLauncher.get().executablePath.asFile.absolutePath,
+                jvm: run.allJvmArgs, classpath: run.classpath.asPath, main: run.mainClass.get()]
+  file('build/qe02-client-launch.json').text = groovy.json.JsonOutput.toJson(launch)
+ }
+}
+
+tasks.register('questDialogueHarnessJar', Jar) {
+ dependsOn tasks.named('clientSmokeClasses')
+ destinationDirectory.set(layout.buildDirectory.dir('qp012/harness'))
+ archiveClassifier.set('quest-dialogue-review-dev')
+ from(sourceSets.clientSmoke.output) {
+  include 'com/witchersbestiary/test/QuestDialogueReview*.class', 'com/witchersbestiary/test/QuestLocationReviewFixture*.class'
+ }
+ from('src/clientSmoke/resources/quest-dialogue-production.fabric.json') { rename { 'fabric.mod.json' } }
+}
+tasks.register('remapQuestDialogueHarness', net.fabricmc.loom.task.RemapJarTask) {
+ dependsOn tasks.named('questDialogueHarnessJar')
+ inputFile = tasks.named('questDialogueHarnessJar').flatMap { it.archiveFile }
+ destinationDirectory.set(layout.buildDirectory.dir('qp012/harness'))
+ archiveClassifier.set('quest-dialogue-review')
+ classpath.from(sourceSets.clientSmoke.compileClasspath)
+}
+
+tasks.named('processGametestResources') {
+ from('docs/quest-engine/examples') {
+  include 'field_practice.json', 'anchored_practice.json', 'anchor_keeper.npc.json', 'cooperative_field_trial.json', 'field_keeper.npc.json'
+  into 'quest-fixtures'
+ }
+ from('examples/quest-packs/forest-mystery/structures') {
+  into 'data/forest_mystery/structure'
+ }
+ from('examples/quest-packs/forest-mystery/quests') {
+  into 'quest-fixtures/qe06b'
+ }
+}
+
+tasks.register('signReforgedReviewHarnessJar', Jar) {
+ dependsOn tasks.named('clientSmokeClasses')
+ destinationDirectory.set(layout.buildDirectory.dir('sign-reforged/harness'))
+ archiveClassifier.set('sign-reforged-review-dev')
+ from(sourceSets.clientSmoke.output) { include 'com/witchersbestiary/test/SignReforgedReview.class' }
+ from('src/clientSmoke/resources/sign-reforged-review.fabric.json') { rename { 'fabric.mod.json' } }
+}
+tasks.register('remapSignReforgedReviewHarness', net.fabricmc.loom.task.RemapJarTask) {
+ dependsOn tasks.named('signReforgedReviewHarnessJar')
+ inputFile=tasks.named('signReforgedReviewHarnessJar').flatMap { it.archiveFile }
+ destinationDirectory.set(layout.buildDirectory.dir('sign-reforged/harness'))
+ archiveClassifier.set('sign-reforged-review')
+ classpath.from(sourceSets.clientSmoke.compileClasspath)
+}
+
+// Catch missing release components before starting the production gameplay checks.
+tasks.register('verifyDevGameplayContents') {
+ dependsOn tasks.named('remapJar')
+ doLast {
+  def jarFile = tasks.named('remapJar').get().archiveFile.get().asFile
+  new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
+   def assets = 'assets/witchersbestiary/'
+   def classes = 'com/witchersbestiary/'
+   def tree = 'data/witchersbestiary/puffish_skills/categories/mastery_of_signs/'
+   def required = [
+    classes+'quest/QuestServer.class', classes+'quest/DialoguePackets$Presented.class',
+    classes+'quest/StoryNpcEntity.class', classes+'signs/SignProgression.class',
+    classes+'signs/SignTechniques.class', classes+'client/signs/SignsClient.class',
+    classes+'client/tracking/WitcherSensesClient.class', classes+'client/quest/DialogueScreen.class',
+    classes+'entity/monster/WraithEntity.class', assets+'geo/wraith.geo.json',
+    assets+'geo/story_npc_male.geo.json', assets+'textures/item/witcher_crown.png',
+    assets+'models/block/quest_props/drawing.json', assets+'models/block/quest_props/toy.json',
+    'data/witchersbestiary/witcher_quest_ux/last_candle.json',
+    'data/witchersbestiary/puffish_skills/config.json'
+   ] + ['category','connections','definitions','experience','skills'].collect { tree+it+'.json' }
+   required.each { if (zip.getEntry(it) == null) throw new GradleException("Missing DEV gameplay component: ${it}") }
+   def json = new groovy.json.JsonSlurper()
+   def skills = json.parse(zip.getInputStream(zip.getEntry(tree+'skills.json')))
+   def definitions = json.parse(zip.getInputStream(zip.getEntry(tree+'definitions.json')))
+   if (skills.size() != 75 || skills.values().any { !definitions.containsKey(it.definition) }
+       || ['igni','aard','quen','yrden','axii'].any { sign -> !skills.containsKey(sign+'_technique') }) {
+    throw new GradleException('Sign Reforged skill tree is incomplete in the DEV JAR')
+   }
+   ['en_us','ru_ru'].each { locale ->
+    def lang = json.parse(zip.getInputStream(zip.getEntry(assets+'lang/'+locale+'.json')))
+    if (definitions.values().any { !lang.containsKey(it.title.translate) || !lang.containsKey(it.description.translate) })
+     throw new GradleException("Untranslated Sign Reforged nodes: ${locale}")
+   }
+   logger.lifecycle('Verified DEV gameplay components and 75 localized Mastery of Signs skills')
+  }
+ }
+}
+tasks.named('check') { dependsOn tasks.named('verifyDevGameplayContents') }
+
+loom.runs {
+ werewolfReview {
+  client()
+  source sourceSets.clientSmoke
+  vmArg '-Dwitchersbestiary.werewolfReview=true'
+  if (project.hasProperty('werewolfPortraitsOnly')) vmArg '-Dwitchersbestiary.werewolfPortraitsOnly=true'
+   if (project.hasProperty('werewolfAiReview')) vmArg '-Dwitchersbestiary.werewolfAiReview=true'
+   if (project.hasProperty('werewolfAiLan')) vmArg '-Dwitchersbestiary.werewolfAiLan=true'
+  vmArg '-Xmx2G'
+   programArgs '--username', 'WerewolfReview', '--width', project.hasProperty('werewolfAiReview') ? '720' : '1280',
+        '--height', project.hasProperty('werewolfAiReview') ? '480' : '850'
+  runDir(providers.gradleProperty('werewolfReviewRunDir').getOrElse('build/werewolf-reforged/client'))
+ }
+  werewolfAiPeer {
+   client()
+   source sourceSets.clientSmoke
+   vmArg '-Dwitchersbestiary.werewolfAiPeer=true'
+   vmArg '-Xmx1500m'
+   programArgs '--username', 'WerewolfPeer', '--width', '640', '--height', '420'
+   runDir 'build/werewolf-ai/peer'
+  }
+}
+
+tasks.register('verify07Jar', Jar) {
+ dependsOn tasks.named('clientSmokeClasses')
+ destinationDirectory.set(layout.buildDirectory.dir('verify07'))
+ archiveClassifier.set('verify07-dev')
+ from(sourceSets.clientSmoke.output) { include 'com/witchersbestiary/signs/Verify07*.class' }
+ from('src/clientSmoke/resources/verify07.fabric.json') { rename { 'fabric.mod.json' } }
+}
+tasks.register('remapVerify07', net.fabricmc.loom.task.RemapJarTask) {
+ dependsOn tasks.named('verify07Jar')
+ inputFile = tasks.named('verify07Jar').flatMap { it.archiveFile }
+ destinationDirectory.set(layout.buildDirectory.dir('verify07'))
+ archiveClassifier.set('verify07')
+ classpath.from(sourceSets.clientSmoke.compileClasspath)
+}
+tasks.register('verifygraveJar', Jar) {
+ dependsOn tasks.named('clientSmokeClasses')
+ destinationDirectory.set(layout.buildDirectory.dir('verifygrave'))
+ archiveClassifier.set('verifygrave-dev')
+ from(sourceSets.clientSmoke.output) { include 'com/witchersbestiary/test/VerifyGrave*.class' }
+ from('src/clientSmoke/resources/verifygrave.fabric.json') { rename { 'fabric.mod.json' } }
+}
+tasks.register('remapVerifyGrave', net.fabricmc.loom.task.RemapJarTask) {
+ dependsOn tasks.named('verifygraveJar')
+ inputFile = tasks.named('verifygraveJar').flatMap { it.archiveFile }
+ destinationDirectory.set(layout.buildDirectory.dir('verifygrave'))
+ archiveClassifier.set('verifygrave')
+ classpath.from(sourceSets.clientSmoke.compileClasspath)
+}
+
+tasks.register('calendarcheckJar', Jar) {
+ dependsOn tasks.named('clientSmokeClasses')
+ destinationDirectory.set(layout.buildDirectory.dir('calendarcheck'))
+ archiveClassifier.set('calendarcheck-dev')
+ from(sourceSets.clientSmoke.output) { include 'com/witchersbestiary/test/CalendarCheck*.class' }
+ from('src/clientSmoke/resources/calendarcheck.fabric.json') { rename { 'fabric.mod.json' } }
+}
+tasks.register('remapCalendarCheck', net.fabricmc.loom.task.RemapJarTask) {
+ dependsOn tasks.named('calendarcheckJar')
+ inputFile = tasks.named('calendarcheckJar').flatMap { it.archiveFile }
+ destinationDirectory.set(layout.buildDirectory.dir('calendarcheck'))
+ archiveClassifier.set('calendarcheck')
+ classpath.from(sourceSets.clientSmoke.compileClasspath)
+}
+
+

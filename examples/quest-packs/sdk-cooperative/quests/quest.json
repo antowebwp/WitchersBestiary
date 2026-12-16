@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "sdk_cooperative:quest",
+  "type": "COOPERATIVE",
+  "title": {
+    "key": "quest.sdk_cooperative.title",
+    "fallback": "Cooperative patrol template"
+  },
+  "description": {
+    "key": "quest.sdk_cooperative.intro",
+    "fallback": "Technical authoring template."
+  },
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "starter"
+  },
+  "access": {
+    "mode": "INDEPENDENT"
+  },
+  "repeatable": false,
+  "nodes": [
+    {
+      "id": "council",
+      "speaker": "sdk_cooperative:captain",
+      "line": {
+        "key": "quest.sdk_cooperative.council",
+        "fallback": "Vote for a patrol route together."
+      },
+      "decision": {
+        "mode": "VOTE",
+        "id": "patrol_route",
+        "rule": "MAJORITY"
+      },
+      "choices": [
+        {
+          "id": "road",
+          "label": {
+            "key": "quest.sdk_cooperative.road",
+            "fallback": "Watch the road"
+          },
+          "ending": {
+            "id": "road",
+            "summary": {
+              "key": "quest.sdk_cooperative.road.summary",
+              "fallback": "Watch the road"
+            },
+            "text": {
+              "key": "quest.sdk_cooperative.road.done",
+              "fallback": "The captain records the vote."
+            },
+            "failed": false,
+            "crowns": 3
+          }
+        },
+        {
+          "id": "bridge",
+          "label": {
+            "key": "quest.sdk_cooperative.bridge",
+            "fallback": "Watch the bridge"
+          },
+          "ending": {
+            "id": "bridge",
+            "summary": {
+              "key": "quest.sdk_cooperative.bridge.summary",
+              "fallback": "Watch the bridge"
+            },
+            "text": {
+              "key": "quest.sdk_cooperative.bridge.done",
+              "fallback": "The captain records the vote."
+            },
+            "failed": false,
+            "crowns": 3
+          }
+        }
+      ]
+    }
+  ],
+  "start": "council",
+  "party": {
+    "minPlayers": 2,
+    "maxPlayers": 4
+  }
+}

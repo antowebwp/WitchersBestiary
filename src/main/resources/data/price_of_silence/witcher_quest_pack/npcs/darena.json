@@ -1,0 +1,34 @@
+{
+  "id": "price_of_silence:npc_darena",
+  "entity": "minecraft:villager",
+  "tag": "darena",
+  "name": {
+    "key": "quest.price_of_silence.darena.name",
+    "fallback": "Дарена"
+  },
+  "quest": "price_of_silence:price_of_silence",
+  "greetings": {
+    "reactions": [
+      {
+        "flag": "darena_distrust",
+        "value": "true",
+        "line": {
+          "text": {
+            "key": "quest.price_of_silence.d_end_c_last.line",
+            "fallback": "Тогда оставь мне свисток. Он хотя бы не умел лгать"
+          }
+        }
+      },
+      {
+        "flag": "ending",
+        "value": "b",
+        "line": {
+          "text": {
+            "key": "quest.price_of_silence.darena.after_b",
+            "fallback": "Теперь хотя бы знаем, чего нельзя делать."
+          }
+        }
+      }
+    ]
+  }
+}

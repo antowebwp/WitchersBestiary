@@ -1,0 +1,19 @@
+{
+  "id": "example:old_stone_keeper",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_old_stone_keeper",
+  "name": {
+    "key": "quest.witchersbestiary.old_stone.keeper",
+    "fallback": "Keeper of the Stone"
+  },
+  "quest": "example:two_at_the_old_stone",
+  "appearance": {
+    "body": "female",
+    "face": "female_02",
+    "hair": "loose_brown",
+    "outfit": "traveler",
+    "accessories": [
+      "scarf"
+    ]
+  }
+}

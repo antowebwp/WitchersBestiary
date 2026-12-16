@@ -1,0 +1,11 @@
+{
+  "parent": "witchersbestiary:item/bear_silver_sword_geometry",
+  "overrides": [
+    {
+      "predicate": {
+        "witchersbestiary:signature_glow": 0.6
+      },
+      "model": "witchersbestiary:item/bear_silver_sword_rune_3"
+    }
+  ]
+}

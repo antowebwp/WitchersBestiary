@@ -1,0 +1,7 @@
+{
+  "id": "broken_fish_trap:fisher",
+  "quest": "broken_fish_trap:broken_fish_trap",
+  "entity": "minecraft:villager",
+  "tag": "fisher",
+  "name": "Fisher"
+}

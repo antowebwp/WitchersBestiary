@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "director_stories:night_watch",
+  "type": "COOPERATIVE",
+  "title": "The Night Watch",
+  "description": "Make a watch plan with your companions.",
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_director_keeper"
+  },
+  "access": {
+    "mode": "INDEPENDENT"
+  },
+  "repeatable": false,
+  "start": "council",
+  "director": {
+    "enabled": true,
+    "category": "village",
+    "themes": [
+      "cooperation"
+    ],
+    "mechanics": [
+      "dialogue"
+    ],
+    "estimatedMinutes": 5,
+    "journey": "LOCAL",
+    "weight": 80,
+    "repeat": {
+      "mode": "ONCE"
+    },
+    "offerSources": [
+      "STORY_NPC"
+    ],
+    "dimensions": [
+      "minecraft:overworld"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "council",
+      "speaker": "director_stories:keeper",
+      "line": "The bridge needs a lookout and a relief watch until dawn.",
+      "choices": [
+        {
+          "label": "Agree on the watch rotation.",
+          "ending": {
+            "id": "resolved",
+            "text": "The keeper records your answer.",
+            "crowns": 0,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ],
+  "party": {
+    "minPlayers": 2,
+    "maxPlayers": 3
+  }
+}

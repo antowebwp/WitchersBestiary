@@ -6,7 +6,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "witchersbestiary:nekker_head"
+          "name": "witchersbestiary:nekker_head",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "witchersbestiary:nekker_head",
+              "properties": [
+                "skull"
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

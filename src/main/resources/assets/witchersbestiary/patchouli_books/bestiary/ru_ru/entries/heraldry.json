@@ -1,0 +1,95 @@
+{
+  "name": "Геральдика",
+  "category": "witchersbestiary:hunter_guide",
+  "icon": "witchersbestiary:nilfgaard_banner_pattern",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Вставьте в ткацкий станок знамя, краситель и шаблон. Шаблон можно использовать снова. До шести слоёв. Соедините знамя с чистым щитом на верстаке. Далее — рецепты, в том числе из охотничьих трофеев."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Только команды и творчество до появления наград: Нильфгаард, Редания, Темерия, Каэдвен, Аэдирн, Цинтра, Скеллиге, Ковир и Повисс, Школа Мантикоры, Скальный тролль, Высший вампир, Пять знаков, Ведьмачья крепость, Коза раздора"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_banner_pattern",
+      "title": "Школа Волка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:cat_banner_pattern",
+      "title": "Школа Кота"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:bear_banner_pattern",
+      "title": "Школа Медведя"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:griffin_banner_pattern",
+      "title": "Школа Грифона"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_banner_pattern",
+      "title": "Школа Змеи"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:werewolf_banner_pattern",
+      "title": "Волколак"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:katakan_banner_pattern",
+      "title": "Катакан"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:noonwraith_banner_pattern",
+      "title": "Полуденница"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:drowner_banner_pattern",
+      "title": "Утопец"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:ghoul_banner_pattern",
+      "title": "Гуль"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:nekker_banner_pattern",
+      "title": "Накер"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:foglet_banner_pattern",
+      "title": "Туманник"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:leshen_banner_pattern",
+      "title": "Леший"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:crossed_swords_banner_pattern",
+      "title": "Скрещённые мечи"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:monster_skull_banner_pattern",
+      "title": "Череп чудовища"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:alchemy_banner_pattern",
+      "title": "Алхимия"
+    }
+  ]
+}

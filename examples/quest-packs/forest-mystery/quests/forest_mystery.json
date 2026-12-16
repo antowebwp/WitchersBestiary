@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "forest_mystery:forest_mystery",
+  "type": "PERSONAL",
+  "title": {
+    "key": "quest.forest_mystery.title",
+    "fallback": "Forest Mystery"
+  },
+  "description": {
+    "key": "quest.forest_mystery.intro",
+    "fallback": "Search the old timber hall and report what happened."
+  },
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_forest_mystery"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "forest_mystery:forest_mystery"
+  },
+  "repeatable": true,
+  "start": "trace",
+  "locations": [
+    {
+      "id": "home",
+      "mode": "EXISTING",
+      "name": {
+        "key": "quest.forest_mystery.home",
+        "fallback": "Caretaker's post"
+      },
+      "points": [
+        {
+          "id": "giver",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "mode": "GENERATED",
+      "name": {
+        "key": "quest.forest_mystery.hall",
+        "fallback": "Timber hall"
+      },
+      "from": "home",
+      "distance": {
+        "min": 200,
+        "max": 350
+      },
+      "policy": "OPERATOR_APPROVED",
+      "points": [
+        {
+          "id": "entrance",
+          "x": 9,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "id": "blood",
+          "x": 6,
+          "y": 1,
+          "z": 5
+        },
+        {
+          "id": "document",
+          "x": 14,
+          "y": 1,
+          "z": 8
+        },
+        {
+          "id": "guard",
+          "x": 14,
+          "y": 1,
+          "z": 12
+        }
+      ],
+      "pieces": [
+        {
+          "structure": "forest_mystery:hall/part_0_0",
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "structure": "forest_mystery:hall/part_0_16",
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": 16
+          }
+        },
+        {
+          "structure": "forest_mystery:hall/part_16_0",
+          "offset": {
+            "x": 16,
+            "y": 0,
+            "z": 0
+          }
+        },
+        {
+          "structure": "forest_mystery:hall/part_16_16",
+          "offset": {
+            "x": 16,
+            "y": 0,
+            "z": 16
+          }
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "trace",
+      "line": {
+        "key": "quest.forest_mystery.clue",
+        "fallback": "Examine the trail"
+      },
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "label": {
+            "key": "quest.forest_mystery.clue",
+            "fallback": "Examine the trail"
+          },
+          "count": 1,
+          "target": "forest_mystery:blood",
+          "site": {
+            "location": "hall",
+            "point": "blood",
+            "block": "minecraft:red_wool"
+          },
+          "visual": "BLOOD"
+        }
+      ],
+      "autoAdvance": true,
+      "navigation": {
+        "site": {
+          "location": "hall",
+          "point": "entrance"
+        },
+        "distance": true
+      },
+      "choices": [
+        {
+          "label": "Continue",
+          "next": "record"
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "line": {
+        "key": "quest.forest_mystery.note",
+        "fallback": "Read the ledger"
+      },
+      "objectives": [
+        {
+          "type": "read_document",
+          "label": {
+            "key": "quest.forest_mystery.note",
+            "fallback": "Read the ledger"
+          },
+          "count": 1,
+          "target": "forest_mystery:document",
+          "site": {
+            "location": "hall",
+            "point": "document",
+            "block": "minecraft:chiseled_stone_bricks"
+          },
+          "document": {
+            "title": "Forest ledger",
+            "text": "Something is still in the hall."
+          }
+        }
+      ],
+      "autoAdvance": true,
+      "navigation": {
+        "site": {
+          "location": "hall",
+          "point": "document"
+        },
+        "distance": true
+      },
+      "choices": [
+        {
+          "label": "Continue",
+          "next": "fight"
+        }
+      ]
+    },
+    {
+      "id": "fight",
+      "line": {
+        "key": "quest.forest_mystery.enemy",
+        "fallback": "Defeat the hall guard"
+      },
+      "objectives": [
+        {
+          "type": "kill",
+          "entity": "minecraft:zombie",
+          "label": {
+            "key": "quest.forest_mystery.enemy",
+            "fallback": "Defeat the hall guard"
+          },
+          "count": 1,
+          "targetTag": "keeper",
+          "instanceBound": true
+        }
+      ],
+      "autoAdvance": true,
+      "navigation": {
+        "site": {
+          "location": "hall",
+          "point": "guard"
+        },
+        "distance": true
+      },
+      "choices": [
+        {
+          "label": "Continue",
+          "next": "report"
+        }
+      ],
+      "onEnter": [
+        {
+          "type": "spawn_enemy",
+          "tag": "keeper",
+          "entity": "minecraft:zombie",
+          "site": {
+            "location": "hall",
+            "point": "guard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "line": {
+        "key": "quest.forest_mystery.report",
+        "fallback": "Thank you for reporting back."
+      },
+      "speaker": "forest_mystery:caretaker",
+      "speakerSite": {
+        "site": {
+          "location": "home",
+          "point": "giver"
+        }
+      },
+      "hud": {
+        "key": "quest.forest_mystery.return",
+        "fallback": "Return to the caretaker"
+      },
+      "navigation": {
+        "site": {
+          "location": "home",
+          "point": "giver"
+        },
+        "distance": true
+      },
+      "choices": [
+        {
+          "label": "Report",
+          "ending": {
+            "id": "reported",
+            "text": "The hall is safe.",
+            "crowns": 4,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ]
+}

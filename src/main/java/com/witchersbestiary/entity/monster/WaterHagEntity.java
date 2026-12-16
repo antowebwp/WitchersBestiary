@@ -119,7 +119,7 @@ public final class WaterHagEntity extends HostileEntity implements CategorizedMo
         }
         if(action==Action.CLAW_ATTACK&&(actionTick==10||combo&&actionTick==24)||action==Action.AMBUSH&&actionTick==14)contact();
         int duration=action==Action.MUD_THROW?28:action==Action.AMBUSH?26:combo?35:18;
-        if(actionTick>=duration){action=Action.NONE;attackCooldown=ModConfig.attackTicks(18);}
+        if(actionTick>=duration){attackCooldown=action==Action.CLAW_ATTACK?0:ModConfig.attackTicks(18);action=Action.NONE;}
     }
     @Override public void tick(){
         super.tick();if(getWorld().isClient||!isAlive())return;
@@ -137,7 +137,8 @@ public final class WaterHagEntity extends HostileEntity implements CategorizedMo
         CombatMotion.face(this,t.getPos(),20);getLookControl().lookAt(t,25,25);
         if(CombatMotion.distance(this,t)<=2.7&&beginClaws(random.nextInt(3)==0))return;
         if(beginMudThrow())return;
-        if((age+getId())%10==0)getNavigation().startMovingTo(t,1);
+        if(canSee(t)&&CombatMotion.meleeHeight(this,t)&&CombatMotion.distance(this,t)<=1.65)getNavigation().stop();
+        else if((age+getId())%10==0)getNavigation().startMovingTo(t,1);
     }
     @Override public boolean damage(DamageSource source,float amount){
         boolean hit=super.damage(source,amount);if(hit&&isAlive()){dataTracker.set(HIDING,false);if(action==Action.NONE)triggerAnim("action","hurt");}return hit;

@@ -1,0 +1,12 @@
+{
+  "quest.forest_mystery.title": "Лесная тайна",
+  "quest.forest_mystery.caretaker": "Лесной смотритель",
+  "quest.forest_mystery.intro": "Осмотрите старый деревянный зал и вернитесь с докладом.",
+  "quest.forest_mystery.home": "Пост смотрителя",
+  "quest.forest_mystery.hall": "Деревянный зал",
+  "quest.forest_mystery.clue": "Осмотрите след",
+  "quest.forest_mystery.note": "Прочтите ведомость",
+  "quest.forest_mystery.enemy": "Победите стража зала",
+  "quest.forest_mystery.report": "Спасибо за доклад.",
+  "quest.forest_mystery.return": "Вернитесь к смотрителю"
+}

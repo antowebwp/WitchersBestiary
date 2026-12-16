@@ -1,0 +1,21 @@
+{
+  "id": "witchersbestiary:mill_ratibor",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_mill_ratibor",
+  "name": {
+    "key": "quest.witchersbestiary.mill.npc.ratibor",
+    "fallback": "Ратибор"
+  },
+  "line": {
+    "key": "quest.witchersbestiary.mill.greeting.ratibor",
+    "fallback": "Эдмунд рассказал тебе не всё, ведьмак."
+  },
+  "quest": "witchersbestiary:blood_at_old_mill",
+  "appearance": {
+    "body": "male",
+    "face": "male_01",
+    "hair": "hood",
+    "outfit": "guard",
+    "accessories": []
+  }
+}

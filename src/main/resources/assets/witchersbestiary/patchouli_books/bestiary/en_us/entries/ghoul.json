@@ -7,18 +7,18 @@
       "type": "patchouli:entity",
       "entity": "witchersbestiary:ghoul",
       "name": "Ghoul",
-      "text": "Гуль — Ghoul. A hunched carrion eater with long, heavy forelimbs.",
+      "text": "Гуль — Ghoul. A hunched carrion eater that runs on all fours and rakes with long foreclaws.",
       "scale": 0.85
     },
     {
       "type": "patchouli:text",
       "title": "Habitat",
-      "text": "The Overworld: dark areas, nights and caves. May spawn in groups."
+      "text": "Look for packs of three to five in dark Overworld hunting grounds at night. Tight or well-lit terrain may split a pack."
     },
     {
       "type": "patchouli:text",
       "title": "Behavior",
-      "text": "Closes the distance quickly, leaps toward its target and strikes with claws."
+      "text": "A Ghoul that finds prey can alert nearby packmates. It lowers onto its haunches before pouncing and can follow a claw swipe with the opposite forelimb."
     },
     {
       "type": "patchouli:text",
@@ -34,6 +34,11 @@
       "type": "patchouli:text",
       "title": "Hunter’s advice",
       "text": "Leave space to evade its leap. Do not let a pack surround you."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Contract clues",
+      "text": "Gnawed bones and disturbed soil can lead to a feeding site."
     }
   ]
 }

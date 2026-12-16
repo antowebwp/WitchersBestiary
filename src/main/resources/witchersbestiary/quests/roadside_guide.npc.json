@@ -1,0 +1,17 @@
+{
+  "id": "witchersbestiary:roadside_guide",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_roadside_guide",
+  "name": {
+    "key": "quest.witchersbestiary.route.guide",
+    "fallback": "Village guide"
+  },
+  "quest": "witchersbestiary:roadside_trail",
+  "appearance": {
+    "body": "male",
+    "face": "male_01",
+    "hair": "hood",
+    "outfit": "guard",
+    "accessories": []
+  }
+}

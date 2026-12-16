@@ -49,7 +49,8 @@ public final class GraveyardHaunting {
         for(int slot=0;slot<points.size();slot++) {
             if((piece.ghostMask()&(1<<slot))!=0)continue;
             var local=points.get(slot);
-            boolean night=com.witchersbestiary.world.NaturalSpawns.specterWindow(ModEntities.WRAITH,world.getTimeOfDay());
+            long dayTime=Math.floorMod(world.getTimeOfDay(),24000);
+            boolean night=dayTime>=13000&&dayTime<23000;
             if(!night&&(local.y()>=0||visitorY>piece.surfaceY()-2))continue;
             var pos=piece.position(local.x(),local.y(),local.z());
             var box=new Box(pos.getX()+.1,pos.getY(),pos.getZ()+.1,pos.getX()+.9,pos.getY()+2.7,pos.getZ()+.9);

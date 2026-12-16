@@ -1,0 +1,8 @@
+{
+  "id": "witchersbestiary:edmund_trail",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_edmund",
+  "bindByTag": true,
+  "name": "О старой тропе",
+  "line": "У обвалившейся стены тропа делится надвое. Если увидишь свежий след, держись берега."
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "witchersbestiary:viper_enhanced_template"
+  },
+  "base": {
+    "item": "witchersbestiary:viper_chestplate"
+  },
+  "addition": {
+    "item": "witchersbestiary:venom_gland"
+  },
+  "result": {
+    "id": "witchersbestiary:viper_enhanced_chestplate"
+  }
+}

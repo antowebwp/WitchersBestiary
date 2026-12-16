@@ -8,12 +8,12 @@
       "entity": "witchersbestiary:nekker",
       "name": "Nekker",
       "scale": 1.1,
-      "text": "OGROID: 26 HP, 5 damage. A small, hunched pack predator."
+      "text": "OGROID: 26 HP, 5 damage. A small, hunched pack predator. Some wear scavenged animal skulls."
     },
     {
       "type": "patchouli:text",
       "title": "Pack hunting",
-      "text": "Forests, hills and caves; surface at night, underground by day. Groups of 3–5; at most five nearby within 48 blocks. Share a target and flank from different angles. Claws alternate with a quick bite. Leaps have a short windup, 8–12 second cooldown and recovery after missing."
+      "text": "Forests, hills and caves; surface at night, underground by day. Packs usually number 4–7, with at most seven wild Nekkers nearby within 48 blocks. They share targets and flank. Alternating claws and quick bites keep pressure on prey. Watch for crouching before a leap."
     },
     {
       "type": "patchouli:text",
@@ -23,7 +23,12 @@
     {
       "type": "patchouli:spotlight",
       "item": "witchersbestiary:nekker_claw",
-      "text": "Ogroid essence: 55 percent, claw: 45, head: 4 on a player or tamed ally kill. The claw can replace an ogroid fang in the existing oil recipe."
+      "text": "Ogroid essence: 55 percent, claw: 45, head: 15 percent on a credited kill, 25 for named contracts and guaranteed for legendary contract targets. The trophy keeps the Nekker’s skull and mounts on a wall or floor. The claw can replace an ogroid fang in the existing oil recipe."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Contract clues",
+      "text": "Look for freshly bitten little bones and clawed bark along wooded trails."
     }
   ]
 }

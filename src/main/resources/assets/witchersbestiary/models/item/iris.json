@@ -1,0 +1,33 @@
+{
+  "parent": "witchersbestiary:item/iris_geometry",
+  "textures": {
+    "iris": "witchersbestiary:item/iris_0",
+    "particle": "#iris"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "witchersbestiary:iris_charge": 0.25
+      },
+      "model": "witchersbestiary:item/iris_1"
+    },
+    {
+      "predicate": {
+        "witchersbestiary:iris_charge": 0.5
+      },
+      "model": "witchersbestiary:item/iris_2"
+    },
+    {
+      "predicate": {
+        "witchersbestiary:iris_charge": 0.75
+      },
+      "model": "witchersbestiary:item/iris_3"
+    },
+    {
+      "predicate": {
+        "witchersbestiary:iris_charge": 1.0
+      },
+      "model": "witchersbestiary:item/iris_4"
+    }
+  ]
+}

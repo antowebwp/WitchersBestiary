@@ -1,6 +1,7 @@
 package com.witchersbestiary.fist;
 
 import java.util.*;
+import com.witchersbestiary.session.ParticipantConsent;
 import net.minecraft.entity.*;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.server.MinecraftServer;
@@ -17,9 +18,11 @@ public final class DuelSessions {
  public static final class Session {
   public final UUID id=UUID.randomUUID(),a;public UUID b,winner;public final BlockPos stone;public final String dimension;
   public final FistFightSession fight=new FistFightSession(FistFightSession.Type.PLAYER_VS_PLAYER);
-  public Stage stage=Stage.WAITING;public Result result=Result.NONE;public final long created;public long deadline;public long started=-1;public boolean acceptedA,acceptedB;public int finishedTicks,outA,outB;public Vec3d lastA,lastB;
+  public Stage stage=Stage.WAITING;public Result result=Result.NONE;public final long created;public long deadline;public long started=-1;private final ParticipantConsent consent=new ParticipantConsent();public int finishedTicks,outA,outB;public Vec3d lastA,lastB;
   private final Map<UUID,Integer> controls=new HashMap<>(),inputs=new HashMap<>();
   Session(ServerPlayerEntity p,BlockPos stone){a=p.getUuid();this.stone=stone.toImmutable();dimension=p.getServerWorld().getRegistryKey().getValue().toString();created=p.getServer().getTicks();deadline=created+WAIT;}
+  public boolean acceptedA(){return consent.has(a);}
+  public boolean acceptedB(){return consent.has(b);}
   public boolean member(UUID p){return a.equals(p)||Objects.equals(b,p);}
  }
  private static final class Store {final Map<UUID,Session> sessions=new HashMap<>();final Map<UUID,UUID> owners=new HashMap<>();}
@@ -49,8 +52,8 @@ public final class DuelSessions {
   if(action==1&&(d.stage==Stage.WAITING||d.stage==Stage.CONFIRMING)){finish(p.getServer(),d,null,Result.DECLINED);return;}
   if(action==2){if(d.stage==Stage.ACTIVE||d.stage==Stage.COUNTDOWN)finish(p.getServer(),d,d.a.equals(p.getUuid())?d.b:d.a,Result.SURRENDER);return;}
   if(action!=0||d.stage!=Stage.CONFIRMING||tick>d.deadline||!eligible(p))return;
-  if(d.a.equals(p.getUuid()))d.acceptedA=true;else d.acceptedB=true;
-  if(d.acceptedA&&d.acceptedB)start(p.getServer(),d);else send(p.getServer(),d);
+  d.consent.set(p.getUuid(),true);
+  if(d.consent.all(List.of(d.a,d.b),2))start(p.getServer(),d);else send(p.getServer(),d);
  }
  private static boolean safe(ServerWorld w,Vec3d pos){var feet=BlockPos.ofFloored(pos);for(int x=-1;x<=1;x+=2)for(int z=-1;z<=1;z+=2)if(w.getChunkManager().getWorldChunk((feet.getX()+x)>>4,(feet.getZ()+z)>>4)==null)return false;
   var box=new Box(pos.x-.3,pos.y,pos.z-.3,pos.x+.3,pos.y+1.9,pos.z+.3);if(!w.getWorldBorder().contains(box)||w.isOutOfHeightLimit(feet.up(2))||!w.isSpaceEmpty(box)||w.containsFluid(box))return false;

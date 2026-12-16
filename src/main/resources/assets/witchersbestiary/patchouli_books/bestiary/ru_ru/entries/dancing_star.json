@@ -1,0 +1,21 @@
+{
+  "name": "Танцующая звезда",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:dancing_star",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/dancing_star.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Поджигает противников при ударе и на пять секунд оставляет горящую область. Противники загораются при входе."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/dancing_star"
+    }
+  ]
+}

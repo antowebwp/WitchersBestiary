@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "example:field_practice",
+  "type": "PERSONAL",
+  "title": {
+    "key": "quest.witchersbestiary.practice.title",
+    "fallback": "Field practice"
+  },
+  "description": "Check the supplies and follow the clues.",
+  "npc": {
+    "entity": "minecraft:villager",
+    "tag": "wb_field_practice"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "example:practice"
+  },
+  "repeatable": true,
+  "start": "practice",
+  "nodes": [
+    {
+      "id": "practice",
+      "checkpoint": true,
+      "line": "Read the record, check in with Myrta, and study the two marks in order.",
+      "objectives": [
+        {
+          "type": "talk_to_npc",
+          "label": "Speak to Myrta",
+          "target": "witchersbestiary:mirta",
+          "count": 1
+        },
+        {
+          "type": "interact_with_object",
+          "label": "Check the supplies",
+          "target": "example:supplies",
+          "site": {
+            "dimension": "minecraft:overworld",
+            "x": 24,
+            "y": 0,
+            "z": 0,
+            "block": "minecraft:stone"
+          },
+          "count": 1
+        },
+        {
+          "type": "read_document",
+          "label": "Read the record",
+          "target": "example:record",
+          "site": {
+            "dimension": "minecraft:overworld",
+            "x": 28,
+            "y": 0,
+            "z": 0,
+            "block": "minecraft:stone"
+          },
+          "count": 1,
+          "document": {
+            "title": "Field record",
+            "text": "Search the first mark before moving on to the second."
+          }
+        },
+        {
+          "type": "investigate_clue",
+          "label": "Study the first mark",
+          "target": "example:first_mark",
+          "site": {
+            "dimension": "minecraft:overworld",
+            "x": 32,
+            "y": 0,
+            "z": 0,
+            "block": "minecraft:stone"
+          },
+          "order": 1,
+          "count": 1
+        },
+        {
+          "type": "investigate_clue",
+          "label": "Study the second mark",
+          "target": "example:second_mark",
+          "site": {
+            "dimension": "minecraft:overworld",
+            "x": 36,
+            "y": 0,
+            "z": 0,
+            "block": "minecraft:stone"
+          },
+          "order": 2,
+          "count": 1
+        },
+        {
+          "type": "kill",
+          "label": "Defeat an ordinary zombie",
+          "entity": "minecraft:zombie",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "label": "Ready to continue.",
+          "id": "ready",
+          "emotion": "greet",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "briefed",
+              "value": "yes"
+            }
+          ],
+          "next": "encounter"
+        }
+      ]
+    },
+    {
+      "id": "encounter",
+      "checkpoint": true,
+      "line": "Defeat the marked opponent.",
+      "emotion": "think",
+      "onEnter": [
+        {
+          "type": "spawn_enemy",
+          "tag": "practice_target",
+          "entity": "minecraft:husk",
+          "site": {
+            "dimension": "minecraft:overworld",
+            "x": 40,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "type": "kill",
+          "label": "Defeat the marked husk",
+          "entity": "minecraft:husk",
+          "instanceBound": true,
+          "targetTag": "practice_target",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "label": "Report back.",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "briefed",
+              "value": "yes"
+            }
+          ],
+          "ending": {
+            "id": "complete",
+            "text": "Practice complete.",
+            "crowns": 3,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ]
+}

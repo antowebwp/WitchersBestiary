@@ -1,0 +1,9 @@
+{
+  "id": "werewolf_review:werewolf_review",
+  "version": "1.0.0",
+  "name": "Werewolf encounter test",
+  "requires": {
+    "minecraft": "1.21.1",
+    "witchersbestiary": "0.23.0"
+  }
+}

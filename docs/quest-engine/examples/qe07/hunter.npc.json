@@ -1,0 +1,17 @@
+{
+  "id": "qe07:hunter",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_qe07_hunter",
+  "name": "Alaric",
+  "line": "Safe travels.",
+  "appearance": {
+    "face": "male_07",
+    "hair": "short_messy_02",
+    "beard": "short_beard_01",
+    "outfit": "hunter_03",
+    "headwear": "hood_dark_01",
+    "accessories": [
+      "leather_bag"
+    ]
+  }
+}

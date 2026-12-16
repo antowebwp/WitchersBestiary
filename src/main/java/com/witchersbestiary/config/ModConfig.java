@@ -32,13 +32,15 @@ public final class ModConfig {
     public static void saveProgressive(ProgressiveOptions options)throws java.io.IOException{
         var updated=ProgressiveConfigFile.save(path(),options);progressive=updated;
     }
+    private static float signBossPercentCap = 8;
+    public static float signBossPercentCap() { return signBossPercentCap; }
     private ModConfig() { }
     public static int werewolfSpawnWeight(){return werewolfSpawnWeight;}
     public static void initialize(){
         Path path=path();
         try{
             boolean created=!Files.exists(path);
-            if(created){Files.createDirectories(path.getParent());Files.writeString(path,"# Werewolf spawn weight: 0 disables natural spawning; range 0-20. Restart required.\nwerewolf_spawn_weight=2\nenableNaturalSpawning=true\nnaturalSpawnMultiplier=1.0\nenableBossNaturalSpawning=true\nrareSpawnMultiplier=1.0\nmonsterSpeedMultiplier=1.0\nattackCooldownMultiplier=1.0\nabilityCooldownMultiplier=1.0\nmonsterDamageMultiplier=1.0\ndrownerMinGroupSize=3\ndrownerMaxGroupSize=5\nghoulMinGroupSize=2\nghoulMaxGroupSize=4\nwraithMinGroupSize=1\nwraithMaxGroupSize=2\nfiendSpawnWeight=1\n");}
+            if(created){Files.createDirectories(path.getParent());Files.writeString(path,"# Werewolf spawn weight: 0 disables natural spawning; range 0-20. Restart required.\nwerewolf_spawn_weight=2\nenableNaturalSpawning=true\nnaturalSpawnMultiplier=1.0\nenableBossNaturalSpawning=true\nrareSpawnMultiplier=1.0\nmonsterSpeedMultiplier=1.0\nattackCooldownMultiplier=1.0\nabilityCooldownMultiplier=1.0\nmonsterDamageMultiplier=1.0\ndrownerMinGroupSize=2\ndrownerMaxGroupSize=4\nghoulMinGroupSize=3\nghoulMaxGroupSize=5\nwraithMinGroupSize=2\nwraithMaxGroupSize=4\nfiendSpawnWeight=1\n");}
             if(created){
                 StringBuilder switches=new StringBuilder("\n# Individual natural-spawn switches; restart required.\n");
                 for(String id:NaturalSpawnSettings.IDS)switches.append(id).append("NaturalSpawnEnabled=true\n");
@@ -47,6 +49,7 @@ public final class ModConfig {
             Properties properties=new Properties();try(var in=Files.newInputStream(path)){properties.load(in);}
             // Append only missing progressive keys; preserve all user settings/comments.
             var defaults=new Properties();defaults.load(new java.io.StringReader(ProgressiveSettings.DEFAULTS));defaults.load(new java.io.StringReader(com.witchersbestiary.enchantment.EnchantmentSettings.DEFAULTS));
+            defaults.setProperty("signBossPercentCap", "8.0");
             defaults.setProperty("water_hagNaturalSpawnEnabled","true");defaults.setProperty("water_hagSpawnWeight","4");defaults.setProperty("water_hagMinGroupSize","1");defaults.setProperty("water_hagMaxGroupSize","2");
             var additions=new StringBuilder("\n# Missing server settings (enchantments require restart)\n");
             boolean missing=false;
@@ -56,6 +59,12 @@ public final class ModConfig {
             if(missing)try{Files.writeString(path,additions.toString(),StandardOpenOption.APPEND);}
             catch(java.io.IOException e){WitchersBestiary.LOGGER.warn("Could not append progressive defaults; loaded settings remain active",e);}
             progressive=ProgressiveSettings.read(properties);enchantments=new com.witchersbestiary.enchantment.EnchantmentSettings(properties);
+            try {
+                float cap = Float.parseFloat(properties.getProperty("signBossPercentCap"));
+                if (Float.isFinite(cap)) signBossPercentCap = Math.clamp(cap, 0, 32);
+            } catch (NumberFormatException ignored) {
+                signBossPercentCap = 8;
+            }
             natural=Boolean.parseBoolean(properties.getProperty("enableNaturalSpawning","true"));
             bossNatural=Boolean.parseBoolean(properties.getProperty("enableBossNaturalSpawning","true"));
             spawnSettings=new NaturalSpawnSettings(properties);

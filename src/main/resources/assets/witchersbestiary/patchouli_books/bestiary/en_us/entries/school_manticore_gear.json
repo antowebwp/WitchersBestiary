@@ -1,0 +1,51 @@
+{
+  "name": "Manticore School",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:manticore_silver_sword",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Alchemical Catalyst$()$(br)Matching oil adds 8% strike damage. A matching hunter elixir adds 6%, or Clear Mind adds 4%. Your witcher bombs mark targets for 5s and add 10% to strikes against them.$(br)Matching hunter elixirs also add a secondary effect once every 3s."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Hunter elixirs last 35% longer at full set and grant 6s of Resistance."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Mastercrafted armor, 4 pieces$()$(br)Adds 6 percentage points to matching oils, 15 to hunter elixir duration and 12 to direct bomb damage.$(br)Related skill — Bomb charges 1."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_steel_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_silver_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_helmet"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_leggings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_boots"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_enhanced_template"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_mastercrafted_template"
+    }
+  ]
+}

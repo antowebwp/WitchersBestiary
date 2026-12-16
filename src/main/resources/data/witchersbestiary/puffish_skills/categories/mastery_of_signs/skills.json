@@ -1,0 +1,452 @@
+{
+  "intensity": {
+    "definition": "intensity",
+    "x": 0,
+    "y": -64,
+    "root": true
+  },
+  "concentration": {
+    "definition": "concentration",
+    "x": -44,
+    "y": -105,
+    "root": false
+  },
+  "reach": {
+    "definition": "reach",
+    "x": 44,
+    "y": -105,
+    "root": false
+  },
+  "recovery": {
+    "definition": "recovery",
+    "x": 89,
+    "y": -147,
+    "root": false
+  },
+  "sustained": {
+    "definition": "sustained",
+    "x": -89,
+    "y": -147,
+    "root": false
+  },
+  "igni_power": {
+    "definition": "igni_power",
+    "x": -252,
+    "y": 3,
+    "root": false
+  },
+  "igni_duration": {
+    "definition": "igni_duration",
+    "x": -287,
+    "y": 110,
+    "root": false
+  },
+  "igni_range": {
+    "definition": "igni_range",
+    "x": -217,
+    "y": 110,
+    "root": false
+  },
+  "igni_effect": {
+    "definition": "igni_effect",
+    "x": -252,
+    "y": 154,
+    "root": false
+  },
+  "igni_technique": {
+    "definition": "igni_technique",
+    "x": -252,
+    "y": 54,
+    "root": false
+  },
+  "igni_technique_1": {
+    "definition": "igni_technique_1",
+    "x": -287,
+    "y": 205,
+    "root": false
+  },
+  "igni_technique_2": {
+    "definition": "igni_technique_2",
+    "x": -252,
+    "y": 205,
+    "root": false
+  },
+  "igni_technique_3": {
+    "definition": "igni_technique_3",
+    "x": -217,
+    "y": 205,
+    "root": false
+  },
+  "aard_power": {
+    "definition": "aard_power",
+    "x": -126,
+    "y": 3,
+    "root": false
+  },
+  "aard_effect": {
+    "definition": "aard_effect",
+    "x": -161,
+    "y": 110,
+    "root": false
+  },
+  "aard_range": {
+    "definition": "aard_range",
+    "x": -91,
+    "y": 110,
+    "root": false
+  },
+  "aard_duration": {
+    "definition": "aard_duration",
+    "x": -126,
+    "y": 154,
+    "root": false
+  },
+  "aard_technique": {
+    "definition": "aard_technique",
+    "x": -126,
+    "y": 54,
+    "root": false
+  },
+  "aard_technique_1": {
+    "definition": "aard_technique_1",
+    "x": -161,
+    "y": 205,
+    "root": false
+  },
+  "aard_technique_2": {
+    "definition": "aard_technique_2",
+    "x": -126,
+    "y": 205,
+    "root": false
+  },
+  "aard_technique_3": {
+    "definition": "aard_technique_3",
+    "x": -91,
+    "y": 205,
+    "root": false
+  },
+  "quen_power": {
+    "definition": "quen_power",
+    "x": 0,
+    "y": 3,
+    "root": false
+  },
+  "quen_effect": {
+    "definition": "quen_effect",
+    "x": -35,
+    "y": 110,
+    "root": false
+  },
+  "quen_cost": {
+    "definition": "quen_cost",
+    "x": 35,
+    "y": 110,
+    "root": false
+  },
+  "quen_duration": {
+    "definition": "quen_duration",
+    "x": 0,
+    "y": 154,
+    "root": false
+  },
+  "quen_technique": {
+    "definition": "quen_technique",
+    "x": 0,
+    "y": 54,
+    "root": false
+  },
+  "quen_technique_1": {
+    "definition": "quen_technique_1",
+    "x": -35,
+    "y": 205,
+    "root": false
+  },
+  "quen_technique_2": {
+    "definition": "quen_technique_2",
+    "x": 0,
+    "y": 205,
+    "root": false
+  },
+  "quen_technique_3": {
+    "definition": "quen_technique_3",
+    "x": 35,
+    "y": 205,
+    "root": false
+  },
+  "yrden_duration": {
+    "definition": "yrden_duration",
+    "x": 126,
+    "y": 3,
+    "root": false
+  },
+  "yrden_effect": {
+    "definition": "yrden_effect",
+    "x": 91,
+    "y": 110,
+    "root": false
+  },
+  "yrden_range": {
+    "definition": "yrden_range",
+    "x": 161,
+    "y": 110,
+    "root": false
+  },
+  "yrden_power": {
+    "definition": "yrden_power",
+    "x": 126,
+    "y": 154,
+    "root": false
+  },
+  "yrden_technique": {
+    "definition": "yrden_technique",
+    "x": 126,
+    "y": 54,
+    "root": false
+  },
+  "yrden_technique_1": {
+    "definition": "yrden_technique_1",
+    "x": 91,
+    "y": 205,
+    "root": false
+  },
+  "yrden_technique_2": {
+    "definition": "yrden_technique_2",
+    "x": 126,
+    "y": 205,
+    "root": false
+  },
+  "yrden_technique_3": {
+    "definition": "yrden_technique_3",
+    "x": 161,
+    "y": 205,
+    "root": false
+  },
+  "axii_range": {
+    "definition": "axii_range",
+    "x": 252,
+    "y": 3,
+    "root": false
+  },
+  "axii_duration": {
+    "definition": "axii_duration",
+    "x": 217,
+    "y": 110,
+    "root": false
+  },
+  "axii_effect": {
+    "definition": "axii_effect",
+    "x": 287,
+    "y": 110,
+    "root": false
+  },
+  "axii_cost": {
+    "definition": "axii_cost",
+    "x": 252,
+    "y": 154,
+    "root": false
+  },
+  "axii_technique": {
+    "definition": "axii_technique",
+    "x": 252,
+    "y": 54,
+    "root": false
+  },
+  "axii_technique_1": {
+    "definition": "axii_technique_1",
+    "x": 217,
+    "y": 205,
+    "root": false
+  },
+  "axii_technique_2": {
+    "definition": "axii_technique_2",
+    "x": 252,
+    "y": 205,
+    "root": false
+  },
+  "axii_technique_3": {
+    "definition": "axii_technique_3",
+    "x": 287,
+    "y": 205,
+    "root": false
+  },
+  "igni_range_asc": {
+    "definition": "igni_range_asc",
+    "x": -287,
+    "y": 254,
+    "root": false
+  },
+  "igni_duration_asc": {
+    "definition": "igni_duration_asc",
+    "x": -252,
+    "y": 254,
+    "root": false
+  },
+  "igni_cost_asc": {
+    "definition": "igni_cost_asc",
+    "x": -217,
+    "y": 254,
+    "root": false
+  },
+  "igni_regen_asc": {
+    "definition": "igni_regen_asc",
+    "x": -287,
+    "y": 303,
+    "root": false
+  },
+  "igni_power_asc": {
+    "definition": "igni_power_asc",
+    "x": -252,
+    "y": 303,
+    "root": false
+  },
+  "igni_effect_asc": {
+    "definition": "igni_effect_asc",
+    "x": -217,
+    "y": 303,
+    "root": false
+  },
+  "aard_range_asc": {
+    "definition": "aard_range_asc",
+    "x": -161,
+    "y": 254,
+    "root": false
+  },
+  "aard_duration_asc": {
+    "definition": "aard_duration_asc",
+    "x": -126,
+    "y": 254,
+    "root": false
+  },
+  "aard_cost_asc": {
+    "definition": "aard_cost_asc",
+    "x": -91,
+    "y": 254,
+    "root": false
+  },
+  "aard_regen_asc": {
+    "definition": "aard_regen_asc",
+    "x": -161,
+    "y": 303,
+    "root": false
+  },
+  "aard_power_asc": {
+    "definition": "aard_power_asc",
+    "x": -126,
+    "y": 303,
+    "root": false
+  },
+  "aard_effect_asc": {
+    "definition": "aard_effect_asc",
+    "x": -91,
+    "y": 303,
+    "root": false
+  },
+  "quen_range_asc": {
+    "definition": "quen_range_asc",
+    "x": -35,
+    "y": 254,
+    "root": false
+  },
+  "quen_duration_asc": {
+    "definition": "quen_duration_asc",
+    "x": 0,
+    "y": 254,
+    "root": false
+  },
+  "quen_cost_asc": {
+    "definition": "quen_cost_asc",
+    "x": 35,
+    "y": 254,
+    "root": false
+  },
+  "quen_regen_asc": {
+    "definition": "quen_regen_asc",
+    "x": -35,
+    "y": 303,
+    "root": false
+  },
+  "quen_power_asc": {
+    "definition": "quen_power_asc",
+    "x": 0,
+    "y": 303,
+    "root": false
+  },
+  "quen_effect_asc": {
+    "definition": "quen_effect_asc",
+    "x": 35,
+    "y": 303,
+    "root": false
+  },
+  "yrden_range_asc": {
+    "definition": "yrden_range_asc",
+    "x": 91,
+    "y": 254,
+    "root": false
+  },
+  "yrden_duration_asc": {
+    "definition": "yrden_duration_asc",
+    "x": 126,
+    "y": 254,
+    "root": false
+  },
+  "yrden_cost_asc": {
+    "definition": "yrden_cost_asc",
+    "x": 161,
+    "y": 254,
+    "root": false
+  },
+  "yrden_regen_asc": {
+    "definition": "yrden_regen_asc",
+    "x": 91,
+    "y": 303,
+    "root": false
+  },
+  "yrden_power_asc": {
+    "definition": "yrden_power_asc",
+    "x": 126,
+    "y": 303,
+    "root": false
+  },
+  "yrden_reach_asc": {
+    "definition": "yrden_reach_asc",
+    "x": 161,
+    "y": 303,
+    "root": false
+  },
+  "axii_range_asc": {
+    "definition": "axii_range_asc",
+    "x": 217,
+    "y": 254,
+    "root": false
+  },
+  "axii_duration_asc": {
+    "definition": "axii_duration_asc",
+    "x": 252,
+    "y": 254,
+    "root": false
+  },
+  "axii_cost_asc": {
+    "definition": "axii_cost_asc",
+    "x": 287,
+    "y": 254,
+    "root": false
+  },
+  "axii_regen_asc": {
+    "definition": "axii_regen_asc",
+    "x": 217,
+    "y": 303,
+    "root": false
+  },
+  "axii_reach_asc": {
+    "definition": "axii_reach_asc",
+    "x": 252,
+    "y": 303,
+    "root": false
+  },
+  "axii_effect_asc": {
+    "definition": "axii_effect_asc",
+    "x": 287,
+    "y": 303,
+    "root": false
+  }
+}

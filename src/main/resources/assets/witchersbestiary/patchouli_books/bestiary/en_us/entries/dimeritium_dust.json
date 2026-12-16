@@ -1,0 +1,21 @@
+{
+  "name": "Dimeritium Dust",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:dimeritium_dust",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/dimeritium_dust.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ground dimeritium for suppressing spells. Herbalists sell six piles at 12 crowns each. It can also be refined from an ingot."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/dimeritium_dust"
+    }
+  ]
+}

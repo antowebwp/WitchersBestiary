@@ -1,0 +1,18 @@
+{
+  "id": "seventh_name:prokhor",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_nq02_prokhor",
+  "name": {
+    "key": "quest.seventh_name.prokhor.name",
+    "fallback": "Прохор"
+  },
+  "quest": "seventh_name:seventh_name",
+  "appearance": {
+    "body": "male",
+    "face": "male_02",
+    "hair": "short_gray",
+    "beard": "gray_fork",
+    "outfit": "candlekeeper",
+    "accessories": []
+  }
+}

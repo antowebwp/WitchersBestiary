@@ -1,0 +1,51 @@
+{
+  "name": "Школа Мантикоры",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:manticore_silver_sword",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Алхимический катализатор$()$(br)Подходящее масло добавляет 8% урона удара, подходящий охотничий эликсир — 6%, «Ясный разум» — 4%. Твои ведьмачьи бомбы метят цель на 5 с, добавляя 10% урона удара по ней.$(br)Профильный эликсир также даёт дополнительный эффект раз в 3 с."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Полный комплект продлевает охотничьи эликсиры на 35% и даёт 6 с сопротивления."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Мастерская броня, 4 части$()$(br)Подходящее масло даёт ещё 6 п. п., длительность охотничьих эликсиров растёт ещё на 15 п. п., прямой урон бомб на 12%.$(br)Связанный навык — Заряды бомб 1."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_steel_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_silver_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_helmet"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_leggings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_boots"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_enhanced_template"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:manticore_mastercrafted_template"
+    }
+  ]
+}

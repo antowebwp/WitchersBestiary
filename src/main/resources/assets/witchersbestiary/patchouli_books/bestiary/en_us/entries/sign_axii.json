@@ -9,7 +9,35 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Learning is free. Hold R to select a sign, press G to cast it. Rebind these keys in Controls."
+      "text": "Disorientation interrupts mobs and briefly slows eligible players. Domination suppresses mobs or briefly blocks player melee, supported ranged item use and attributed living-target damage."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Disarm drops the selected stack. PvP rules, teams, range and line of sight apply. Affected players resist another Axii for four seconds after it ends."
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "axii",
+      "form": 0
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "axii",
+      "form": 1
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "axii",
+      "form": 2
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "axii",
+      "form": 3
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Axii sends green-white currents to the target. A closed sigil and a soft pulse confirm the effect. An open sigil marks a cast with no eligible target."
     }
   ]
 }

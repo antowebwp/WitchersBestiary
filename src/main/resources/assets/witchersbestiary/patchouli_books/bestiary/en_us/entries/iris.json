@@ -1,0 +1,12 @@
+{
+  "name": "Iris",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:iris",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "witchersbestiary:iris",
+      "text": "Iris is a relic steel saber. Four successful strikes charge each blade independently. At full charge, press the legendary ability key and land a strike within four seconds to release Bloodstroke. A confirmed Bloodstroke drains the blade and costs 10% of your maximum health. Iris is available through Creative and can be assigned as a story quest reward."
+    }
+  ]
+}

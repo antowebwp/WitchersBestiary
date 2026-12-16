@@ -35,17 +35,18 @@
       "rolls": 1,
       "conditions": [
         {
-          "condition": "witchersbestiary:player_or_tamed_kill"
-        },
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.04
+          "condition": "witchersbestiary:nekker_trophy"
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "witchersbestiary:nekker_head"
+          "name": "witchersbestiary:nekker_head",
+          "functions": [
+            {
+              "function": "witchersbestiary:copy_nekker_skull"
+            }
+          ]
         }
       ]
     }

@@ -1,0 +1,14 @@
+{
+  "title": {
+    "translate": "sign.mastery.open"
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "witchersbestiary:bestiary"
+    }
+  },
+  "unlocked_by_default": true,
+  "exclusive_root": false,
+  "background": "minecraft:textures/block/deepslate_tiles.png"
+}

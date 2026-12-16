@@ -1,0 +1,25 @@
+{
+  "id": "last_candle:velimir",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_last_candle_velimir",
+  "name": "Велимир",
+  "quest": "last_candle:last_candle",
+  "appearance": {
+    "body": "male",
+    "face": "male_02",
+    "hair": "short_gray",
+    "outfit": "candlekeeper",
+    "accessories": []
+  },
+  "greetings": {
+    "reactions": [
+      {
+        "flag": "f_truth_known",
+        "value": "true",
+        "line": {
+          "text": "Прошу, не заставляйте меня повторять всё с начала. Скажите только, что решили"
+        }
+      }
+    ]
+  }
+}

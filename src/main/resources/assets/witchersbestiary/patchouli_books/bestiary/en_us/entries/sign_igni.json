@@ -9,7 +9,31 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Learning is free. Hold R to select a sign, press G to cast it. Rebind these keys in Controls."
+      "text": "Flame Burst ignites a cone of enemies. Firestorm makes a fixed, rotating field. Four base pulses share one damage budget per target; overlapping storms share a hit interval."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fire Breath remains a narrow attack. Hold to maintain it, or bind it to Tap for a short pulse. It drains concentration and starts its cooldown when it ends."
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "igni",
+      "form": 0
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "igni",
+      "form": 1
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "igni",
+      "form": 2
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "igni",
+      "form": 3
     }
   ]
 }

@@ -1,0 +1,2424 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Witcher's Bestiary Quest Schema v1 (QE-06D)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "type",
+    "title",
+    "description",
+    "npc",
+    "access",
+    "repeatable",
+    "start",
+    "nodes"
+  ],
+  "allOf": [
+    {
+      "if": {"properties": {"repeatable": {"const": false}}},
+      "then": {"properties": {"director": {"properties": {"repeat": {"properties": {"mode": {"const": "ONCE"}}}}}}}
+    },
+    {
+      "if": {"required": ["locations"]},
+      "then": {
+        "not": {"required": ["location"]},
+        "properties": {"access": {"properties": {"mode": {"const": "EXCLUSIVE"}}}}
+      }
+    },
+    {
+      "if": {"properties": {"type": {"const": "COOPERATIVE"}}},
+      "then": {"required": ["party"]},
+      "else": {
+        "not": {"required": ["party"]},
+        "properties": {"nodes": {"items": {"not": {"required": ["decision"]}}}}
+      }
+    }
+  ],
+  "properties": {
+    "dialogueLoops": {"type": "boolean"},
+    "prologue": {"$ref": "#/$defs/prologue"},
+    "village": {"$ref": "#/$defs/village"},
+    "director": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "themes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_.-]+$"
+          },
+          "minItems": 0,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "mechanics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_.-]+$"
+          },
+          "minItems": 0,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 240
+        },
+        "journey": {
+          "enum": [
+            "LOCAL",
+            "JOURNEY",
+            "MULTI_SITE"
+          ]
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "repeat": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": [
+                "ONCE",
+                "AFTER_COOLDOWN",
+                "REPEATABLE",
+                "MANUAL_ONLY"
+              ]
+            },
+            "cooldownMinutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10080
+            },
+            "minimumOtherQuests": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16
+            },
+            "recentLimit": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "cooldownMinutes"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "minimumOtherQuests"
+                    ]
+                  }
+                ]
+              },
+              "then": {
+                "properties": {
+                  "mode": {
+                    "const": "AFTER_COOLDOWN"
+                  }
+                },
+                "required": [
+                  "mode"
+                ]
+              }
+            }
+          ]
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "offerSources": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "STORY_NPC",
+              "QUEST_BOARD",
+              "SCRIPTED",
+              "FUTURE_DISCOVERY", "VILLAGE"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "quest": {
+                "type": "string",
+                "maxLength": 128,
+                "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+              },
+              "ending": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_.-]+$"
+              },
+              "flag": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_.-]+$"
+              },
+              "decision": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_.-]+$"
+            },
+            "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "quest"
+            ],
+            "oneOf": [
+            {"not": {"anyOf": [{"required": ["flag"]}, {"required": ["decision"]}, {"required": ["value"]}]}},
+            {"required": ["flag", "value"], "not": {"required": ["decision"]}},
+            {"required": ["decision", "value"], "not": {"required": ["flag"]}}
+          ]
+          },
+          "maxItems": 8
+        }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "enum": [
+            "ON_ACCEPT",
+            "PREPARE_NEAR_NPC",
+            "PREEXISTING_SITE"
+          ]
+        },
+        "clearPlants": {
+          "type": "boolean"
+        },
+        "nearMax": {
+          "type": "integer",
+          "minimum": 32,
+          "maximum": 1024
+        },
+        "primaryMax": {
+          "type": "integer",
+          "minimum": 32,
+          "maximum": 1024
+        },
+        "maxCandidates": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 24
+        },
+        "foundationDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "siteBuffer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "structureBuffer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "villageBuffer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "largeStructureBuffer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "habitationBuffer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/adventureLocation"
+      }
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+    },
+    "type": {
+      "enum": ["PERSONAL", "COOPERATIVE"]
+    },
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minPlayers", "maxPlayers"],
+      "properties": {
+        "minPlayers": {"type": "integer", "minimum": 2, "maximum": 4},
+        "maxPlayers": {"type": "integer", "minimum": 2, "maximum": 4},
+        "checkpointMembership": {"type": "boolean", "default": false},
+        "lobby": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "requireReady": {"type": "boolean", "default": true},
+            "allowNpcJoin": {"type": "boolean", "default": true},
+            "allowInvites": {"type": "boolean", "default": true}
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {"required": ["lobby"]},
+          "then": {"properties": {"checkpointMembership": {"const": false}}}
+        },
+        {
+          "if": {"properties": {"minPlayers": {"minimum": 3}}},
+          "then": {"properties": {"maxPlayers": {"minimum": 3}}}
+        },
+        {
+          "if": {"properties": {"minPlayers": {"const": 4}}},
+          "then": {"properties": {"maxPlayers": {"const": 4}}}
+        }
+      ]
+    },
+    "title": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-z0-9_./:-]+$"
+            },
+            "fallback": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "key",
+            "fallback"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "description": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-z0-9_./:-]+$"
+            },
+            "fallback": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "key",
+            "fallback"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "npc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity",
+        "tag"
+      ],
+      "properties": {
+        "entity": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+        },
+        "tag": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        }
+      }
+    },
+    "access": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "const": "INDEPENDENT"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "lock"
+          ],
+          "properties": {
+            "mode": {
+              "const": "EXCLUSIVE"
+            },
+            "lock": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            }
+          }
+        }
+      ]
+    },
+    "repeatable": {
+      "type": "boolean"
+    },
+    "start": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9_.-]+$"
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647,
+      "default": 1
+    },
+    "location": {
+      "$ref": "#/$defs/location"
+    }
+  },
+  "$defs": {
+    "village": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "npc": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+              }
+            },
+            "required": [
+              "npc"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "points": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 24,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_.-]+$"
+              },
+              "x": {
+                "type": "integer",
+                "minimum": -96,
+                "maximum": 96
+              },
+              "z": {
+                "type": "integer",
+                "minimum": -96,
+                "maximum": 96
+              },
+              "combat": {
+                "type": "boolean"
+              },
+              "name": {
+                "$ref": "#/$defs/shortHud"
+              }
+            },
+            "required": [
+              "id",
+              "x",
+              "z",
+              "name"
+            ]
+          },
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "roles"
+      ]
+    },
+    "villageSite": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "villagePoint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        }
+      },
+      "required": [
+        "villagePoint"
+      ]
+    },
+    "combat": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "combat"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "entity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "site": {
+                "$ref": "#/$defs/sceneSite"
+              }
+            },
+            "required": [
+              "site"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "completion": {
+          "const": "defeat_all"
+        },
+        "onDeath": {
+          "const": "retain"
+        },
+        "onLogout": {
+          "const": "retain"
+        },
+        "onRemoval": {
+          "enum": [
+            "manual",
+            "retry_once"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "entity",
+        "count",
+        "points",
+        "completion"
+      ]
+    },
+    "prologue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "pages"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "line",
+              "replies"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_.-]+$"
+              },
+              "line": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "key",
+                      "fallback"
+                    ],
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "fallback": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      }
+                    }
+                  }
+                ]
+              },
+              "emotion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "replies": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "next"
+                  ],
+                  "properties": {
+                    "id": {"type": "string", "maxLength": 64, "pattern": "^[a-z0-9_.-]+$"},
+                    "presentation": {"$ref": "#/$defs/replyPresentation"},
+                    "label": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "key",
+                            "fallback"
+                          ],
+                          "properties": {
+                            "key": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 160
+                            },
+                            "fallback": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 160
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "next": {
+                      "type": "string",
+                      "maxLength": 64,
+                      "pattern": "^[a-z0-9_.-]+$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "adventurePoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "x": {
+          "type": "integer",
+          "minimum": -64,
+          "maximum": 128
+        },
+        "y": {
+          "type": "integer",
+          "minimum": -32,
+          "maximum": 32
+        },
+        "z": {
+          "type": "integer",
+          "minimum": -64,
+          "maximum": 128
+        }
+      }
+    },
+    "namedSite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "location",
+        "point"
+      ],
+      "properties": {
+        "location": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "point": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        }
+      }
+    },
+    "namedBlockSite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "location",
+        "point",
+        "block"
+      ],
+      "properties": {
+        "location": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "point": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "block": {
+          "$ref": "#/properties/id"
+        }
+      }
+    },
+    "adventureLocation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "mode",
+            "name",
+            "points"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_.-]+$"
+            },
+            "mode": {
+              "const": "EXISTING"
+            },
+            "name": {
+              "$ref": "#/properties/title"
+            },
+            "points": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/$defs/adventurePoint"
+              }
+            },
+            "rotation": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "position": {
+              "type": "object",
+              "properties": {
+                "dimension": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+                },
+                "x": {
+                  "type": "integer",
+                  "minimum": -29999984,
+                  "maximum": 29999984
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": -2048,
+                  "maximum": 2047
+                },
+                "z": {
+                  "type": "integer",
+                  "minimum": -29999984,
+                  "maximum": 29999984
+                }
+              },
+              "required": [
+                "dimension",
+                "x",
+                "y",
+                "z"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "mode",
+            "name",
+            "points",
+            "from"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_.-]+$"
+            },
+            "mode": {
+              "const": "GENERATED"
+            },
+            "name": {
+              "$ref": "#/properties/title"
+            },
+            "points": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/$defs/adventurePoint"
+              }
+            },
+            "structure": {
+              "$ref": "#/properties/id"
+            },
+            "from": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_.-]+$"
+            },
+            "distance": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "min",
+                "max"
+              ],
+              "properties": {
+                "min": {
+                  "type": "integer",
+                  "minimum": 32,
+                  "maximum": 1024
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 32,
+                  "maximum": 1024
+                }
+              }
+            },
+            "biomes": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 32,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/properties/id"
+                  }
+                }
+              }
+            },
+            "policy": {
+              "enum": [
+                "STRICT",
+                "OPERATOR_APPROVED"
+              ]
+            },
+            "pieces": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "structure",
+                  "offset"
+                ],
+                "properties": {
+                  "structure": {
+                    "$ref": "#/properties/id"
+                  },
+                  "offset": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "x",
+                      "y",
+                      "z"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 63
+                      },
+                      "y": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 31
+                      },
+                      "z": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 63
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "category": {
+              "enum": [
+                "MICRO",
+                "SMALL",
+                "MEDIUM",
+                "LARGE"
+              ]
+            },
+            "variants": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "pattern": "^[a-z0-9_.-]+$"
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "category": {
+                    "enum": [
+                      "MICRO",
+                      "SMALL",
+                      "MEDIUM",
+                      "LARGE"
+                    ]
+                  },
+                  "structure": {
+                    "$ref": "#/properties/id"
+                  },
+                  "pieces": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 64,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "structure",
+                        "offset"
+                      ],
+                      "properties": {
+                        "structure": {
+                          "$ref": "#/properties/id"
+                        },
+                        "offset": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "x",
+                            "y",
+                            "z"
+                          ],
+                          "properties": {
+                            "x": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 63
+                            },
+                            "y": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 31
+                            },
+                            "z": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 63
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "items": {
+                      "$ref": "#/$defs/adventurePoint"
+                    }
+                  },
+                  "distance": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "min",
+                      "max"
+                    ],
+                    "properties": {
+                      "min": {
+                        "type": "integer",
+                        "minimum": 32,
+                        "maximum": 1024
+                      },
+                      "max": {
+                        "type": "integer",
+                        "minimum": 32,
+                        "maximum": 1024
+                      }
+                    }
+                  },
+                  "biomes": {
+                    "type": "array",
+                    "minItems": 0,
+                    "maxItems": 32,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id"
+                      ],
+                      "properties": {
+                        "id": {
+                          "$ref": "#/properties/id"
+                        }
+                      }
+                    }
+                  },
+                  "position": {
+                    "type": "object",
+                    "properties": {
+                      "dimension": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+                      },
+                      "x": {
+                        "type": "integer",
+                        "minimum": -29999984,
+                        "maximum": 29999984
+                      },
+                      "y": {
+                        "type": "integer",
+                        "minimum": -2048,
+                        "maximum": 2047
+                      },
+                      "z": {
+                        "type": "integer",
+                        "minimum": -29999984,
+                        "maximum": 29999984
+                      }
+                    },
+                    "required": [
+                      "dimension",
+                      "x",
+                      "y",
+                      "z"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "rotation": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "structure"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "pieces"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "position"
+                    ]
+                  }
+                ],
+                "dependentRequired": {
+                  "rotation": [
+                    "position"
+                  ]
+                }
+              }
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "structure"
+              ]
+            },
+            {
+              "required": [
+                "pieces"
+              ]
+            }
+          ],
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "variants"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "policy": {
+                    "const": "STRICT"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "shortHud": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "fallback"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-z0-9_./:-]+$"
+            },
+            "fallback": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        }
+      ]
+    },
+    "shortFeedback": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "key",
+            "fallback"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-z0-9_./:-]+$"
+            },
+            "fallback": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        }
+      ]
+    },
+    "objective": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "label",
+            "count",
+            "entity"
+          ],
+          "properties": {
+            "type": {
+              "const": "kill"
+            },
+            "optional": {"type": "boolean"},
+            "label": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "pattern": "^[a-z0-9_./:-]+$"
+                    },
+                    "fallback": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "fallback"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "entity": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            },
+            "instanceBound": {
+              "type": "boolean"
+            },
+            "targetTag": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_.-]+$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "talk_to_npc"
+            },
+            "optional": {"type": "boolean"},
+            "label": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "pattern": "^[a-z0-9_./:-]+$"
+                    },
+                    "fallback": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "fallback"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "target": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            },
+            "npcUuid": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "line": {"$ref": "#/$defs/node/properties/line"},
+            "reply": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_.-]+$"
+            }
+          },
+          "required": [
+            "type",
+            "label",
+            "count",
+            "target"
+          ],
+          "not": {"required": ["line", "reply"]},
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "interact_with_object"
+            },
+            "optional": {"type": "boolean"},
+            "remember": {"type": "string", "maxLength": 64, "pattern": "^[a-z0-9_.-]+$"},
+            "feedback": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 500}, {"type": "object", "additionalProperties": false, "required": ["key", "fallback"], "properties": {"key": {"type": "string", "minLength": 1, "maxLength": 160}, "fallback": {"type": "string", "minLength": 1, "maxLength": 500}}}]},
+            "effect": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 500}, {"type": "object", "additionalProperties": false, "required": ["key", "fallback"], "properties": {"key": {"type": "string", "minLength": 1, "maxLength": 160}, "fallback": {"type": "string", "minLength": 1, "maxLength": 500}}}]},
+            "order": {"type": "integer", "minimum": 1, "maximum": 8},
+            "repeatFeedback": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 500}, {"type": "object", "additionalProperties": false, "required": ["key", "fallback"], "properties": {"key": {"type": "string", "minLength": 1, "maxLength": 160}, "fallback": {"type": "string", "minLength": 1, "maxLength": 500}}}]},
+            "label": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "pattern": "^[a-z0-9_./:-]+$"
+                    },
+                    "fallback": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "fallback"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1
+            },
+            "target": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            },
+            "highlight": {"type": "boolean"},
+            "site": {
+              "$ref": "#/$defs/blockSite"
+            }
+          },
+          "required": [
+            "type",
+            "label",
+            "count",
+            "target",
+            "site"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "read_document"
+            },
+            "feedback": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 500}, {"type": "object", "additionalProperties": false, "required": ["key", "fallback"], "properties": {"key": {"type": "string", "minLength": 1, "maxLength": 160}, "fallback": {"type": "string", "minLength": 1, "maxLength": 500}}}]},
+            "optional": {"type": "boolean"},
+            "remember": {"type": "string", "maxLength": 64, "pattern": "^[a-z0-9_.-]+$"},
+            "highlight": {"type": "boolean"},
+            "repeatFeedback": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 500}, {"type": "object", "additionalProperties": false, "required": ["key", "fallback"], "properties": {"key": {"type": "string", "minLength": 1, "maxLength": 160}, "fallback": {"type": "string", "minLength": 1, "maxLength": 500}}}]},
+            "label": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "pattern": "^[a-z0-9_./:-]+$"
+                    },
+                    "fallback": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "fallback"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1
+            },
+            "target": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            },
+            "site": {
+              "$ref": "#/$defs/blockSite"
+            },
+            "order": {"type": "integer", "minimum": 1, "maximum": 8},
+            "document": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "translations": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-z]{2,3}_[a-z]{2,4}$": {
+                      "type": "object",
+                      "properties": {
+                        "title": {"type": "string", "minLength": 1, "maxLength": 48},
+                        "text": {"type": "string", "minLength": 1, "maxLength": 1024}
+                      },
+                      "required": ["title", "text"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "title",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "label",
+            "count",
+            "target",
+            "site",
+            "document"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "investigate_clue"
+            },
+            "feedback": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 500}, {"type": "object", "additionalProperties": false, "required": ["key", "fallback"], "properties": {"key": {"type": "string", "minLength": 1, "maxLength": 160}, "fallback": {"type": "string", "minLength": 1, "maxLength": 500}}}]},
+            "optional": {"type": "boolean"},
+            "remember": {"type": "string", "maxLength": 64, "pattern": "^[a-z0-9_.-]+$"},
+            "effect": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 500}, {"type": "object", "additionalProperties": false, "required": ["key", "fallback"], "properties": {"key": {"type": "string", "minLength": 1, "maxLength": 160}, "fallback": {"type": "string", "minLength": 1, "maxLength": 500}}}]},
+            "repeatFeedback": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 500}, {"type": "object", "additionalProperties": false, "required": ["key", "fallback"], "properties": {"key": {"type": "string", "minLength": 1, "maxLength": 160}, "fallback": {"type": "string", "minLength": 1, "maxLength": 500}}}]},
+            "visual": {"enum": ["BLOOD", "DRAG_MARKS", "GASH", "DEBRIS", "TRACE"], "default": "GASH"},
+            "legacyBlock": {"type": "string", "maxLength": 128, "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"},
+            "label": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "pattern": "^[a-z0-9_./:-]+$"
+                    },
+                    "fallback": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "fallback"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1
+            },
+            "target": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            },
+            "site": {
+              "$ref": "#/$defs/blockSite"
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            }
+          },
+          "required": [
+            "type",
+            "label",
+            "count",
+            "target",
+            "site"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "itemStatus": {"enum": ["NONE", "PARTIAL", "COMPLETE"]},
+    "itemRequirements": {
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["count"],
+        "oneOf": [{"required": ["item"]}, {"required": ["tag"]}],
+        "properties": {
+          "item": {"type": "string", "maxLength": 128, "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"},
+          "tag": {"type": "string", "maxLength": 128, "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"},
+          "count": {"type": "integer", "minimum": 1, "maximum": 2304},
+          "label": {"$ref": "#/$defs/shortHud"}
+        }
+      }
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["type", "items", "status"],
+          "properties": {
+            "type": {"const": "item_set"},
+            "items": {"$ref": "#/$defs/itemRequirements"},
+            "status": {"$ref": "#/$defs/itemStatus"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "item",
+            "count"
+          ],
+          "properties": {
+            "type": {
+              "const": "has_item"
+            },
+            "item": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2304
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "key",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "enum": ["flag_equals", "flag_not_equals"]
+            },
+            "key": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_.-]+$"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "\\S"
+            }
+          }
+        }
+      ]
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "key",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "const": "set_flag"
+        },
+        "key": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "ending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "crowns",
+        "failed"
+      ],
+      "properties": {
+        "summary": {"$ref": "#/$defs/shortHud"},
+        "document": {"type": "object", "properties": {"title": {"type": "string", "minLength": 1, "maxLength": 48}, "text": {"type": "string", "minLength": 1, "maxLength": 1024}, "translations": {"type": "object", "patternProperties": {"^[a-z]{2,3}_[a-z]{2,4}$": {"type": "object", "properties": {"title": {"type": "string", "minLength": 1, "maxLength": 48}, "text": {"type": "string", "minLength": 1, "maxLength": 1024}}, "required": ["title", "text"], "additionalProperties": false}}, "additionalProperties": false}}, "required": ["title", "text"], "additionalProperties": false},
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "text": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^[a-z0-9_./:-]+$"
+                },
+                "fallback": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "key",
+                "fallback"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "rewards": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": ["type", "item", "count"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "const": "item" },
+              "item": { "type": "string", "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$", "maxLength": 128 },
+              "count": { "type": "integer", "minimum": 1, "maximum": 64 },
+              "components": { "type": "object" }
+            }
+          }
+        },
+        "crowns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "failed": {
+          "type": "boolean"
+        }
+      },
+      "if": {
+        "properties": {
+          "failed": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rewards": { "maxItems": 0 },
+          "crowns": {
+            "const": 0
+          }
+        }
+      }
+    },
+    "replyPresentation": {"type":"object","additionalProperties":false,"required":["type"],"properties":{"type":{"enum":["main","optional","important_choice","exit","back"]}}},
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ],
+      "properties": {
+        "presentation": {"$ref": "#/$defs/replyPresentation"},
+        "itemStatus": {"$ref": "#/$defs/itemStatus"},
+        "transferItems": {"type": "boolean"},
+        "grantItems": {"$ref": "#/$defs/ending/properties/rewards"},
+        "close": {"type": "boolean"},
+        "label": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^[a-z0-9_./:-]+$"
+                },
+                "fallback": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              },
+              "required": [
+                "key",
+                "fallback"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "next": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "ending": {
+          "$ref": "#/$defs/ending"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "emotion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "next"
+          ]
+        },
+        {
+          "required": [
+            "ending"
+          ]
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "line",
+        "choices"
+      ],
+      "if": {
+        "required": ["decision"],
+        "properties": {"decision": {"properties": {"mode": {"const": "VOTE"}}}}
+      },
+      "then": {"properties": {"choices": {"minItems": 2, "items": {"required": ["id"]}}}},
+      "properties": {
+        "personalClues": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "slot", "label", "line"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9_.-]+$"},
+              "slot": {"type": "integer", "minimum": 1, "maximum": 4},
+              "label": {"$ref": "#/$defs/choice/properties/label"},
+              "line": {"$ref": "#/$defs/node/properties/line"}
+            }
+          }
+        },
+        "decision": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode"],
+              "properties": {"mode": {"const": "LEADER"}}
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode", "rule", "id"],
+              "properties": {
+                "mode": {"const": "VOTE"},
+                "rule": {"enum": ["MAJORITY", "UNANIMOUS"]},
+                "id": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9_.-]+$"}
+              }
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "line": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^[a-z0-9_./:-]+$"
+                },
+                "fallback": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "key",
+                "fallback"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minimumObjectives": {"type": "integer", "minimum": 1, "maximum": 8},
+        "items": {"$ref": "#/$defs/itemRequirements"},
+        "objectives": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/objective"
+          }
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/choice"
+          }
+        },
+        "showUnavailable": {
+          "type": "boolean",
+          "default": false
+        },
+        "checkpoint": {
+          "type": "boolean"
+        },
+        "emotion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "autoAdvanceMessage": {"$ref": "#/$defs/shortFeedback"},
+        "dialogueEntries": {
+          "type": "array", "maxItems": 4,
+          "items": {"type": "object", "required": ["npc", "next"], "additionalProperties": false,
+            "properties": {"npc": {"type": "string", "maxLength": 128, "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"},
+              "next": {"type": "string", "maxLength": 64, "pattern": "^[a-z0-9_.-]+$"}}}
+        },
+        "onEnter": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "oneOf": [{"$ref": "#/$defs/spawnEnemy"}, {"$ref": "#/$defs/combat"}]
+          }
+        },
+        "speaker": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+        },
+        "hud": {"$ref": "#/$defs/shortHud"},
+        "autoAdvance": {
+          "type": "boolean"
+        },
+        "navigation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "site"
+          ],
+          "properties": {
+            "site": {
+              "oneOf": [{"$ref": "#/$defs/namedSite"}, {"$ref": "#/$defs/villageSite"}]
+            },
+            "distance": {
+              "type": "boolean"
+            }
+          }
+        },
+        "speakerSite": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "site"
+          ],
+          "properties": {
+            "site": {
+              "$ref": "#/$defs/namedSite"
+            }
+          }
+        },
+        "hint": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^[a-z0-9_./:-]+$"
+                },
+                "fallback": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "key",
+                "fallback"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    },
+    "sceneSite": {
+      "oneOf": [
+        {"$ref": "#/$defs/villageSite"},
+        {"$ref": "#/$defs/namedSite"},
+        {
+          "type": "object",
+          "properties": {
+            "dimension": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            },
+            "x": {
+              "type": "integer",
+              "minimum": -29999984,
+              "maximum": 29999984
+            },
+            "y": {
+              "type": "integer",
+              "minimum": -2048,
+              "maximum": 2047
+            },
+            "z": {
+              "type": "integer",
+              "minimum": -29999984,
+              "maximum": 29999984
+            }
+          },
+          "required": [
+            "dimension",
+            "x",
+            "y",
+            "z"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": -64,
+              "maximum": 64
+            },
+            "y": {
+              "type": "integer",
+              "minimum": -32,
+              "maximum": 32
+            },
+            "z": {
+              "type": "integer",
+              "minimum": -64,
+              "maximum": 64
+            },
+            "anchor": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z",
+            "anchor"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "blockSite": {
+      "oneOf": [
+        {"$ref": "#/$defs/villageSite"},
+        {"$ref": "#/$defs/namedBlockSite"},
+        {
+          "type": "object",
+          "properties": {
+            "dimension": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            },
+            "x": {
+              "type": "integer",
+              "minimum": -29999984,
+              "maximum": 29999984
+            },
+            "y": {
+              "type": "integer",
+              "minimum": -2048,
+              "maximum": 2047
+            },
+            "z": {
+              "type": "integer",
+              "minimum": -29999984,
+              "maximum": 29999984
+            },
+            "block": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            }
+          },
+          "required": [
+            "dimension",
+            "x",
+            "y",
+            "z",
+            "block"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": -64,
+              "maximum": 64
+            },
+            "y": {
+              "type": "integer",
+              "minimum": -32,
+              "maximum": 32
+            },
+            "z": {
+              "type": "integer",
+              "minimum": -64,
+              "maximum": 64
+            },
+            "anchor": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            },
+            "block": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "z",
+            "anchor",
+            "block"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "spawnEnemy": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "spawn_enemy"
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        },
+        "site": {
+          "$ref": "#/$defs/sceneSite"
+        },
+        "entity": {"type": "string", "maxLength": 128, "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"}
+      },
+      "required": [
+        "type",
+        "tag",
+        "site",
+        "entity"
+      ],
+      "additionalProperties": false
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "npcs": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": -64,
+                "maximum": 64
+              },
+              "y": {
+                "type": "integer",
+                "minimum": -32,
+                "maximum": 32
+              },
+              "z": {
+                "type": "integer",
+                "minimum": -64,
+                "maximum": 64
+              },
+              "profile": {
+                "type": "string",
+                "maxLength": 128,
+                "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z",
+              "profile"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": -64,
+                "maximum": 64
+              },
+              "y": {
+                "type": "integer",
+                "minimum": -32,
+                "maximum": 32
+              },
+              "z": {
+                "type": "integer",
+                "minimum": -64,
+                "maximum": 64
+              },
+              "block": {
+                "enum": [
+                  "minecraft:stone",
+                  "minecraft:cobblestone",
+                  "minecraft:stone_bricks",
+                  "minecraft:mossy_cobblestone",
+                  "minecraft:chiseled_stone_bricks",
+                  "minecraft:oak_planks",
+                  "minecraft:spruce_planks"
+                ]
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z",
+              "block"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -8,22 +8,27 @@
       "entity": "witchersbestiary:wraith",
       "name": "Wraith",
       "scale": 0.8,
-      "text": "45 HP; 6 damage. A dead woman in a ragged, drifting dress."
+      "text": "45 HP, 6 damage. A cursed corpse in a decaying burial shroud."
     },
     {
       "type": "patchouli:text",
       "title": "Behavior",
-      "text": "Night: dark woods, swamps and caves. Warns before blinking every 14–20 seconds; pauses after arrival. Whisper warns before 1.5 seconds of blindness every 20–25 seconds. Up to two copies deal 2.4 HP, last twenty seconds and give no loot or XP. Use specter oil."
+      "text": "Uncommon wild packs of 2–4 appear by day and night in suitable forests, plains, swamps and caves. Watch for the double claw strike, brief blindness and up to two illusions. The existing spirit ward protects a 128-block radius."
     },
     {
       "type": "patchouli:text",
       "title": "Loot",
-      "text": "Essence 65%, remains 40%, head 7% on a player or tamed ally kill. Essence can craft the bestiary."
+      "text": "Essence 65%%, remains 40%%, head 7%% on a player or tamed ally kill. Essence can craft the bestiary."
     },
     {
       "type": "patchouli:text",
       "title": "Ethereal phase",
-      "text": "Dissolves over 12 ticks, moves invisibly through ordinary blocks, then warns and reappears over 10 ticks. Cannot cross bedrock or world boundaries. Wraith: 1.8 sec, 14–20 sec interval, no healing."
+      "text": "An incorporeal Wraith ignores ordinary melee and projectiles. Yrden materializes it and leaves a brief window after exit. Signs, magic, fire and explosions can still hurt it. Graveblade summons remain vulnerable. The separate spectral step dissolves, slips past obstacles and reappears without healing."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Contract clues",
+      "text": "Cold patches and ectoplasm mark a route to the haunted site."
     }
   ]
 }

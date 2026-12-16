@@ -1,0 +1,893 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Witcher's Bestiary NPC Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "entity",
+    "tag",
+    "name"
+  ],
+  "not": {"required": ["quest", "pool"]},
+  "anyOf": [
+    {"required": ["pool"]},
+    {
+      "required": [
+        "quest"
+      ]
+    },
+    {
+      "required": [
+        "line"
+      ]
+    }
+  ],
+  "properties": {
+    "pool": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+          },
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_.-]+$"
+          },
+          "minItems": 0,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "themes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_.-]+$"
+          },
+          "minItems": 0,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "namespaces": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_.-]+$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "ttlMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "manual": {
+          "type": "boolean"
+        }
+      },
+      "anyOf": [
+        {
+          "required": ["namespaces"],
+          "properties": {"namespaces": {"minItems": 1}}
+        },
+        {
+          "required": [
+            "quests"
+          ],
+          "properties": {
+            "quests": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "categories"
+          ],
+          "properties": {
+            "categories": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "themes"
+          ],
+          "properties": {
+            "themes": {
+              "minItems": 1
+            }
+          }
+        }
+      ]
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+    },
+    "entity": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+    },
+    "tag": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z0-9_.-]+$"
+    },
+    "name": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-z0-9_./:-]+$"
+            },
+            "fallback": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "key",
+            "fallback"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "quest": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+    },
+    "line": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[a-z0-9_./:-]+$"
+            },
+            "fallback": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "key",
+            "fallback"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "item",
+              "count"
+            ],
+            "properties": {
+              "type": {
+                "const": "has_item"
+              },
+              "item": {
+                "type": "string",
+                "maxLength": 128,
+                "pattern": "^[a-z0-9_.-]+:[a-z0-9/._-]+$"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2304
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "key",
+              "value"
+            ],
+            "properties": {
+              "type": {
+                "const": "flag_equals"
+              },
+              "key": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_.-]+$"
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "\\S"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "bindByTag": {
+      "type": "boolean",
+      "description": "Attach a line-only topic to an existing Story NPC carrying the tag."
+    },
+    "showUnavailable": {
+      "type": "boolean",
+      "default": false
+    },
+    "appearance": {
+      "$ref": "#/$defs/appearance"
+    },
+    "greetings": {
+      "$ref": "#/$defs/greetings"
+    }
+  },
+  "allOf": [
+    {
+      "if": {"required": ["bindByTag"], "properties": {"bindByTag": {"const": true}}},
+      "then": {
+        "properties": {"entity": {"const": "witchersbestiary:story_npc"}},
+        "required": ["line"],
+        "not": {"anyOf": [{"required": ["quest"]}, {"required": ["pool"]}, {"required": ["appearance"]}]}
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "appearance"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entity": {
+            "const": "witchersbestiary:story_npc"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "appearance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female"
+          ]
+        },
+        "face": {
+          "type": "string",
+          "enum": [
+            "male_01",
+            "male_02",
+            "male_03",
+            "male_04",
+            "male_05",
+            "male_06",
+            "male_07",
+            "male_08",
+            "male_09",
+            "male_10",
+            "female_01",
+            "female_02",
+            "female_03",
+            "female_04",
+            "female_05",
+            "female_06"
+          ]
+        },
+        "hair": {
+          "type": "string",
+          "enum": [
+            "none",
+            "short_gray",
+            "loose_brown",
+            "braid_black",
+            "hood",
+            "short_messy_02",
+            "shaved_01",
+            "bun_copper_01",
+            "braid_ash_01",
+            "wave_flax_01"
+          ]
+        },
+        "outfit": {
+          "type": "string",
+          "enum": [
+            "peasant",
+            "traveler",
+            "guard",
+            "candlekeeper",
+            "peasant_01",
+            "peasant_02",
+            "peasant_03",
+            "peasant_04",
+            "artisan_01",
+            "artisan_02",
+            "artisan_03",
+            "artisan_04",
+            "merchant_01",
+            "merchant_02",
+            "merchant_03",
+            "merchant_04",
+            "hunter_01",
+            "hunter_02",
+            "hunter_03",
+            "hunter_04",
+            "cleric_01",
+            "cleric_02",
+            "cleric_03",
+            "cleric_04",
+            "burgher_01",
+            "burgher_02",
+            "burgher_03",
+            "burgher_04",
+            "beggar_01",
+            "beggar_02",
+            "beggar_03",
+            "beggar_04",
+            "wanderer_01",
+            "wanderer_02",
+            "wanderer_03",
+            "wanderer_04",
+            "herbalist_01",
+            "herbalist_02",
+            "herbalist_03",
+            "herbalist_04",
+            "mysterious_01",
+            "mysterious_02",
+            "mysterious_03",
+            "mysterious_04"
+          ]
+        },
+        "beard": {
+          "type": "string",
+          "enum": [
+            "none",
+            "gray_fork",
+            "short_beard_01",
+            "moustache_01",
+            "pointed_beard_01"
+          ]
+        },
+        "headwear": {
+          "type": "string",
+          "enum": [
+            "none",
+            "hood_dark_01",
+            "cap_fur_01",
+            "hat_feather_01",
+            "coif_linen_01"
+          ]
+        },
+        "accessories": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "satchel",
+              "scarf",
+              "spectacles",
+              "leather_bag",
+              "herb_pouch",
+              "brooch"
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "body"
+            ],
+            "properties": {
+              "body": {
+                "const": "male"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "face": {
+                "type": "string",
+                "enum": [
+                  "male_01",
+                  "male_02",
+                  "male_03",
+                  "male_04",
+                  "male_05",
+                  "male_06",
+                  "male_07",
+                  "male_08",
+                  "male_09",
+                  "male_10"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "body"
+                ],
+                "properties": {
+                  "body": {
+                    "const": "female"
+                  }
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "body"
+                  ]
+                },
+                "required": [
+                  "face"
+                ],
+                "properties": {
+                  "face": {
+                    "type": "string",
+                    "enum": [
+                      "female_01",
+                      "female_02",
+                      "female_03",
+                      "female_04",
+                      "female_05",
+                      "female_06"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "face": {
+                "type": "string",
+                "enum": [
+                  "female_01",
+                  "female_02",
+                  "female_03",
+                  "female_04",
+                  "female_05",
+                  "female_06"
+                ]
+              },
+              "outfit": {
+                "not": {
+                  "const": "candlekeeper"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "beard"
+            ],
+            "properties": {
+              "beard": {
+                "const": "gray_fork"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "face"
+            ],
+            "properties": {
+              "face": {
+                "const": "male_02"
+              }
+            }
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "hair",
+              "accessories"
+            ],
+            "properties": {
+              "hair": {
+                "enum": [
+                  "hood"
+                ]
+              },
+              "accessories": {
+                "contains": {
+                  "enum": [
+                    "scarf",
+                    "spectacles"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "headwear",
+              "accessories"
+            ],
+            "properties": {
+              "headwear": {
+                "enum": [
+                  "hood_dark_01",
+                  "cap_fur_01",
+                  "hat_feather_01",
+                  "coif_linen_01"
+                ]
+              },
+              "accessories": {
+                "contains": {
+                  "enum": [
+                    "scarf",
+                    "spectacles"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "outfit",
+              "accessories"
+            ],
+            "properties": {
+              "outfit": {
+                "enum": [
+                  "guard",
+                  "peasant_01",
+                  "peasant_02",
+                  "peasant_03",
+                  "peasant_04",
+                  "artisan_01",
+                  "artisan_02",
+                  "artisan_03",
+                  "artisan_04",
+                  "merchant_01",
+                  "merchant_02",
+                  "merchant_03",
+                  "merchant_04",
+                  "hunter_01",
+                  "hunter_02",
+                  "hunter_03",
+                  "hunter_04",
+                  "cleric_01",
+                  "cleric_02",
+                  "cleric_03",
+                  "cleric_04",
+                  "burgher_01",
+                  "burgher_02",
+                  "burgher_03",
+                  "burgher_04",
+                  "beggar_01",
+                  "beggar_02",
+                  "beggar_03",
+                  "beggar_04",
+                  "wanderer_01",
+                  "wanderer_02",
+                  "wanderer_03",
+                  "wanderer_04",
+                  "herbalist_01",
+                  "herbalist_02",
+                  "herbalist_03",
+                  "herbalist_04",
+                  "mysterious_01",
+                  "mysterious_02",
+                  "mysterious_03",
+                  "mysterious_04"
+                ]
+              },
+              "accessories": {
+                "contains": {
+                  "enum": [
+                    "satchel"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "outfit",
+              "accessories"
+            ],
+            "properties": {
+              "outfit": {
+                "enum": [
+                  "candlekeeper",
+                  "guard",
+                  "traveler",
+                  "peasant_02",
+                  "peasant_03",
+                  "peasant_04",
+                  "artisan_01",
+                  "artisan_03",
+                  "artisan_04",
+                  "merchant_01",
+                  "merchant_02",
+                  "merchant_03",
+                  "merchant_04",
+                  "hunter_01",
+                  "hunter_04",
+                  "cleric_01",
+                  "cleric_02",
+                  "cleric_03",
+                  "cleric_04",
+                  "burgher_01",
+                  "burgher_02",
+                  "burgher_03",
+                  "beggar_01",
+                  "beggar_02",
+                  "beggar_04",
+                  "wanderer_01",
+                  "wanderer_02",
+                  "wanderer_03",
+                  "herbalist_01",
+                  "herbalist_02",
+                  "herbalist_03",
+                  "herbalist_04",
+                  "mysterious_01",
+                  "mysterious_02",
+                  "mysterious_03",
+                  "mysterious_04"
+                ]
+              },
+              "accessories": {
+                "contains": {
+                  "enum": [
+                    "leather_bag",
+                    "herb_pouch"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "outfit",
+              "accessories"
+            ],
+            "properties": {
+              "outfit": {
+                "enum": [
+                  "guard",
+                  "peasant_03",
+                  "artisan_01",
+                  "artisan_03",
+                  "merchant_01",
+                  "merchant_02",
+                  "merchant_03",
+                  "hunter_01",
+                  "hunter_02",
+                  "hunter_03",
+                  "hunter_04",
+                  "cleric_01",
+                  "cleric_02",
+                  "cleric_03",
+                  "cleric_04",
+                  "burgher_01",
+                  "burgher_02",
+                  "burgher_03",
+                  "beggar_01",
+                  "beggar_02",
+                  "wanderer_01",
+                  "wanderer_02",
+                  "wanderer_03",
+                  "wanderer_04",
+                  "herbalist_01",
+                  "herbalist_02",
+                  "mysterious_01",
+                  "mysterious_02",
+                  "mysterious_03",
+                  "mysterious_04"
+                ]
+              },
+              "accessories": {
+                "contains": {
+                  "enum": [
+                    "brooch"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "accessories": {
+              "contains": {
+                "enum": [
+                  "satchel",
+                  "leather_bag",
+                  "herb_pouch"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "accessories": {
+              "contains": {
+                "enum": [
+                  "scarf",
+                  "brooch"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          }
+        }
+      ]
+    },
+    "greeting": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^[a-z0-9_./:-]+$"
+                },
+                "fallback": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "key",
+                "fallback"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "emotion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]+$"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "greetings": {
+      "type": "object",
+      "properties": {
+        "first": {
+          "$ref": "#/$defs/greeting"
+        },
+        "repeat": {
+          "$ref": "#/$defs/greeting"
+        },
+        "active": {
+          "$ref": "#/$defs/greeting"
+        },
+        "finished": {
+          "$ref": "#/$defs/greeting"
+        },
+        "reactions": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "properties": {
+              "flag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z0-9_.-]+$"
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "line": {
+                "$ref": "#/$defs/greeting"
+              }
+            },
+            "required": [
+              "flag",
+              "value",
+              "line"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}

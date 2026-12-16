@@ -1,0 +1,26 @@
+{
+  "name": "Silver sword",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:silver_witcher_sword",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "witchersbestiary:silver_witcher_sword",
+      "title": "Silver sword"
+    },
+    {
+      "type": "witchersbestiary:weapon_balance",
+      "id": "silver_witcher_sword",
+      "profile": "SILVER",
+      "bomb": false
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:silver_witcher_sword"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Place the Witcher sword first in an anvil and a diamond or netherite sword second. Preview the compatible enchantments. Taking the result consumes the donor. Enchanted books still work."
+    }
+  ]
+}

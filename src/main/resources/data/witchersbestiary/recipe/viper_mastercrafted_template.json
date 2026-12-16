@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "PBP",
+    " D "
+  ],
+  "key": {
+    "M": {
+      "item": "witchersbestiary:gravebound_steel_fragment"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "B": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "witchersbestiary:viper_mastercrafted_template",
+    "count": 4
+  }
+}

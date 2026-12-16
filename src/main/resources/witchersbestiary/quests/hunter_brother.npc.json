@@ -1,0 +1,34 @@
+{
+  "id": "witchersbestiary:hunter_brother",
+  "entity": "minecraft:villager",
+  "tag": "wb_missing_hunter",
+  "name": "Эдмунд",
+  "quest": "witchersbestiary:missing_hunter",
+  "showUnavailable": true,
+  "greetings": {
+    "first": {
+      "text": "А, ведьмак. Сюда, поговорим.",
+      "emotion": "greet"
+    },
+    "repeat": {
+      "text": "Снова здесь? Слушаю."
+    },
+    "active": {
+      "text": "Есть вести с тропы?",
+      "emotion": "think"
+    },
+    "finished": {
+      "text": "Спасибо, что вернулся."
+    },
+    "reactions": [
+      {
+        "flag": "advice",
+        "value": "continue",
+        "line": {
+          "text": "Ладно. Соберу людей и вернусь на тропу.",
+          "emotion": "surprise"
+        }
+      }
+    ]
+  }
+}

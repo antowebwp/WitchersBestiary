@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "witchersbestiary:dimeritium_ingot"
+    }
+  ],
+  "result": {
+    "id": "witchersbestiary:dimeritium_dust",
+    "count": 3
+  }
+}

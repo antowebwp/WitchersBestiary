@@ -1,0 +1,51 @@
+{
+  "name": "Школа Волка",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:wolf_silver_sword",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Резонанс$()$(br)Применение знака заряжает клинок на 5 с. Следующее попадание поджигает (Игни), отталкивает (Аард), восстанавливает до 2,5 ед. действующего щита (Квен), замедляет (Ирден) или ослабляет (Аксий). Цвет рун показывает заряженный знак."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "После знака следующий удар мечом по чудовищу за 4 с сильнее на 25%."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Мастерская броня, 4 части$()$(br)После знака следующий удар мечом по чудовищу в течение 4 с получает +35% вместо +25%.$(br)Связанный навык — Связка."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_steel_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_silver_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_helmet"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_leggings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_boots"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_enhanced_template"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_mastercrafted_template"
+    }
+  ]
+}

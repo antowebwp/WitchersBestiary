@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "werewolf_review:hunt",
+  "type": "PERSONAL",
+  "title": "Forest hunt",
+  "description": "An encounter regression fixture.",
+  "npc": {"entity": "minecraft:villager", "tag": "hunter"},
+  "access": {"mode": "EXCLUSIVE", "lock": "werewolf_review:hunt"},
+  "repeatable": false,
+  "start": "hunt",
+  "nodes": [
+    {
+      "id": "hunt",
+      "line": "Drive out the werewolf.",
+      "onEnter": [
+        {
+          "type": "combat",
+          "id": "wolf",
+          "entity": "witchersbestiary:werewolf",
+          "count": 1,
+          "points": [{"site": {"dimension": "minecraft:overworld", "x": 8, "y": 120, "z": 40}}],
+          "completion": "defeat_all"
+        }
+      ],
+      "choices": [{"label": "Report back", "next": "report"}]
+    },
+    {
+      "id": "report",
+      "line": "The forest is safe.",
+      "choices": [{"label": "Finish", "ending": {"id": "done", "summary": "Safe", "text": "Hunt finished.", "failed": false, "crowns": 0}}]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "quest.sdk_courier.title": "Courier template",
+  "quest.sdk_courier.intro": "Technical authoring template.",
+  "quest.sdk_courier.sender": "Sender",
+  "quest.sdk_courier.recipient": "Recipient",
+  "quest.sdk_courier.dispatch": "Deliver this piece of paper to the recipient.",
+  "quest.sdk_courier.take": "Take the paper",
+  "quest.sdk_courier.deliver": "Confirm delivery of the paper.",
+  "quest.sdk_courier.hud": "Bring the paper to the recipient",
+  "quest.sdk_courier.transfer": "Hand over the paper",
+  "quest.sdk_courier.done": "Delivery recorded.",
+  "quest.sdk_courier.summary": "Paper delivered"
+}

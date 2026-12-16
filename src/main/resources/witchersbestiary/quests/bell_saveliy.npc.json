@@ -1,0 +1,23 @@
+{
+  "id": "witchersbestiary:bell_saveliy",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_bell_saveliy",
+  "name": {
+    "key": "quest.witchersbestiary.bell.npc.saveliy",
+    "fallback": "Saveliy"
+  },
+  "line": {
+    "key": "quest.witchersbestiary.bell.greeting.saveliy",
+    "fallback": "Keep to the path. The ground gave way by the last headstone."
+  },
+  "quest": "witchersbestiary:bell_for_the_dead",
+  "appearance": {
+    "body": "male",
+    "face": "male_02",
+    "hair": "hood",
+    "outfit": "traveler",
+    "accessories": [
+      "satchel"
+    ]
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "quest": "last_candle:last_candle",
+  "actions": {
+    "last_candle:c01": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.c01",
+        "fallback": "Царапины на двери"
+      },
+      "verb": "inspect",
+      "outline": true
+    },
+    "last_candle:c02": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.c02",
+        "fallback": "Семейный рисунок"
+      },
+      "verb": "inspect",
+      "outline": true
+    },
+    "last_candle:c03": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.c03",
+        "fallback": "Книга свечника"
+      },
+      "verb": "inspect",
+      "outline": true
+    },
+    "last_candle:c04": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.c04",
+        "fallback": "Маленькая чашка"
+      },
+      "verb": "interact",
+      "outline": true
+    },
+    "last_candle:c05": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.c05",
+        "fallback": "Могила под яблоней"
+      },
+      "verb": "inspect",
+      "outline": true
+    },
+    "last_candle:c06": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.c06",
+        "fallback": "Поминальный фитиль"
+      },
+      "verb": "inspect",
+      "outline": true
+    },
+    "last_candle:c07": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.c07",
+        "fallback": "Записка Милы"
+      },
+      "verb": "read",
+      "outline": true
+    },
+    "last_candle:c08": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.c08",
+        "fallback": "Наставление Раданы"
+      },
+      "verb": "read",
+      "outline": true
+    },
+    "last_candle:c09": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.c09",
+        "fallback": "Письмо Зоряны"
+      },
+      "verb": "read",
+      "outline": true
+    },
+    "last_candle:c10": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.c10",
+        "fallback": "Черновик обвинения"
+      },
+      "verb": "read",
+      "outline": true
+    },
+    "last_candle:bedroom_unlock": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.bedroom_unlock",
+        "fallback": "Дверь спальни Милы"
+      },
+      "verb": "open",
+      "outline": true
+    },
+    "last_candle:release_wick": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.release_wick",
+        "fallback": "Поминальный фитиль"
+      },
+      "verb": "untie",
+      "outline": true,
+      "sneak": true
+    },
+    "last_candle:grave_farewell": {
+      "name": {
+        "key": "quest.witchersbestiary.last_candle.object.grave_farewell",
+        "fallback": "Могила под яблоней"
+      },
+      "verb": "farewell",
+      "outline": true
+    }
+  },
+  "goals": {
+    "st10": {
+      "key": "quest.witchersbestiary.last_candle.goal.st10",
+      "fallback": "Осмотрите две улики в доме Велимира или у яблони во дворе (Ведьмачье чутьё, ПКМ)"
+    },
+    "st10.ready": {
+      "key": "quest.witchersbestiary.last_candle.goal.st10.ready",
+      "fallback": "Расскажите Велимиру о находках (присядьте и нажмите ПКМ)"
+    },
+    "st20": {
+      "key": "quest.witchersbestiary.last_candle.goal.st20",
+      "fallback": "Откройте дверь спальни Милы наверху (ПКМ)"
+    },
+    "st30": {
+      "key": "quest.witchersbestiary.last_candle.goal.st30",
+      "fallback": "Осмотрите поминальный фитиль на подоконнике спальни Милы (Ведьмачье чутьё, ПКМ)"
+    },
+    "d_reveal_01": {
+      "key": "quest.witchersbestiary.last_candle.goal.d_reveal_01",
+      "fallback": "Расскажите Велимиру о фитиле (присядьте и нажмите ПКМ)"
+    },
+    "st50a_wick": {
+      "key": "quest.witchersbestiary.last_candle.goal.st50a_wick",
+      "fallback": "Развяжите поминальный фитиль на подоконнике спальни Милы (Shift + ПКМ)"
+    },
+    "st50b_wick": {
+      "key": "quest.witchersbestiary.last_candle.goal.st50b_wick",
+      "fallback": "Развяжите поминальный фитиль на подоконнике спальни Милы (Shift + ПКМ)"
+    },
+    "st50b_grave": {
+      "key": "quest.witchersbestiary.last_candle.goal.st50b_grave",
+      "fallback": "Попрощайтесь с Милой у могилы под яблоней во дворе (ПКМ)"
+    },
+    "st30.1": {
+      "key": "quest.witchersbestiary.last_candle.goal.st30.1",
+      "fallback": "Прочитайте наставление Раданы на бочке в спальне Милы (ПКМ)"
+    }
+  },
+  "props": [
+    {
+      "interaction": "last_candle:c01",
+      "model": "scratches"
+    },
+    {
+      "interaction": "last_candle:c02",
+      "model": "drawing"
+    },
+    {
+      "interaction": "last_candle:c03",
+      "model": "ledger"
+    },
+    {
+      "interaction": "last_candle:c04",
+      "model": "cup"
+    },
+    {
+      "interaction": "last_candle:c06",
+      "model": "wick"
+    },
+    {
+      "interaction": "last_candle:c07",
+      "model": "note"
+    },
+    {
+      "interaction": "last_candle:c08",
+      "model": "instructions"
+    },
+    {
+      "interaction": "last_candle:c09",
+      "model": "letter"
+    },
+    {
+      "interaction": "last_candle:c10",
+      "model": "draft"
+    }
+  ],
+  "lock": {
+    "interaction": "last_candle:bedroom_unlock",
+    "flag": "f_key_granted",
+    "message": {
+      "key": "quest.witchersbestiary.last_candle.locked",
+      "fallback": "Дверь заперта. Нужно поговорить с Велимиром."
+    }
+  },
+  "ambient": [
+    {
+      "x": -4,
+      "y": 9,
+      "z": -3,
+      "block": "minecraft:cartography_table",
+      "model": "toy",
+      "text": {
+        "key": "quest.witchersbestiary.last_candle.ambient.toy",
+        "fallback": "Старая деревянная игрушка. Краска почти стёрлась, но треснувшая часть бережно перевязана тонкой нитью."
+      }
+    },
+    {
+      "x": -3,
+      "y": 5,
+      "z": 0,
+      "block": "minecraft:lectern",
+      "model": "workshop_notes",
+      "text": {
+        "key": "quest.witchersbestiary.last_candle.ambient.workshop_notes",
+        "fallback": "В тетради записано, сколько воска нужно на пару свечей и как сушить льняную нить. Между страницами застряла капля воска."
+      }
+    }
+  ]
+}

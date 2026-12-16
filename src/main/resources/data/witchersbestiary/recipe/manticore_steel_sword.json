@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "witchersbestiary:steel_hunter_sword"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "witchersbestiary:gravebound_steel_fragment"
+    }
+  ],
+  "result": {
+    "id": "witchersbestiary:manticore_steel_sword"
+  }
+}

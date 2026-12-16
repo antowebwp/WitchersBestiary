@@ -1,0 +1,14 @@
+{
+  "title": {
+    "translate": "school.tree"
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "witchersbestiary:wolf_steel_sword"
+    }
+  },
+  "unlocked_by_default": true,
+  "exclusive_root": false,
+  "background": "minecraft:textures/block/deepslate_tiles.png"
+}

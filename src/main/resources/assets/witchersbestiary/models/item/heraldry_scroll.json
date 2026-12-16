@@ -1,0 +1,102 @@
+{
+  "parent": "minecraft:block/block",
+  "gui_light": "front",
+  "display": {
+    "gui": {
+      "rotation": [
+        0,
+        180,
+        0
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "thirdperson_righthand": {
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    }
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        7.5
+      ],
+      "to": [
+        15,
+        16,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#paper",
+          "uv": [
+            15,
+            0,
+            1,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#paper",
+          "uv": [
+            1,
+            0,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#paper",
+          "uv": [
+            4,
+            1,
+            6,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#paper",
+          "uv": [
+            4,
+            1,
+            6,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#paper",
+          "uv": [
+            4,
+            1,
+            6,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#paper",
+          "uv": [
+            4,
+            1,
+            6,
+            2
+          ]
+        }
+      }
+    }
+  ]
+}

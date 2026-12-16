@@ -1,0 +1,21 @@
+{
+  "name": "Двимеритовый слиток",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:dimeritium_ingot",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/dimeritium_ingot.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Серебристо-зеленоватый металл, ослабляющий магию. У травника два слитка по 45 крон. Один слиток даёт три порции пыли."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/dimeritium_dust"
+    }
+  ]
+}

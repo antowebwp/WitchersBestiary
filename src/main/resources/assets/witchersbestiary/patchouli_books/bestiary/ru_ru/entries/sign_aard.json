@@ -9,7 +9,27 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Изучение бесплатно. Удерживайте R, чтобы выбрать знак. Нажмите G, чтобы применить его. Клавиши переназначаются в настройках управления."
+      "text": "Волна отбрасывает врагов и прерывает уязвимые атаки. Оглушающий импульс шире, сильнее и кратко оглушает некрупных врагов. Катаканы восстанавливаются быстрее. Аард по-прежнему сбивает грифона при пикировании."
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "aard",
+      "form": 0
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "aard",
+      "form": 1
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "aard",
+      "form": 2
+    },
+    {
+      "type": "witchersbestiary:sign_balance",
+      "sign": "aard",
+      "form": 3
     }
   ]
 }

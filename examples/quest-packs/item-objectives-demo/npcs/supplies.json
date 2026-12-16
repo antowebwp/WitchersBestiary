@@ -1,0 +1,10 @@
+{
+  "id": "qe11_demo:supplies_tester",
+  "quest": "qe11_demo:supplies",
+  "entity": "minecraft:villager",
+  "tag": "supplies",
+  "name": {
+    "key": "quest.qe11_demo.supplies.npc",
+    "fallback": "Test villager"
+  }
+}

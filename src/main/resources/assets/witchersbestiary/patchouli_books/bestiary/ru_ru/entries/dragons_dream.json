@@ -1,0 +1,27 @@
+{
+  "name": "Сон дракона",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:dragons_dream",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/dragons_dream.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Облако держится восемь секунд. Игни мгновенно воспламеняет его и поджигает цели на три секунды. Радиус учитывает навыки Мантикоры бросившего бомбу."
+    },
+    {
+      "type": "witchersbestiary:weapon_balance",
+      "id": "dragons_dream",
+      "profile": "DRAGONS_DREAM",
+      "bomb": true
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/dragons_dream"
+    }
+  ]
+}

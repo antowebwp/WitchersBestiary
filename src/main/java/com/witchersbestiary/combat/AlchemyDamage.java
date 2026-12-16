@@ -11,7 +11,7 @@ public final class AlchemyDamage {
     public static final float HUNTER_MULTIPLIER=1.25f;
     private AlchemyDamage() { }
     private static float elixirs(LivingEntity victim, DamageSource source, float amount) {
-        if(com.witchersbestiary.signs.SignManager.signDamage(source)||source.isOf(com.witchersbestiary.enchantment.SwordEnchantments.PULSE)||source.isOf(com.witchersbestiary.equipment.OgroidHammerItem.SLAM))return amount;
+        if(com.witchersbestiary.signs.SignManager.signDamage(source)||source.isOf(com.witchersbestiary.equipment.armory.SchoolWeaponEffects.SECONDARY)||source.isOf(com.witchersbestiary.enchantment.SwordEnchantments.PULSE)||source.isOf(com.witchersbestiary.equipment.OgroidHammerItem.SLAM))return amount;
         if (victim.getWorld().isClient||!(victim instanceof CategorizedMonster monster)||!(source.getAttacker() instanceof PlayerEntity player))return amount;
         MonsterCategory target=monster.getMonsterCategory();
         float multiplier=1f;
@@ -27,6 +27,17 @@ public final class AlchemyDamage {
         return withOil(victim,source,amount,com.witchersbestiary.alchemy.InventoryOils.prepare(victim,source));
     }
     public static float withOil(LivingEntity victim,DamageSource source,float amount,com.witchersbestiary.alchemy.InventoryOils.Use oil){
-        return elixirs(victim,source,amount)*(oil==null?1:1+com.witchersbestiary.alchemy.InventoryOils.BONUS);
+        return withOil(victim,source,amount,oil,0);
+    }
+    public static float withOil(LivingEntity victim,DamageSource source,float amount,
+            com.witchersbestiary.alchemy.InventoryOils.Use oil,float signatureOilBonus) {
+        float mutagens = !victim.getWorld().isClient && source.getAttacker() instanceof PlayerEntity player
+                && source.isOf(net.minecraft.entity.damage.DamageTypes.PLAYER_ATTACK)
+                ? com.witchersbestiary.alchemy.MutagenItem.multiplier(player,
+                        victim instanceof CategorizedMonster monster ? monster.getMonsterCategory() : null) : 1;
+        float oilBonus=oil==null?0:com.witchersbestiary.alchemy.InventoryOils.BONUS;
+        if(oil!=null && source.getAttacker() instanceof net.minecraft.server.network.ServerPlayerEntity player)
+            oilBonus+=com.witchersbestiary.equipment.armory.SchoolMastery.oilBonus(player)+signatureOilBonus;
+        return elixirs(victim,source,amount)*mutagens*(1+oilBonus);
     }
 }

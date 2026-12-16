@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "PBP",
+    " D "
+  ],
+  "key": {
+    "M": {
+      "item": "witchersbestiary:gravebound_steel_fragment"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "witchersbestiary:bear_enhanced_template",
+    "count": 4
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "witchersbestiary:mirta",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_mirta",
+  "name": "Мирта",
+  "line": "Собирай зверобой там, где утром ложится первый свет. За старым мостом его больше, чем у дороги.",
+  "appearance": {
+    "body": "female",
+    "face": "female_01",
+    "hair": "braid_black",
+    "outfit": "peasant",
+    "accessories": [
+      "satchel"
+    ]
+  },
+  "greetings": {
+    "first": {
+      "text": "Тише. Здесь хорошо дышится.",
+      "emotion": "greet"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "forest_mystery:caretaker",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_forest_mystery",
+  "name": {
+    "key": "quest.forest_mystery.caretaker",
+    "fallback": "Forest caretaker"
+  },
+  "quest": "forest_mystery:forest_mystery",
+  "appearance": {
+    "body": "male",
+    "face": "male_01",
+    "hair": "hood",
+    "outfit": "guard",
+    "accessories": []
+  }
+}

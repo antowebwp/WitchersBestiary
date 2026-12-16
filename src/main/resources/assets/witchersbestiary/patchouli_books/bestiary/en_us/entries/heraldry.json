@@ -1,0 +1,95 @@
+{
+  "name": "Heraldry",
+  "category": "witchersbestiary:hunter_guide",
+  "icon": "witchersbestiary:nilfgaard_banner_pattern",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Place a banner, dye and reusable pattern in a loom. Add up to six layers. Craft the banner with a plain shield. The following pages include trophy recipes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Creative and commands only until quests grant them: Nilfgaard, Redania, Temeria, Kaedwen, Aedirn, Cintra, Skellige, Kovir and Poviss, School of the Manticore, Rock Troll, Higher Vampire, Five Signs, Witcher Keep, Goat of Discord"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_banner_pattern",
+      "title": "School of the Wolf"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:cat_banner_pattern",
+      "title": "School of the Cat"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:bear_banner_pattern",
+      "title": "School of the Bear"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:griffin_banner_pattern",
+      "title": "School of the Griffin"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:viper_banner_pattern",
+      "title": "School of the Viper"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:werewolf_banner_pattern",
+      "title": "Werewolf"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:katakan_banner_pattern",
+      "title": "Katakan"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:noonwraith_banner_pattern",
+      "title": "Noonwraith"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:drowner_banner_pattern",
+      "title": "Drowner"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:ghoul_banner_pattern",
+      "title": "Ghoul"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:nekker_banner_pattern",
+      "title": "Nekker"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:foglet_banner_pattern",
+      "title": "Foglet"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:leshen_banner_pattern",
+      "title": "Leshen"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:crossed_swords_banner_pattern",
+      "title": "Crossed Swords"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:monster_skull_banner_pattern",
+      "title": "Monster Skull"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:alchemy_banner_pattern",
+      "title": "Alchemy"
+    }
+  ]
+}

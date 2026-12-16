@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 1,
+  "id": "witchersbestiary:blood_at_old_mill",
+  "type": "PERSONAL",
+  "title": {
+    "key": "quest.witchersbestiary.mill.title",
+    "fallback": "Кровь у старой мельницы"
+  },
+  "description": {
+    "key": "quest.witchersbestiary.mill.offer_intro",
+    "fallback": "Мирослав обещал вернуться засветло. Ни его, ни телеги. Уделишь мне минуту, ведьмак?"
+  },
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_mill_borislav"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "witchersbestiary:old_mill_scene"
+  },
+  "repeatable": true,
+  "start": "offer",
+  "nodes": [
+    {
+      "id": "offer",
+      "checkpoint": true,
+      "line": {
+        "key": "quest.witchersbestiary.mill.offer.line",
+        "fallback": "Эдмунд клянётся, что видел Мирослава у старой мельницы. Странно только, что глаз не поднимает, когда я про это спрашиваю."
+      },
+      "choices": [
+        {
+          "id": "accept",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.accept",
+            "fallback": "Я разыщу Мирослава."
+          },
+          "next": "ask_edmund"
+        },
+        {
+          "id": "reject",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.reject",
+            "fallback": "Сейчас не возьмусь."
+          },
+          "ending": {
+            "id": "declined",
+            "text": {
+              "key": "quest.witchersbestiary.mill.ending.declined",
+              "fallback": "Вы отказались от поручения старосты."
+            },
+            "crowns": 0,
+            "failed": true
+          }
+        }
+      ],
+      "speaker": "witchersbestiary:mill_borislav",
+      "hud": {
+        "key": "quest.witchersbestiary.mill.offer.hud",
+        "fallback": "Ответить Бориславу"
+      }
+    },
+    {
+      "id": "ask_edmund",
+      "checkpoint": true,
+      "line": {
+        "key": "quest.witchersbestiary.mill.ask_edmund.line",
+        "fallback": "На мельнице разбойники. Если скажут, будто я с ними водился, врут. Лучше вовсе не давай им заговорить."
+      },
+      "objectives": [
+        {
+          "type": "talk_to_npc",
+          "label": {
+            "key": "quest.witchersbestiary.mill.goal.mill_edmund",
+            "fallback": "Поговорить с Эдмундом"
+          },
+          "target": "witchersbestiary:mill_edmund",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "investigate",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.investigate",
+            "fallback": "Посмотрю, что мне скажет дорога."
+          },
+          "next": "tracks"
+        },
+        {
+          "id": "rush",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.rush",
+            "fallback": "Пойду прямо к мельнице."
+          },
+          "next": "battle"
+        }
+      ],
+      "speaker": "witchersbestiary:mill_edmund",
+      "hint": {
+        "key": "quest.witchersbestiary.mill.ask_edmund.hint",
+        "fallback": "Эдмунд ждёт под навесом к востоку от колокола."
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.mill.ask_edmund.hud",
+        "fallback": "Выслушать Эдмунда"
+      }
+    },
+    {
+      "id": "tracks",
+      "checkpoint": true,
+      "line": {
+        "key": "quest.witchersbestiary.mill.tracks.line",
+        "fallback": "Ты по той самой дороге пришёл? Значит, про погреб Эдмунд тебе не сказал."
+      },
+      "objectives": [
+        {
+          "type": "read_document",
+          "label": {
+            "key": "quest.witchersbestiary.mill.goal.mill_note",
+            "fallback": "Прочитать записку возчика"
+          },
+          "target": "witchersbestiary:mill_note",
+          "site": {
+            "dimension": "minecraft:overworld",
+            "x": 110,
+            "y": -60,
+            "z": 100,
+            "block": "minecraft:chiseled_bookshelf"
+          },
+          "count": 1,
+          "document": {
+            "title": "Обрывок из дорожной книги",
+            "text": "Эдмунд привёл пленника на мельницу сам. Сказал: «Только дочь не троньте». Торговца держат за нижней дверью, там, где шумит вода."
+          }
+        },
+        {
+          "type": "investigate_clue",
+          "label": {
+            "key": "quest.witchersbestiary.mill.goal.mill_blood",
+            "fallback": "Изучить кровавый след"
+          },
+          "target": "witchersbestiary:mill_blood",
+          "site": {
+            "dimension": "minecraft:overworld",
+            "x": 114,
+            "y": -61,
+            "z": 101,
+            "block": "minecraft:coarse_dirt"
+          },
+          "count": 1,
+          "order": 1,
+          "legacyBlock": "minecraft:redstone_block",
+          "visual": "BLOOD",
+          "feedback": {
+            "key": "quest.witchersbestiary.mill.feedback.blood",
+            "fallback": "Кровь ещё свежая. Значит, он был здесь недавно."
+          }
+        },
+        {
+          "type": "investigate_clue",
+          "label": {
+            "key": "quest.witchersbestiary.mill.goal.mill_cellar",
+            "fallback": "Изучить следы у погреба"
+          },
+          "target": "witchersbestiary:mill_cellar",
+          "site": {
+            "dimension": "minecraft:overworld",
+            "x": 119,
+            "y": -61,
+            "z": 103,
+            "block": "minecraft:gravel"
+          },
+          "count": 1,
+          "order": 2,
+          "legacyBlock": "minecraft:cracked_stone_bricks",
+          "visual": "DRAG_MARKS",
+          "feedback": {
+            "key": "quest.witchersbestiary.mill.feedback.drag_marks",
+            "fallback": "Две глубокие борозды. Кто-то тащил тяжёлый груз к погребу."
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "evidence",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.evidence",
+            "fallback": "Я видел след. Что у вас в погребе?"
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "knows_cellar",
+              "value": "yes"
+            }
+          ],
+          "next": "battle"
+        }
+      ],
+      "speaker": "witchersbestiary:mill_ratibor",
+      "hint": {
+        "key": "quest.witchersbestiary.mill.tracks.hint",
+        "fallback": "Обыщи дорогу от навеса к мельнице."
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.mill.tracks.hud",
+        "fallback": "Поговорить с Ратибором у мельницы"
+      }
+    },
+    {
+      "id": "battle",
+      "checkpoint": true,
+      "line": {
+        "key": "quest.witchersbestiary.mill.battle.line",
+        "fallback": "Мои деньги они взяли. Умирать за них не стоило. А тебе-то что от меня надо?"
+      },
+      "onEnter": [
+        {
+          "type": "spawn_enemy",
+          "tag": "mill_guard_1",
+          "entity": "minecraft:husk",
+          "site": {
+            "dimension": "minecraft:overworld",
+            "x": 126,
+            "y": -60,
+            "z": 103
+          }
+        },
+        {
+          "type": "spawn_enemy",
+          "tag": "mill_guard_2",
+          "entity": "minecraft:husk",
+          "site": {
+            "dimension": "minecraft:overworld",
+            "x": 128,
+            "y": -60,
+            "z": 103
+          }
+        }
+      ],
+      "objectives": [
+        {
+          "type": "kill",
+          "label": {
+            "key": "quest.witchersbestiary.mill.goal.mill_guard_1",
+            "fallback": "Одолеть первого стража мельницы"
+          },
+          "entity": "minecraft:husk",
+          "instanceBound": true,
+          "targetTag": "mill_guard_1",
+          "count": 1
+        },
+        {
+          "type": "kill",
+          "label": {
+            "key": "quest.witchersbestiary.mill.goal.mill_guard_2",
+            "fallback": "Одолеть второго стража мельницы"
+          },
+          "entity": "minecraft:husk",
+          "instanceBound": true,
+          "targetTag": "mill_guard_2",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "confront",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.confront",
+            "fallback": "Я пришёл за Мирославом."
+          },
+          "next": "ratibor"
+        }
+      ],
+      "speaker": "witchersbestiary:mill_ratibor",
+      "hint": {
+        "key": "quest.witchersbestiary.mill.battle.hint",
+        "fallback": "Стража во дворе мельницы."
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.mill.battle.hud",
+        "fallback": "Поговорить с Ратибором"
+      }
+    },
+    {
+      "id": "ratibor",
+      "checkpoint": true,
+      "line": {
+        "key": "quest.witchersbestiary.mill.ratibor.line",
+        "fallback": "Да, пригрозили его дочери. Мирослава Эдмунд привёл сам. Жив ли торговец — не знаю. Ключа от погреба у меня не было."
+      },
+      "objectives": [
+        {
+          "type": "talk_to_npc",
+          "label": {
+            "key": "quest.witchersbestiary.mill.goal.mill_ratibor",
+            "fallback": "Выслушать Ратибора"
+          },
+          "target": "witchersbestiary:mill_ratibor",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "press",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.press",
+            "fallback": "Я знаю, где держат Мирослава. Говори."
+          },
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "knows_cellar",
+              "value": "yes"
+            }
+          ],
+          "next": "rescue"
+        },
+        {
+          "id": "believe",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.believe",
+            "fallback": "Я передам старосте твои слова."
+          },
+          "next": "return_uncertain"
+        }
+      ],
+      "speaker": "witchersbestiary:mill_ratibor",
+      "hud": {
+        "key": "quest.witchersbestiary.mill.ratibor.hud",
+        "fallback": "Расспросить Ратибора"
+      }
+    },
+    {
+      "id": "rescue",
+      "checkpoint": true,
+      "speaker": "witchersbestiary:mill_ratibor",
+      "line": {
+        "key": "quest.witchersbestiary.mill.rescue.line",
+        "fallback": "Дверь под колесом, должно быть, открыта. Засов внутри заедает. Мирослав сам его не отодвинет."
+      },
+      "hint": {
+        "key": "quest.witchersbestiary.mill.rescue.hint",
+        "fallback": "Засов у фонаря внутри мельницы."
+      },
+      "objectives": [
+        {
+          "type": "interact_with_object",
+          "label": {
+            "key": "quest.witchersbestiary.mill.goal.mill_cellar_bolt",
+            "fallback": "Снять засов и освободить Мирослава"
+          },
+          "target": "witchersbestiary:mill_cellar_bolt",
+          "count": 1,
+          "site": {
+            "dimension": "minecraft:overworld",
+            "x": 141,
+            "y": -60,
+            "z": 101,
+            "block": "minecraft:chiseled_stone_bricks"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "rescue_confirm",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.rescue_confirm",
+            "fallback": "Мирослав свободен. Возвращаюсь к старосте."
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "trader_saved",
+              "value": "yes"
+            }
+          ],
+          "next": "return_evidence"
+        }
+      ],
+      "hud": {
+        "key": "quest.witchersbestiary.mill.rescue.hud",
+        "fallback": "Сказать Ратибору, что произошло"
+      }
+    },
+    {
+      "id": "return_evidence",
+      "checkpoint": true,
+      "line": {
+        "key": "quest.witchersbestiary.mill.return_evidence.line",
+        "fallback": "Мирослав вернулся. Слова из него не вытянешь. Скажи, ведьмак, что там случилось?"
+      },
+      "choices": [
+        {
+          "id": "expose",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.expose",
+            "fallback": "Расскажу всю правду. Эдмунд должен ответить."
+          },
+          "ending": {
+            "id": "truth_and_rescue",
+            "text": {
+              "key": "quest.witchersbestiary.mill.ending.truth_and_rescue",
+              "fallback": "Мирослав спасён. Эдмунду придётся отвечать перед деревней; судьба его дочери остаётся тревожной."
+            },
+            "crowns": 14,
+            "failed": false
+          }
+        },
+        {
+          "id": "protect",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.protect",
+            "fallback": "Мирослав спасён. Я скрою роль Эдмунда."
+          },
+          "ending": {
+            "id": "silence_and_rescue",
+            "text": {
+              "key": "quest.witchersbestiary.mill.ending.silence_and_rescue",
+              "fallback": "Мирослав жив. Эдмунд остаётся с дочерью, но правда о его сделке скрыта."
+            },
+            "crowns": 10,
+            "failed": false
+          }
+        }
+      ],
+      "speaker": "witchersbestiary:mill_borislav",
+      "hint": {
+        "key": "quest.witchersbestiary.mill.return_evidence.hint",
+        "fallback": "Иди на запад по дороге к деревне."
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.mill.return_evidence.hud",
+        "fallback": "Вернуться к Бориславу"
+      }
+    },
+    {
+      "id": "return_uncertain",
+      "checkpoint": true,
+      "line": {
+        "key": "quest.witchersbestiary.mill.return_uncertain.line",
+        "fallback": "Ты один. Мирослава, стало быть, так и нет. Что удалось узнать?"
+      },
+      "choices": [
+        {
+          "id": "accuse",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.accuse",
+            "fallback": "Расскажу Бориславу слова Ратибора."
+          },
+          "ending": {
+            "id": "accusation",
+            "text": {
+              "key": "quest.witchersbestiary.mill.ending.accusation",
+              "fallback": "Староста начинает разбирательство. Судьба Мирослава неизвестна."
+            },
+            "crowns": 8,
+            "failed": false
+          }
+        },
+        {
+          "id": "withhold",
+          "label": {
+            "key": "quest.witchersbestiary.mill.choice.withhold",
+            "fallback": "Не стану обвинять без доказательств."
+          },
+          "ending": {
+            "id": "uncertain",
+            "text": {
+              "key": "quest.witchersbestiary.mill.ending.uncertain",
+              "fallback": "Борислав получает лишь сведения о разбойниках. Мирослав так и не найден."
+            },
+            "crowns": 6,
+            "failed": false
+          }
+        }
+      ],
+      "speaker": "witchersbestiary:mill_borislav",
+      "hint": {
+        "key": "quest.witchersbestiary.mill.return_uncertain.hint",
+        "fallback": "Иди на запад по дороге к деревне."
+      },
+      "hud": {
+        "key": "quest.witchersbestiary.mill.return_uncertain.hud",
+        "fallback": "Доложить Бориславу"
+      }
+    }
+  ],
+  "revision": 2
+}

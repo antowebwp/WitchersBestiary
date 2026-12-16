@@ -3,6 +3,11 @@ package com.witchersbestiary.entity.monster;
 import com.witchersbestiary.combat.CategorizedMonster;
 import com.witchersbestiary.combat.CombatState;
 import com.witchersbestiary.combat.Stun;
+import com.witchersbestiary.combat.SpectralPresence;
+import com.witchersbestiary.signs.SignManager;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
+import net.minecraft.entity.data.DataTracker;
 import com.witchersbestiary.combat.MonsterCategory;
 import com.witchersbestiary.combat.CombatIllusions;
 import net.minecraft.block.Blocks;
@@ -32,7 +37,64 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 /** A hovering daylight specter. All authoritative abilities run on the server. */
 public class NoonwraithEntity extends HostileEntity implements GeoEntity, CategorizedMonster, com.witchersbestiary.combat.Stunnable {
     private static final net.minecraft.entity.data.TrackedData<Boolean> STUN_FLAG=net.minecraft.entity.data.DataTracker.registerData(NoonwraithEntity.class,net.minecraft.entity.data.TrackedDataHandlerRegistry.BOOLEAN);
-    @Override protected void initDataTracker(net.minecraft.entity.data.DataTracker.Builder builder){super.initDataTracker(builder);builder.add(STUN_FLAG,false);builder.add(PHASE,0);builder.add(PHASE_START,0L);}
+    private static final TrackedData<Boolean> NOONWRAITH_MATERIALIZED =
+            DataTracker.registerData(NoonwraithEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+    private static final TrackedData<Long> FORM_SINCE =
+            DataTracker.registerData(NoonwraithEntity.class, TrackedDataHandlerRegistry.LONG);
+    private static final int FORM_BLEND_TICKS = 8;
+    private static final float SPECTRAL_ALPHA = .64f;
+
+    @Override
+    protected void initDataTracker(DataTracker.Builder builder) {
+        super.initDataTracker(builder);
+        builder.add(STUN_FLAG, false);
+        builder.add(PHASE, 0);
+        builder.add(PHASE_START, 0L);
+        builder.add(NOONWRAITH_MATERIALIZED, false);
+        builder.add(FORM_SINCE, -1L);
+    }
+
+    private boolean usesNoonwraithPresence() {
+        return getType() == ModEntities.NOONWRAITH && !isIllusion();
+    }
+
+    protected boolean usesSpectralPresence() {
+        return usesNoonwraithPresence();
+    }
+
+    public void refreshSpectralPresence(ServerWorld world) {
+        if (getType() == ModEntities.NOONWRAITH) updateNoonwraithForm(world);
+    }
+
+    public SpectralPresence.Form noonwraithForm() {
+        return SpectralPresence.form(this, isAlive() && usesNoonwraithPresence());
+    }
+
+    public boolean isNoonwraithMaterialized() {
+        return dataTracker.get(NOONWRAITH_MATERIALIZED);
+    }
+
+    public float noonwraithSpectralAlpha(float partialTick) {
+        boolean materialized = isNoonwraithMaterialized();
+        long since = dataTracker.get(FORM_SINCE);
+        if (since < 0) return materialized ? 1f : SPECTRAL_ALPHA;
+        float progress = MathHelper.clamp((getWorld().getTime() - since + partialTick) / FORM_BLEND_TICKS, 0f, 1f);
+        return MathHelper.lerp(materialized ? progress : 1f - progress, SPECTRAL_ALPHA, 1f);
+    }
+
+    private void updateNoonwraithForm(ServerWorld world) {
+        var current = noonwraithForm();
+        boolean materialized = current == SpectralPresence.Form.MATERIALIZED;
+        if (materialized && isRetreating()) {
+            stopTriggeredAnim("action", null);
+            endPhase(false);
+        }
+        if (materialized == isNoonwraithMaterialized()) return;
+        dataTracker.set(NOONWRAITH_MATERIALIZED, materialized);
+        dataTracker.set(FORM_SINCE, isAlive() && !isIllusion() ? world.getTime() : -1L);
+        if (materialized && isAlive() && !isIllusion())
+            world.spawnParticles(ParticleTypes.ASH, getX(), getBodyY(.52), getZ(), 10, .29, .72, .29, .012);
+    }
     @Override public boolean trackedStun(){return dataTracker.get(STUN_FLAG);}
     @Override public void setTrackedStun(boolean value){dataTracker.set(STUN_FLAG,value);}
 
@@ -83,7 +145,7 @@ public class NoonwraithEntity extends HostileEntity implements GeoEntity, Catego
     private Vec3d detourTarget;
     private int flightRetry;
     /** Vanilla routes remain primary; a bounded lateral waypoint escapes a finished partial route. */
-    private void pursueFlight(LivingEntity target){
+    protected final void pursueFlight(LivingEntity target){
         if(age<flightRetry)return;
         if(flightDetour!=null&&!getNavigation().isIdle()&&detourTarget.squaredDistanceTo(target.getPos())<16)return;
         flightDetour=null;
@@ -98,7 +160,7 @@ public class NoonwraithEntity extends HostileEntity implements GeoEntity, Catego
             var route=getNavigation().findPathTo(at.x,at.y,at.z,0);
             if(route!=null&&route.reachesTarget()&&route.getLength()>2){flightDetour=block;detourTarget=target.getPos();getNavigation().startMovingAlong(route,1);return;}
         }
-        flightRetry=age+40;
+        flightRetry=age+10;
     }
     private void hover(){
         if(age%10!=0||!getNavigation().isIdle())return;
@@ -125,20 +187,38 @@ public class NoonwraithEntity extends HostileEntity implements GeoEntity, Catego
     protected boolean ambientSparkles(){return false;}
     protected boolean combatHopEnabled(){return true;}
     protected boolean combatPaused(){return false;}
+    protected void idleFlight(){getNavigation().stop();}
     protected int illusionLimit(){return 4;}
     protected float illusionDamage(){return 6;}
     protected double chaseSpeed(){return .35;}
     protected boolean doubleStrike(){return true;}
+    protected boolean legacyPhysicalResistance(){return true;}
+    protected String meleeClip(boolean followup){return "attack";}
+    protected int pursuitInterval(){return 10;}
     protected void suspendAttack(int ticks){attackWindup=followup=0;attackCooldown=Math.max(attackCooldown,ticks);getNavigation().stop();setVelocity(Vec3d.ZERO);}
     public int getHealingRetreats(){return healingRetreats;}
-    @Override public void onDeath(DamageSource source){if(getWorld() instanceof ServerWorld w)copies.clear(w);suppressPhaseLoot=isRetreating();if(suppressPhaseLoot)experiencePoints=0;endPhase(false);super.onDeath(source);}
+    @Override public void onDeath(DamageSource source) {
+        if (getWorld() instanceof ServerWorld world) {
+            copies.clear(world);
+            stopTriggeredAnim("action", null);
+        }
+        suppressPhaseLoot = isRetreating() && !usesNoonwraithPresence();
+        if (suppressPhaseLoot) experiencePoints = 0;
+        endPhase(false);
+        super.onDeath(source);
+    }
     @Override public CombatState getCombatState(){if(Stun.active(this))return CombatState.STUNNED;if(isRetreating())return CombatState.SPECIAL_ABILITY;if(attackWindup>0)return CombatState.ATTACK_WINDUP;if(attackCooldown>0)return CombatState.ATTACK_RECOVERY;return getTarget()==null?CombatState.IDLE:CombatState.CHASE;}
     @Override public void cancelCombatForStun(){attackWindup=followup=0;attackCooldown=8;if(isRetreating())endPhase(false);}
     @Override public void tick() {
         super.tick();
         if (!(getWorld() instanceof ServerWorld world)) return;
         setNoGravity(true);
-        if(normalizePhase){normalizePhase=false;endPhase(false);}
+        if(normalizePhase)endPhase(false);
+        refreshSpectralPresence(world);
+        if (getType() == ModEntities.NOONWRAITH) {
+            if (isAlive() && !isNoonwraithMaterialized() && age % 7 == 0)
+                world.spawnParticles(ParticleTypes.ASH, getX(), getBodyY(.46), getZ(), 2, .28, .63, .28, .009);
+        }
         if(phaseCooldown>0)phaseCooldown--;
         if (retreatCooldown>0)retreatCooldown--;
         if(isRetreating()){tickPhase();return;}
@@ -153,27 +233,36 @@ public class NoonwraithEntity extends HostileEntity implements GeoEntity, Catego
         if(combatPaused()){suspendAttack(8);return;}
         LivingEntity target = getTarget();
         if (target != null && target.isAlive()) {
+            if ((attackWindup > 0 || followup > 0) && !target.getUuid().equals(meleeTarget)) {
+                if (world.getEntity(meleeTarget) instanceof LivingEntity committed
+                        && committed.isAlive() && canTarget(committed)) {
+                    target = committed;
+                } else {
+                    stopTriggeredAnim("action",meleeClip(attackWindup==0));
+                    attackWindup = followup = 0;
+                    attackCooldown = Math.max(attackCooldown, 10);
+                }
+            }
             Vec3d delta = target.getPos().subtract(getPos());
             double distance = delta.horizontalLength();
-            if((attackWindup>0||followup>0)&&!target.getUuid().equals(meleeTarget)){attackWindup=followup=0;attackCooldown=Math.max(attackCooldown,10);}
-            if(distance>1.45||Math.abs(delta.y)>.9){
-                if(age%10==0)pursueFlight(target);
+            if(distance>1.45||Math.abs(delta.y)>.9||!canSee(target)){
+                if(age%pursuitInterval()==0)pursueFlight(target);
             }else getNavigation().stop();
             boolean committed=attackWindup>0&&attackWindup<=3||followup>0&&followup<=3;
             if(committed){com.witchersbestiary.entity.ai.CombatMotion.holdFacing(this,meleeFacing);getNavigation().stop();setVelocity(Vec3d.ZERO);}
             else if(distance<2.5&&Math.abs(delta.y)<2)meleeFacing=com.witchersbestiary.entity.ai.CombatMotion.face(this,target.getPos(),18);
             else {meleeFacing=Vec3d.fromPolar(0,getYaw());getLookControl().lookAt(target,18,18);}
             if (canSee(target) && distance < 1.9 && Math.abs(delta.y) < 2 && attackCooldown == 0 && attackWindup==0 && followup==0) {
-                attackCooldown = com.witchersbestiary.config.ModConfig.attackTicks(doubleStrike()?30:16); attackWindup=7;meleeTarget=target.getUuid();triggerAnim("action","attack");
+                attackCooldown = (doubleStrike()?27:14); attackWindup=7;meleeTarget=target.getUuid();triggerAnim("action",meleeClip(false));
             }
-            if(followup>0){if(--followup==6)triggerAnim("action","attack");if(followup==0&&meleeContact(target))super.tryAttack(target);}
+            if(followup>0){if(--followup==6)triggerAnim("action",meleeClip(true));if(followup==0&&meleeContact(target))super.tryAttack(target);}
             if(attackWindup>0 && --attackWindup==0){if(meleeContact(target))super.tryAttack(target);if(doubleStrike())followup=11;}
             if (!illusion && followup==0 && attackWindup==0 && distance < 7) scream();
             if (!illusion && followup==0 && !combatPaused() && attackWindup==0 && distance < 12) summonIllusions();
             if(!illusion&&combatHopEnabled()&&--hopCooldown<=0){hopCooldown=100+random.nextInt(61);tryGhostDodge();}
-        }else{attackWindup=followup=0;getNavigation().stop();}
+        }else{attackWindup=followup=0;idleFlight();}
         if(target==null||!target.isAlive()||target.squaredDistanceTo(this)<2.2)hover();
-        if (!illusion && ambientSparkles() && age % 8 == 0) world.spawnParticles(ParticleTypes.END_ROD, getX(), getY() + .4, getZ(), 1, .3, .2, .3, .005);
+        if (!usesNoonwraithPresence() && !illusion && ambientSparkles() && age % 8 == 0) world.spawnParticles(ParticleTypes.END_ROD, getX(), getY() + .4, getZ(), 1, .3, .2, .3, .005);
     }
 
     public boolean scream() {
@@ -210,12 +299,15 @@ public class NoonwraithEntity extends HostileEntity implements GeoEntity, Catego
     public boolean tryGhostDodge(){return beginPhase(false);}
     /** One bounded destination search at start; movement itself never loads chunks. */
     protected boolean beginPhase(boolean healing){
-        if(!(getWorld() instanceof ServerWorld)||illusion||!isAlive()||Stun.active(this)||isRetreating()||phaseCooldown>0||getTarget()==null||!getTarget().isAlive()||squaredDistanceTo(getTarget())>256)return false;
+        if(!(getWorld() instanceof ServerWorld)||illusion||!isAlive()||com.witchersbestiary.alchemy.MoonDust.active(this)||Stun.active(this)||isRetreating()||phaseCooldown>0||getTarget()==null||!getTarget().isAlive()||squaredDistanceTo(getTarget())>256)return false;
+        if (usesSpectralPresence() && SpectralPresence.suppressed(this)) return false;
         if(!safeDestination(getPos()))return false;
         Vec3d destination=behindTarget();
         if(destination==null)return false;
         retreatAnchor=getPos();phaseDestination=destination;priorAiDisabled=isAiDisabled();priorInvulnerable=isInvulnerable();phaseHeal=healing;
-        setAiDisabled(true);setInvulnerable(true);suspendAttack(8);phase(Phase.DISSOLVING,12);
+        setAiDisabled(true);
+        if (!usesNoonwraithPresence()) setInvulnerable(true);
+        suspendAttack(8);phase(Phase.DISSOLVING,12);
         phaseCooldown=healingRetreatEnabled()?180+random.nextInt(61):280+random.nextInt(121);
         triggerAnim("action","vanish");playSound(SoundEvents.ENTITY_PHANTOM_AMBIENT,.8f,.6f);phaseMist(12);return true;
     }
@@ -241,7 +333,7 @@ public class NoonwraithEntity extends HostileEntity implements GeoEntity, Catego
         setVelocity(Vec3d.ZERO);
         if(!isAlive()||Stun.active(this)||getTarget()==null||!getTarget().isAlive()||getTarget().getWorld()!=getWorld()){endPhase(false);return;}
         switch(getPhase()){
-            case DISSOLVING->{if(phaseTicks%3==0)phaseMist(3);if(--phaseTicks<=0){setInvisible(true);noClip=true;phase(Phase.ETHEREAL,healingRetreatEnabled()?48:36);}}
+            case DISSOLVING->{if(phaseTicks%3==0)phaseMist(3);if(--phaseTicks<=0){setInvisible(!usesNoonwraithPresence());noClip=true;phase(Phase.ETHEREAL,healingRetreatEnabled()?48:36);}}
             case ETHEREAL->{
                 Vec3d delta=phaseDestination.subtract(getPos());Vec3d next=getPos().add(delta.length()>.4?delta.normalize().multiply(.4):delta);
                 if(phaseSpace(next))setPosition(next);else phaseTicks=1;
@@ -257,8 +349,9 @@ public class NoonwraithEntity extends HostileEntity implements GeoEntity, Catego
             default->endPhase(false);
         }
     }
-    private void endPhase(boolean completed){
+    protected final void endPhase(boolean completed){
         if(!isRetreating()&&!normalizePhase)return;
+        normalizePhase=false;
         boolean recoverable=true;
         if(!getWorld().isClient&&!safeDestination(getPos())){
             Vec3d safe=retreatAnchor!=null&&safeDestination(retreatAnchor)?retreatAnchor:null;
@@ -278,7 +371,8 @@ public class NoonwraithEntity extends HostileEntity implements GeoEntity, Catego
     @Override public void remove(Entity.RemovalReason reason){if(isRetreating())endPhase(false);super.remove(reason);}
 
     public int summonIllusions() {
-        if (!(getWorld() instanceof ServerWorld world) || com.witchersbestiary.combat.Stun.active(this) || isRetreating() || illusion || illusionCooldown > 0) return 0;
+        if (com.witchersbestiary.alchemy.ArsenalBombs.magicSuppressed(this)) return 0;
+        if (!(getWorld() instanceof ServerWorld world) || com.witchersbestiary.combat.Stun.active(this) || com.witchersbestiary.alchemy.MoonDust.active(this) || isRetreating() || illusion || illusionCooldown > 0) return 0;
         illusionCooldown = com.witchersbestiary.config.ModConfig.abilityTicks(180);
         int count = 0;
         int slots=Math.min(copies.available(world),illusionLimit());
@@ -301,15 +395,16 @@ public class NoonwraithEntity extends HostileEntity implements GeoEntity, Catego
 
     @Override public boolean damage(DamageSource source, float amount) {
         if (source.isIn(DamageTypeTags.IS_FALL)) return false;
-        if(isRetreating() && !source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY))return false;
+        boolean sharedPresence = usesNoonwraithPresence();
+        if (sharedPresence && !getWorld().isClient && SpectralPresence.blocks(noonwraithForm(), source)) return false;
+        if (!sharedPresence && isRetreating() && !source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         float before=getHealth();
         boolean physical = source.getAttacker() instanceof LivingEntity&&!com.witchersbestiary.signs.SignManager.signDamage(source);
-        var weapon = source.getWeaponStack();
         boolean oiled = com.witchersbestiary.alchemy.InventoryOils.prepare(this,source)!=null;
 
-        boolean hit = super.damage(source, physical && !oiled && !com.witchersbestiary.signs.SignManager.yrdenExposed(this) ? amount * .55f : amount);
+        boolean hit = super.damage(source, !sharedPresence && legacyPhysicalResistance() && physical && !oiled && !SpectralPresence.suppressed(this) ? amount * .55f : amount);
         if (hit && isAlive()) {
-            if(attackWindup==0)triggerAnim("action", "hurt");
+            if(attackWindup==0 && followup==0 && attackCooldown==0 && !isRetreating() && !combatPaused() && !Stun.active(this))triggerAnim("action", "hurt");
             if(!getWorld().isClient && !illusion && !Stun.active(this) && healingRetreatEnabled() && healingRetreats<3 && retreatCooldown==0 && source.getAttacker() instanceof PlayerEntity && getHealth()<before){
                 if(getTarget()==null&&source.getAttacker() instanceof LivingEntity attacker)setTarget(attacker);
                 if(++successfulPlayerHits>=retreatThreshold)beginRetreat();
@@ -361,9 +456,10 @@ public class NoonwraithEntity extends HostileEntity implements GeoEntity, Catego
     @Override public MonsterCategory getMonsterCategory() { return MonsterCategory.SPECTER; }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar registrar) {
-        registrar.add(new AnimationController<>(this, "movement", 5, state -> state.setAndContinue(
-                RawAnimation.begin().thenLoop("animation.noonwraith." + (!isAlive() ? "death" :
-                        getVelocity().horizontalLengthSquared() > .002 ? "float_move" : "idle")))));
+        registrar.add(new AnimationController<>(this, "movement", 3, state -> state.setAndContinue(
+                !isAlive() ? RawAnimation.begin().thenPlayAndHold("animation.noonwraith.death") :
+                        RawAnimation.begin().thenLoop("animation.noonwraith." +
+                                (getVelocity().horizontalLengthSquared() > .002 ? "float_move" : "idle")))));
         AnimationController<NoonwraithEntity> action = new AnimationController<>(this, "action", 0, state -> PlayState.STOP);
         for (String animation : new String[]{"attack", "scream", "summon_illusions", "hurt", "vanish", "appear"})
             action.triggerableAnim(animation, RawAnimation.begin().thenPlay("animation.noonwraith." + animation));

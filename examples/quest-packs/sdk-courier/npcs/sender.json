@@ -1,0 +1,10 @@
+{
+  "id": "sdk_courier:sender",
+  "quest": "sdk_courier:quest",
+  "entity": "minecraft:villager",
+  "tag": "starter",
+  "name": {
+    "key": "quest.sdk_courier.sender",
+    "fallback": "Sender"
+  }
+}

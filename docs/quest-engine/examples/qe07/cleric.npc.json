@@ -1,0 +1,14 @@
+{
+  "id": "qe07:cleric",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_qe07_cleric",
+  "name": "Agata",
+  "line": "Safe travels.",
+  "appearance": {
+    "body": "female",
+    "face": "female_05",
+    "hair": "braid_ash_01",
+    "outfit": "cleric_01",
+    "headwear": "coif_linen_01"
+  }
+}

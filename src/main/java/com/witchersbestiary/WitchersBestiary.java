@@ -20,6 +20,7 @@ public final class WitchersBestiary implements ModInitializer {
         com.witchersbestiary.config.ModConfig.initialize();
         ModEntities.initialize();
         com.witchersbestiary.world.graveyard.GraveyardStructure.initialize();
+        com.witchersbestiary.world.graveyard.VampireTomb.initialize();
         com.witchersbestiary.world.graveyard.GraveyardHaunting.initialize();
         com.witchersbestiary.combat.ProgressiveDifficulty.initialize();
         ModBlocks.initialize();
@@ -32,13 +33,19 @@ public final class WitchersBestiary implements ModInitializer {
         com.witchersbestiary.artifact.ModArtifacts.initialize();
         com.witchersbestiary.workshop.ModWorkshop.initialize();
         ModItems.initialize();
+        com.witchersbestiary.notes.NotePackets.initialize();
+        com.witchersbestiary.equipment.armory.SchoolArmor.initialize();
         com.witchersbestiary.signs.SignLessonItem.initialize();
         com.witchersbestiary.signs.SignManager.initialize();
-        com.witchersbestiary.sorcery.Sorcery.initialize();
+        com.witchersbestiary.alchemy.BombVfx.initialize();
+        com.witchersbestiary.equipment.armory.LegendaryAbilities.initialize();
         com.witchersbestiary.economy.Currency.initialize();
         com.witchersbestiary.merchant.ArcaneMerchants.initialize();
+        com.witchersbestiary.nekker.NekkerHandler.initialize();
         com.witchersbestiary.fist.FistFights.initialize();
+        com.witchersbestiary.unicorn.Unicorns.initialize();
         com.witchersbestiary.contracts.Contracts.initialize();
+        com.witchersbestiary.quest.QuestServer.initialize();
         com.witchersbestiary.contracts.hunt.HuntTerrain.initialize();
         com.witchersbestiary.contracts.tracking.Investigations.initialize();
         com.witchersbestiary.board.NoticeBoards.initialize();

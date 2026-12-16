@@ -1,0 +1,21 @@
+{
+  "name": "Двимеритовая пыль",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:dimeritium_dust",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/dimeritium_dust.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Измельчённый двимерит для подавления чар. У травника шесть порций по 12 крон. Пыль также можно получить из слитка."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/dimeritium_dust"
+    }
+  ]
+}

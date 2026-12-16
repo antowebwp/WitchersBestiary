@@ -1,8 +1,22 @@
 {
   "replace": false,
   "values": [
+    "witchersbestiary:iris",
     "witchersbestiary:steel_hunter_sword",
     "witchersbestiary:silver_witcher_sword",
-    "witchersbestiary:grave_blade"
+    "witchersbestiary:grave_blade",
+    "witchersbestiary:blood_legacy",
+    "witchersbestiary:wolf_steel_sword",
+    "witchersbestiary:wolf_silver_sword",
+    "witchersbestiary:cat_steel_sword",
+    "witchersbestiary:cat_silver_sword",
+    "witchersbestiary:bear_steel_sword",
+    "witchersbestiary:bear_silver_sword",
+    "witchersbestiary:griffin_steel_sword",
+    "witchersbestiary:griffin_silver_sword",
+    "witchersbestiary:viper_steel_sword",
+    "witchersbestiary:viper_silver_sword",
+    "witchersbestiary:manticore_steel_sword",
+    "witchersbestiary:manticore_silver_sword"
   ]
 }

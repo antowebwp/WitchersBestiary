@@ -1,0 +1,51 @@
+{
+  "name": "Wolf School",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:wolf_silver_sword",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Resonance$()$(br)Cast a Sign to prime the blade for 5s. Your next confirmed strike burns (Igni), pushes (Aard), restores up to 2.5 points of an active shield (Quen), slows (Yrden), or weakens (Axii). The runes show the stored Sign."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Next sword hit within 4s of casting gains 25% against monsters."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Mastercrafted armor, 4 pieces$()$(br)After a Sign, the next sword hit on a Bestiary monster within 4s gains 35% instead of 25%.$(br)Related skill — Follow-through."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_steel_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_silver_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_helmet"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_leggings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_boots"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_enhanced_template"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:wolf_mastercrafted_template"
+    }
+  ]
+}

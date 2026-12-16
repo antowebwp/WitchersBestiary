@@ -30,9 +30,9 @@ public final class DuelNetworkServer implements ModInitializer {
    case 3->{if(!ack(1))return;duel=DuelSessions.get(a);check(duel!=null&&duel.stage==DuelSessions.Stage.CONFIRMING,"B receives consent GUI");command(1,"duelClick","button","decline");phase=4;}
    case 4->{if(!ack(1)||DuelSessions.get(a)!=null)return;check(duel.result==DuelSessions.Result.DECLINED,"B declines without battle");results.put("real_gui_decline",true);near(players);use(0);phase=20;}
    case 20->{if(!ack(0))return;check(DuelSessions.get(a)!=null&&DuelSessions.get(a).stage==DuelSessions.Stage.WAITING,"Repeat challenge starts after cleanup");use(1);phase=21;}
-   case 21->{if(!ack(1))return;duel=DuelSessions.get(a);check(duel!=null&&duel.stage==DuelSessions.Stage.CONFIRMING&&!duel.acceptedA&&!duel.acceptedB,"Fresh session requires two fresh consents");command(1,"duelClick","button","accept");phase=22;}
-   case 22->{if(!ack(1))return;check(duel.stage==DuelSessions.Stage.CONFIRMING&&duel.acceptedB&&!duel.acceptedA,"B cannot confirm for A");command(0,"duelClick","button","accept");phase=23;}
-   case 23->{if(!ack(0))return;check(duel.acceptedA&&duel.acceptedB&&(duel.stage==DuelSessions.Stage.COUNTDOWN||duel.stage==DuelSessions.Stage.ACTIVE),"Two consents trigger one server countdown");if(duel.stage!=DuelSessions.Stage.ACTIVE)return;
+   case 21->{if(!ack(1))return;duel=DuelSessions.get(a);check(duel!=null&&duel.stage==DuelSessions.Stage.CONFIRMING&&!duel.acceptedA()&&!duel.acceptedB(),"Fresh session requires two fresh consents");command(1,"duelClick","button","accept");phase=22;}
+   case 22->{if(!ack(1))return;check(duel.stage==DuelSessions.Stage.CONFIRMING&&duel.acceptedB()&&!duel.acceptedA(),"B cannot confirm for A");command(0,"duelClick","button","accept");phase=23;}
+   case 23->{if(!ack(0))return;check(duel.acceptedA()&&duel.acceptedB()&&(duel.stage==DuelSessions.Stage.COUNTDOWN||duel.stage==DuelSessions.Stage.ACTIVE),"Two consents trigger one server countdown");if(duel.stage!=DuelSessions.Stage.ACTIVE)return;
     if(round==1){command(0,"duelFight");command(1,"duelFight");}
     else if(round==2){command(0,"wait");command(1,"duelSurrender");}
     else if(round==3){command(0,"duelBoundary","x",0,"z",0);command(1,"wait");}

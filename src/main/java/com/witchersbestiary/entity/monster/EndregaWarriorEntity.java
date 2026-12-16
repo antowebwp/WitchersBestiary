@@ -66,7 +66,7 @@ public final class EndregaWarriorEntity extends HostileEntity implements Categor
   if(windowContact||!CombatMotion.contact(this,t,direction,reach,.45))return false;
   windowContact=true;return strike(t,damage,reach,poison);
  }
- private void finish(){action=Action.NONE;dataTracker.set(GUARD,false);stopTriggeredAnim("action",null);cooldown=com.witchersbestiary.config.ModConfig.attackTicks(isEnraged()?8:14);}
+ private void finish(){boolean ordinary=action==Action.BITE||action==Action.SLASH||action==Action.COMBO;action=Action.NONE;dataTracker.set(GUARD,false);stopTriggeredAnim("action",null);cooldown=ordinary?0:com.witchersbestiary.config.ModConfig.attackTicks(isEnraged()?8:14);}
  private void safeStep(Vec3d step){CombatMotion.safeStep(this,step,true); }
  @Override public void tick(){
   super.tick();if(getWorld().isClient||!isAlive())return;
@@ -102,10 +102,10 @@ public final class EndregaWarriorEntity extends HostileEntity implements Categor
   if(d<2.9&&dodgeCooldown==0&&cooldown>0&&random.nextInt(12)==0&&beginAction(Action.DODGE))return;
   if(d<=2.55&&cooldown==0&&canSee(t)){int roll=random.nextInt(isEnraged()?4:6);if(beginAction(roll<2?Action.COMBO:roll==2?Action.BITE:Action.SLASH))return;}
   if(age%5==0){
-   if(d>4.5)getNavigation().startMovingTo(t,isEnraged()?1.24:1.05);
+   if(d>4.5||!canSee(t))getNavigation().startMovingTo(t,isEnraged()?1.24:1.05);
    // Navigation accepts a waypoint within roughly half this wide mob's body.
    // Aim inside contact distance when ready, rather than orbiting outside reach.
-   else {Vec3d radial=getPos().subtract(t.getPos()).multiply(1,0,1).normalize();double radius=cooldown==0?.4:2.4;Vec3d tangent=new Vec3d(-radial.z,0,radial.x).multiply(orbit*(cooldown==0?.45:isEnraged()?1.8:1.3));Vec3d goal=t.getPos().add(radial.multiply(radius)).add(tangent);getNavigation().startMovingTo(goal.x,goal.y,goal.z,isEnraged()?1.2:.9);}
+   else {Vec3d radial=getPos().subtract(t.getPos()).multiply(1,0,1).normalize();double radius=cooldown==0?.4:2.4;Vec3d tangent=new Vec3d(-radial.z,0,radial.x).multiply(orbit*(cooldown==0?.45:isEnraged()?1.8:1.3));Vec3d goal=t.getPos().add(radial.multiply(radius)).add(tangent);if(!getNavigation().startMovingTo(goal.x,goal.y,goal.z,isEnraged()?1.2:.9))getNavigation().startMovingTo(t,1.05);}
   }
  }
  @Override public boolean damage(DamageSource source,float amount){

@@ -1,0 +1,16 @@
+{
+  "id": "example:anchor_keeper",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_anchor_keeper",
+  "name": "Keeper",
+  "quest": "example:anchored_practice",
+  "appearance": {
+    "body": "female",
+    "face": "female_02",
+    "hair": "loose_brown",
+    "outfit": "traveler",
+    "accessories": [
+      "scarf"
+    ]
+  }
+}

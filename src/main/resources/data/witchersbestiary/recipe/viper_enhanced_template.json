@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "PBP",
+    " D "
+  ],
+  "key": {
+    "M": {
+      "item": "witchersbestiary:venom_gland"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "witchersbestiary:viper_enhanced_template",
+    "count": 4
+  }
+}

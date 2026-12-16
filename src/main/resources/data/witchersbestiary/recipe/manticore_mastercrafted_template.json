@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "PBP",
+    " D "
+  ],
+  "key": {
+    "M": {
+      "item": "witchersbestiary:fiend_eye"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "B": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "witchersbestiary:manticore_mastercrafted_template",
+    "count": 4
+  }
+}

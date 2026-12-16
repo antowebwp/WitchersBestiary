@@ -18,7 +18,7 @@
     {
       "type": "patchouli:text",
       "title": "Behavior",
-      "text": "Claws, a warned directional root strike and up to four wolves. Roots immobilize for 30 ticks, while attacks remain available. Below 40 percent health its attacks accelerate."
+      "text": "Claws, a telegraphed root strike on one target and up to four wolves summoned around the Leshen. Roots immobilize for 30 ticks, while attacks remain available. Below 40 percent health its attacks accelerate."
     },
     {
       "type": "patchouli:text",
@@ -33,12 +33,17 @@
     {
       "type": "patchouli:text",
       "title": "Hunter’s advice",
-      "text": "Move during the root wind-up. Watch the wolves and coat your weapon before battle."
+      "text": "Break line of sight or move out of range during the root wind-up. Watch the wolves and coat your weapon before battle."
     },
     {
       "type": "patchouli:text",
       "title": "Hunting lures",
       "text": "$(l:hunting_lures)Hunting lures$(/l) can call this creature. Read the placement, waiting and cooldown rules before setting an offering."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Contract clues",
+      "text": "In wooded territory, inspect twisted roots and marks left by wolves."
     }
   ]
 }

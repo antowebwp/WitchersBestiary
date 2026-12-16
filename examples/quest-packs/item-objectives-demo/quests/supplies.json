@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "qe11_demo:supplies",
+  "type": "PERSONAL",
+  "title": {
+    "key": "quest.qe11_demo.supplies.title",
+    "fallback": "Item test: supplies"
+  },
+  "description": {
+    "key": "quest.qe11_demo.supplies.description",
+    "fallback": "A technical Quest Pack example."
+  },
+  "npc": {
+    "entity": "minecraft:villager",
+    "tag": "supplies"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "qe11_demo:supplies"
+  },
+  "repeatable": false,
+  "start": "collect",
+  "dialogueLoops": true,
+  "village": {
+    "roles": [
+      {
+        "npc": "qe11_demo:supplies_tester"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "collect",
+      "line": {
+        "key": "quest.qe11_demo.supplies.collect",
+        "fallback": "Collect the items shown below."
+      },
+      "hud": {
+        "key": "quest.qe11_demo.supplies.goal",
+        "fallback": "Bring the test materials"
+      },
+      "items": [
+        {
+          "item": "minecraft:poppy",
+          "count": 2
+        },
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 1
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "key": "quest.qe11_demo.supplies.none",
+            "fallback": "Come back with supplies"
+          },
+          "itemStatus": "NONE",
+          "next": "collect",
+          "close": true
+        },
+        {
+          "label": {
+            "key": "quest.qe11_demo.supplies.partial",
+            "fallback": "Come back with the rest"
+          },
+          "itemStatus": "PARTIAL",
+          "next": "collect",
+          "close": true
+        },
+        {
+          "label": {
+            "key": "quest.qe11_demo.supplies.continue",
+            "fallback": "Review the full set"
+          },
+          "itemStatus": "COMPLETE",
+          "next": "confirm"
+        }
+      ],
+      "speaker": "qe11_demo:supplies_tester"
+    },
+    {
+      "id": "confirm",
+      "line": {
+        "key": "quest.qe11_demo.supplies.confirm",
+        "fallback": "Confirm to hand over the complete set."
+      },
+      "hud": {
+        "key": "quest.qe11_demo.supplies.handover",
+        "fallback": "Hand in the test materials"
+      },
+      "items": [
+        {
+          "item": "minecraft:poppy",
+          "count": 2
+        },
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 1
+        },
+        {
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "key": "quest.qe11_demo.supplies.yes",
+            "fallback": "Hand over the full set"
+          },
+          "transferItems": true,
+          "presentation": {
+            "type": "important_choice"
+          },
+          "ending": {
+            "id": "done",
+            "text": {
+              "key": "quest.qe11_demo.supplies.done",
+              "fallback": "Test completed."
+            },
+            "summary": {
+              "key": "quest.qe11_demo.supplies.summary",
+              "fallback": "Completed the item objective test."
+            },
+            "crowns": 30,
+            "failed": false,
+            "rewards": [
+              {
+                "type": "item",
+                "item": "minecraft:torch",
+                "count": 2
+              }
+            ]
+          }
+        },
+        {
+          "label": {
+            "key": "quest.qe11_demo.supplies.back",
+            "fallback": "Back"
+          },
+          "next": "collect",
+          "presentation": {
+            "type": "back"
+          }
+        }
+      ],
+      "speaker": "qe11_demo:supplies_tester"
+    }
+  ]
+}

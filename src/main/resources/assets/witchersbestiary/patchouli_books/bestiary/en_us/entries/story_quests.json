@@ -1,0 +1,84 @@
+{
+  "name": "Story quests",
+  "category": "witchersbestiary:hunter_guide",
+  "icon": "witchersbestiary:witcher_crown",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Admins can assign a story to a villager. Sneak and right-click the assigned villager to talk. Choose an answer in the dialogue window. Esc closes the conversation. Check your objectives and endings with /wbquest status. Normal right-click remains available for trade."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "For The Missing Hunter, defeat a zombie and return to the villager. Your answer determines the ending and payment in crowns. Another player can start after you finish or abandon the quest. Quest rewards arrive automatically. Crowns go into a wallet. Overflow appears nearby and can only be picked up by its recipient."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "An operator can place an original story character with /wbnpc spawn witchersbestiary:edmund or /wbnpc spawn witchersbestiary:mirta. Sneak and right-click to talk. Clothes and faces are chosen by the character's JSON profile and saved in the world."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The Witcher Senses HUD shows a story quest’s current task. Use /wbquest track with the quest ID to select it. Enable your senses and interact with the glowing trace to investigate. At a safe checkpoint, use /wbquest pause or /wbquest resume with the quest ID."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "In the test quest Blood at the Old Mill, start with Borislav and find Edmund. Right-click to read the note and use Witcher Senses to examine tracks. Evidence can change the ending. You can start again after the finale. An operator installs the scene in a separate flat world."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "An operator can bind authored quests to existing buildings with Quest Locations. Relative clue, document and guard positions follow the anchor. If an encounter cannot continue after a restart, report the quest ID and the encounter states from /wbquest status to the operator."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Create a group with /wbparty create, then invite someone with /wbparty invite <name>. They can accept with /wbparty accept <leader>. The leader accepts a shared quest. Any member can complete objectives and vote at story decisions. The leader resolves tied votes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "If too few members are online, the quest pauses with its progress intact. Once enough members return, the leader can use /wbquest resume <quest>. Use /wbparty quest join at an enabled checkpoint. Each eligible participant receives their own reward. Quest rewards arrive automatically. Crowns go into a wallet. Overflow appears nearby and can only be picked up by its recipient."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A Bell for the Dead is a shared story for two to four players. An operator binds the ruined chapel in an ordinary world. Accept the task from Radomir, hear both villagers, then use Witcher Senses to trace what happened. Each participant can vote on the chapel’s fate."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ask the Village guide for The Roadside Trail. Stay near the guide while the route is prepared. The HUD shows the general direction. Use Witcher Senses in the camp, read the note in the chapel, defeat its guard and return. The buildings remain for later visits."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Worlds can offer independent story packs. An operator installs the datapack and places the quest giver. Some routes need an operator-approved building site. Some quest givers prepare a route as you approach. If the route is being scouted, wait nearby and speak to the giver again. Follow the Witcher Senses HUD once you accept."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Some story givers offer several topics. Talk again to see the same available stories while your offer lasts. One-time stories are recorded after completion. A story marked for replay may return after its waiting period. The leader chooses a shared story that every registered companion can start."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "At Velimir’s house, listen to his request, follow the marked traces with Witcher Senses, and read letters with right-click. The bedroom requires his permission. The story records your choice and pays the ending reward once. Each player investigates separately. Press F7 to read the current goal even with the HUD hidden."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "In worlds with the Last Candle pack, explore the Overworld to discover Velimir’s cottage. An operator can enable discovery in old terrain with /wbsite retrogen enable. For manual placement, choose the site and use /wbsite preview with the site ID and force. Review planned edits before confirming. Sneak and right-click to talk. The supplies barrels are shared. Quest clues and your ending are recorded separately."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Witcher Senses outlines available clues. Aim at one to see its name and action. Right-click to open the bedroom after Velimir gives you the key. At the end, sneak and right-click the wick on the windowsill. F7 shows the goal with the HUD hidden."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A gray response means you have already seen the reply. You can choose it again. In newly placed cottages, explore Velimir’s workshop and attic at your own pace. The finds are optional and the containers are shared."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A gold ! marks a villager offering you a quest. A gold ? points to a villager ready to advance your current story."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cooperative quests",
+      "text": "At a cooperative quest giver, open a waiting session. You can close the conversation and return later. Invite a partner or allow them to join through the same NPC. When both confirm readiness, the quest begins. The journal saves group progress and personal clues. Rejoin to resume together and collect your own reward."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Explore newly generated Overworld terrain to find automatic Quest Sites. With The Seventh Name installed, talk to Prokhor outside the mausoleum and speak to Yarina as the story progresses. The mausoleum serves the whole world. Each player’s investigation and reward are tracked separately."
+    }
+  ]
+}

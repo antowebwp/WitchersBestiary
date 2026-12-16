@@ -1,0 +1,13 @@
+{
+  "quest.sdk_courier.title": "Курьерский шаблон",
+  "quest.sdk_courier.intro": "Технический шаблон для авторинга.",
+  "quest.sdk_courier.sender": "Отправитель",
+  "quest.sdk_courier.recipient": "Получатель",
+  "quest.sdk_courier.dispatch": "Отнесите бумагу получателю.",
+  "quest.sdk_courier.take": "Взять бумагу",
+  "quest.sdk_courier.deliver": "Подтвердите передачу бумаги.",
+  "quest.sdk_courier.hud": "Отнесите бумагу получателю",
+  "quest.sdk_courier.transfer": "Передать бумагу",
+  "quest.sdk_courier.done": "Доставка записана.",
+  "quest.sdk_courier.summary": "Бумага доставлена"
+}

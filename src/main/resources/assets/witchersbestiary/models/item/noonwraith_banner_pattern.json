@@ -1,0 +1,7 @@
+{
+  "parent": "witchersbestiary:item/heraldry_scroll",
+  "textures": {
+    "paper": "witchersbestiary:item/noonwraith_banner_pattern",
+    "particle": "witchersbestiary:item/noonwraith_banner_pattern"
+  }
+}

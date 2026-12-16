@@ -1,0 +1,10 @@
+{
+  "id": "sdk_cooperative:template",
+  "name": "Cooperative patrol template",
+  "version": "1.0.0",
+  "requires": {
+    "minecraft": "1.21.1",
+    "witchersbestiary": "0.23.0"
+  },
+  "clientPack": "sdk_cooperative:translations"
+}

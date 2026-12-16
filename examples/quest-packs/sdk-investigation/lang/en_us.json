@@ -1,0 +1,13 @@
+{
+  "quest.sdk_investigation.title": "Evidence template",
+  "quest.sdk_investigation.intro": "Technical authoring template.",
+  "quest.sdk_investigation.witness": "Witness",
+  "quest.sdk_investigation.trace_site": "Trace site",
+  "quest.sdk_investigation.note_site": "Note site",
+  "quest.sdk_investigation.line": "Examine the trace and read the note before reporting.",
+  "quest.sdk_investigation.trace": "Examine the trace",
+  "quest.sdk_investigation.note": "Read the note",
+  "quest.sdk_investigation.report": "Report the evidence",
+  "quest.sdk_investigation.reported": "Report filed.",
+  "quest.sdk_investigation.summary": "Evidence reported"
+}

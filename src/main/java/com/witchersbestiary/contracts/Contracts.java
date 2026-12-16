@@ -22,7 +22,7 @@ public final class Contracts {
     private Contracts() {}
     public static ContractInstance assign(ServerPlayerEntity player, Identifier definitionId) {return assign(player,definitionId,null);}
     public static ContractInstance assign(ServerPlayerEntity player, Identifier definitionId, Long offerSeed) {return assign(player,definitionId,offerSeed,false);}
-    /** Player-facing boards only commit a hunt after both clues and its lair are validated. */
+    /** Board assignment preserves the hunt while its route is being placed. */
     public static ContractInstance assignPrepared(ServerPlayerEntity player, Identifier definitionId, Long offerSeed) {return assign(player,definitionId,offerSeed,true);}
     public static ContractInstance assignPrepared(ServerPlayerEntity player, Identifier id, Long seed, net.minecraft.util.math.BlockPos board) {return assign(player,id,seed,true,board);}
     private static ContractInstance assign(ServerPlayerEntity player, Identifier id, Long seed, boolean route) {return assign(player,id,seed,route,player.getBlockPos());}
@@ -32,21 +32,29 @@ public final class Contracts {
         if (definition == null) throw new IllegalArgumentException("Missing/invalid contract definition: " + definitionId);
         if (player.experienceLevel < definition.minimumLevel() || (!definition.dimension().isEmpty()
                 && !player.getServerWorld().getRegistryKey().getValue().toString().equals(definition.dimension())))
-            throw new IllegalStateException("Player does not meet contract eligibility");
+            throw new IllegalStateException("requirements");
         var store = ContractState.get(player.getServer()); store.writable();
         for (var existing : store.ownedBy(player.getUuid())) if (existing.expire(System.currentTimeMillis())) store.markDirty();
         if (store.ownedBy(player.getUuid()).stream().filter(c -> c.status() == ContractInstance.Status.ACCEPTED || c.status() == ContractInstance.Status.COMPLETED).count() >= 16)
-            throw new IllegalStateException("At most 16 active/unclaimed contracts per player");
+            throw new IllegalStateException("contract_limit");
+        boolean replay = com.witchersbestiary.contracts.hunt.VampireHunt.validate(player, definitionId, store) != null;
+        if (replay) definition = com.witchersbestiary.contracts.hunt.VampireHunt.repeat(definition);
         var instanceId=UUID.randomUUID();
-        var profile=com.witchersbestiary.contracts.procedural.ProceduralHunts.isDefinition(definitionId)?com.witchersbestiary.contracts.procedural.ProceduralProfile.generate(offerSeed==null?instanceId.getMostSignificantBits()^instanceId.getLeastSignificantBits():offerSeed,com.witchersbestiary.contracts.procedural.ContractSpecies.species(definition.target().getPath())):null;
+        var profile=com.witchersbestiary.contracts.procedural.ProceduralHunts.isDefinition(definitionId)?com.witchersbestiary.contracts.procedural.ProceduralHunts.profile(definition,offerSeed==null?instanceId.getMostSignificantBits()^instanceId.getLeastSignificantBits():offerSeed):null;
         if(profile!=null)definition=com.witchersbestiary.contracts.procedural.ProceduralHunts.snapshot(definition,profile);
         definition=com.witchersbestiary.economy.CrownRewards.fresh(definition);
         var c = new ContractInstance(instanceId, player.getUuid(), definition, System.currentTimeMillis());c.procedural=profile;
         c.transition(ContractInstance.Status.ACCEPTED);
-        if(requireRoute&&com.witchersbestiary.contracts.hunt.SwampLord.named(c)&&!com.witchersbestiary.contracts.hunt.SwampLord.prepareAcceptance(player,c,board)){
-            throw new IllegalStateException("No safe loaded hunt area within 350 blocks with two clues; contract not accepted");
+        if (requireRoute && !replay && (com.witchersbestiary.contracts.hunt.SwampLord.named(c)
+                || com.witchersbestiary.contracts.hunt.VampireHunt.ID.equals(definitionId))) {
+            c.hunt = new com.witchersbestiary.contracts.hunt.SwampHunt(
+                    player.getServerWorld().getRegistryKey().getValue().toString(), board);
         }
-        store.add(c); com.witchersbestiary.contracts.hunt.SwampLord.accepted(player,c); return c;
+        store.add(c); if (!replay) {
+            com.witchersbestiary.contracts.hunt.VampireHunt.issue(player,c);
+            if (requireRoute && com.witchersbestiary.contracts.hunt.VampireHunt.ID.equals(definitionId))
+                com.witchersbestiary.contracts.hunt.VampireHunt.place(player,c);
+        } com.witchersbestiary.contracts.hunt.SwampLord.accepted(player,c); return c;
     }
     /** DamageSource resolves projectile owners; no fallback to last attacker for environmental deaths. */
     public static ServerPlayerEntity killer(LivingEntity victim, DamageSource damage) {
@@ -54,6 +62,7 @@ public final class Contracts {
                 && player.getServer() == world.getServer() ? player : null;
     }
     public static void onDeath(LivingEntity victim, DamageSource source) {
+        if (victim instanceof com.witchersbestiary.entity.monster.WraithEntity wraith && wraith.isSummoned()) return;
         if(com.witchersbestiary.contracts.hunt.SwampLord.death(victim)){com.witchersbestiary.contracts.tracking.Investigations.afterDeath(victim);return;}
         var player = killer(victim, source);
         if (player == null || victim.isAlive()) return;
@@ -61,7 +70,7 @@ public final class Contracts {
         var type = Registries.ENTITY_TYPE.getId(victim.getType());
         for (var c : store.ownedBy(player.getUuid())) {
             if (c.expire(now)) store.markDirty();
-            if (!com.witchersbestiary.contracts.hunt.SwampLord.named(c) && DEFINITIONS.find(c.definition().id()) != null && c.credit(victim.getUuid(), player.getUuid(), type, now)) store.markDirty();
+            if (!com.witchersbestiary.contracts.hunt.VampireHunt.ID.equals(c.definition().id()) && !com.witchersbestiary.contracts.hunt.SwampLord.named(c) && DEFINITIONS.find(c.definition().id()) != null && c.credit(victim.getUuid(), player.getUuid(), type, now)) store.markDirty();
         }
     }
     /** Destruction without a credited death is a failed hunt, never completion or permission to duplicate a target. */
@@ -79,7 +88,7 @@ public final class Contracts {
     public static void claim(ServerPlayerEntity player, UUID instance) {
         var store = ContractState.get(player.getServer()); var c = store.find(instance);
         if (c == null || DEFINITIONS.find(c.definition().id()) == null) throw new IllegalStateException("Contract or its definition is unavailable");
-        ContractRewards.claim(store, c, player);if(instance.equals(store.tracked(player.getUuid())))store.track(player.getUuid(),null);com.witchersbestiary.contracts.tracking.Investigations.refresh(player);
+        ContractRewards.claim(store, c, player);com.witchersbestiary.signs.SchoolSkills.contract(player,c.definition().id().toString());com.witchersbestiary.signs.SignManager.awardContract(player);if(instance.equals(store.tracked(player.getUuid())))store.track(player.getUuid(),null);com.witchersbestiary.contracts.tracking.Investigations.refresh(player);
     }
     public static void cancel(ServerPlayerEntity player, UUID instance) {
         var store = ContractState.get(player.getServer()); store.writable(); var c = store.find(instance);
@@ -121,6 +130,22 @@ public final class Contracts {
                     if (instance.expire(System.currentTimeMillis())) store.markDirty();
                     c.getSource().sendFeedback(() -> Text.literal(instance.id() + " " + instance.definition().id() + " " + instance.status() + " " + instance.progress() + "/" + instance.definition().required() + (DEFINITIONS.find(instance.definition().id()) == null ? " [definition unavailable]" : "")), false);
                 } return 1; })))
+            .then(literal("legacy-vampire-paid").requires(source -> source.hasPermissionLevel(4))
+                .then(argument("instance", net.minecraft.command.argument.UuidArgumentType.uuid())
+                    .executes(context -> command(context.getSource(), () -> {
+                        var store = ContractState.get(context.getSource().getServer());
+                        var hunt = store.find(net.minecraft.command.argument.UuidArgumentType.getUuid(context, "instance"));
+                        if (hunt == null || !com.witchersbestiary.contracts.hunt.VampireHunt.ID.equals(hunt.definition().id()))
+                            throw new IllegalStateException("Vampire contract not found");
+                        context.getSource().sendFeedback(() -> Text.literal("Owner " + hunt.owner() + ", " + hunt.status()
+                                + ", sealing generation " + hunt.replayGeneration + ". If external evidence confirms payout, append confirm."), false);
+                    }))
+                    .then(literal("confirm").executes(context -> command(context.getSource(), () -> {
+                        var store = ContractState.get(context.getSource().getServer());
+                        var hunt = store.find(net.minecraft.command.argument.UuidArgumentType.getUuid(context, "instance"));
+                        com.witchersbestiary.contracts.hunt.VampireHunt.confirmLegacyPayment(store, hunt);
+                        context.getSource().sendFeedback(() -> Text.translatable("contract.witchersbestiary.legacy_vampire_paid"), true);
+                    })))))
             .then(literal("claim").then(argument("instance", StringArgumentType.word()).executes(c -> { var player = c.getSource().getPlayerOrThrow(); return command(c.getSource(), () -> claim(player, UUID.fromString(StringArgumentType.getString(c,"instance")))); })))
             .then(literal("cancel").then(argument("instance", StringArgumentType.word()).executes(c -> { var player = c.getSource().getPlayerOrThrow(); return command(c.getSource(), () -> cancel(player, UUID.fromString(StringArgumentType.getString(c,"instance")))); })))
         ));

@@ -12,7 +12,7 @@
     {
       "type": "patchouli:text",
       "title": "Volcanic hybrid",
-      "text": "A rare solitary reptile beside open Nether lava lakes. 100 HP, fire immunity, heavy bite and rear tail attack. Hybrid oil helps; dodge sideways after its windup."
+      "text": "A rare, long-bodied solitary reptile beside open Nether lava lakes. 100 HP, fire immunity, heavy bite and rear tail attack. Hybrid oil helps; dodge sideways after its windup. A wild basilisk may rear up and roar before attacking. This warning deals no damage."
     },
     {
       "type": "patchouli:text",
@@ -37,7 +37,7 @@
     {
       "type": "patchouli:text",
       "title": "Loot",
-      "text": "Combine scales and slime for magma cream; a volcanic gland, coal and gunpowder yield fire charges. Also drops hybrid essence and a rare head trophy."
+      "text": "Scales and slime make magma cream. A volcanic gland, coal and gunpowder make fire charges. A credited kill of a wild basilisk has a 15% chance to yield its head. Display the head on a solid floor or wall."
     },
     {
       "type": "patchouli:crafting",

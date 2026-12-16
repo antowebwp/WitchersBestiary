@@ -1,0 +1,27 @@
+{
+  "name": "Samum",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:samum",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/samum.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A brief white-gold flash marks the impact. Enemies caught in it suffer Slowness for four seconds and Blindness for three."
+    },
+    {
+      "type": "witchersbestiary:weapon_balance",
+      "id": "samum",
+      "profile": "SAMUM",
+      "bomb": true
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/samum"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "witchersbestiary:bell_mirena",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_bell_mirena",
+  "name": {
+    "key": "quest.witchersbestiary.bell.npc.mirena",
+    "fallback": "Mirena"
+  },
+  "line": {
+    "key": "quest.witchersbestiary.bell.greeting.mirena",
+    "fallback": "Few people walk here after sundown."
+  },
+  "quest": "witchersbestiary:bell_for_the_dead",
+  "appearance": {
+    "body": "female",
+    "face": "female_02",
+    "hair": "braid_black",
+    "outfit": "peasant",
+    "accessories": []
+  }
+}

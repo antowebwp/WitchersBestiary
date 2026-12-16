@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "witchersbestiary:foglet_claw"
+    }
+  ],
+  "result": {
+    "id": "witchersbestiary:foglet_banner_pattern",
+    "count": 1
+  }
+}

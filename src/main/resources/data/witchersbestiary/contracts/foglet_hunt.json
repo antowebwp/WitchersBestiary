@@ -8,12 +8,7 @@
   "reward": {
     "experience": 90,
     "emeralds": 6,
-    "items": [
-      {
-        "item": "witchersbestiary:foglet_essence",
-        "count": 1
-      }
-    ]
+    "items": []
   },
   "eligibility": {
     "minimum_level": 0

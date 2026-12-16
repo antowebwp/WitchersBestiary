@@ -1,0 +1,44 @@
+{
+  "id": "witchersbestiary:edmund",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_edmund",
+  "name": "Эдмунд",
+  "quest": "witchersbestiary:missing_hunter",
+  "showUnavailable": true,
+  "appearance": {
+    "body": "male",
+    "face": "male_02",
+    "hair": "short_gray",
+    "outfit": "traveler",
+    "accessories": [
+      "satchel",
+      "scarf"
+    ]
+  },
+  "greetings": {
+    "first": {
+      "text": "А, ведьмак. Сюда, поговорим.",
+      "emotion": "greet"
+    },
+    "repeat": {
+      "text": "Снова здесь? Слушаю."
+    },
+    "active": {
+      "text": "Есть вести с тропы?",
+      "emotion": "think"
+    },
+    "finished": {
+      "text": "Спасибо, что вернулся."
+    },
+    "reactions": [
+      {
+        "flag": "advice",
+        "value": "continue",
+        "line": {
+          "text": "Ладно. Соберу людей и вернусь на тропу.",
+          "emotion": "surprise"
+        }
+      }
+    ]
+  }
+}

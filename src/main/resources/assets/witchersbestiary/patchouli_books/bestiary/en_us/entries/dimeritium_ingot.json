@@ -1,0 +1,21 @@
+{
+  "name": "Dimeritium Ingot",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:dimeritium_ingot",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/dimeritium_ingot.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Muted silver-green metal that dampens magic. Herbalists sell two ingots at 45 crowns each. One ingot yields three piles of dust."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/dimeritium_dust"
+    }
+  ]
+}

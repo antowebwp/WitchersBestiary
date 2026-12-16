@@ -1,0 +1,2730 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "id": "price_of_silence:price_of_silence",
+  "type": "PERSONAL",
+  "title": {
+    "key": "quest.price_of_silence.title",
+    "fallback": "Цена молчания"
+  },
+  "description": {
+    "key": "quest.price_of_silence.description",
+    "fallback": "Пропавший пастух и следы на дальнем выпасе."
+  },
+  "npc": {
+    "entity": "minecraft:villager",
+    "tag": "radomir"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "witchersbestiary:village_encounter"
+  },
+  "repeatable": false,
+  "start": "act02_talk",
+  "dialogueLoops": true,
+  "prologue": {
+    "start": "start_pending",
+    "pages": [
+      {
+        "id": "start_pending",
+        "line": {
+          "key": "quest.price_of_silence.d_rad_01.line",
+          "fallback": "Ты охотник на чудовищ? Хорошо. Яромир, пастух наш, вчера не вернулся. А сегодня овцу у самого плетня нашли распоротой"
+        },
+        "replies": [
+          {
+            "id": "d_rad_01_1",
+            "label": {
+              "key": "quest.price_of_silence.d_rad_01.reply.1",
+              "fallback": "Где его видели в последний раз?"
+            },
+            "next": "d_rad_02",
+            "presentation": {
+              "type": "main"
+            }
+          },
+          {
+            "id": "d_rad_01_2",
+            "label": {
+              "key": "quest.price_of_silence.d_rad_01.reply.2",
+              "fallback": "Кто решил, что это чудовище?"
+            },
+            "next": "d_rad_03",
+            "presentation": {
+              "type": "optional"
+            }
+          },
+          {
+            "id": "d_rad_01_3",
+            "label": {
+              "key": "quest.price_of_silence.d_rad_01.reply.3",
+              "fallback": "Почему не ищут своими силами?"
+            },
+            "next": "d_rad_04",
+            "presentation": {
+              "type": "optional"
+            }
+          },
+          {
+            "id": "d_rad_01_4",
+            "label": {
+              "key": "quest.price_of_silence.d_rad_01.reply.4",
+              "fallback": "Сначала осмотрюсь"
+            },
+            "next": "decline",
+            "presentation": {
+              "type": "exit"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d_rad_02",
+        "line": {
+          "key": "quest.price_of_silence.d_rad_02.line",
+          "fallback": "У дальнего выпаса, ближе к лесу. Бран там следы видел. Говорит — волколак. Он тебе покажет"
+        },
+        "replies": [
+          {
+            "id": "d_rad_02_1",
+            "label": {
+              "key": "quest.price_of_silence.d_rad_02.reply.1",
+              "fallback": "Поговорю с Браном и роднёй пастуха"
+            },
+            "next": "d_rad_accept",
+            "presentation": {
+              "type": "main"
+            }
+          },
+          {
+            "id": "d_rad_02_2",
+            "label": {
+              "key": "quest.price_of_silence.d_rad_02.reply.2",
+              "fallback": "Ты сам видел волколака?"
+            },
+            "next": "d_rad_05",
+            "presentation": {
+              "type": "optional"
+            }
+          },
+          {
+            "id": "d_rad_02_3",
+            "label": {
+              "key": "quest.price_of_silence.d_rad_02.reply.3",
+              "fallback": "Есть ещё вопросы"
+            },
+            "next": "start_pending",
+            "presentation": {
+              "type": "back"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d_rad_03",
+        "line": {
+          "key": "quest.price_of_silence.d_rad_03.line",
+          "fallback": "Бран охотник. Другого человека, который знает звериные тропы, у нас нет"
+        },
+        "replies": [
+          {
+            "id": "d_rad_03_1",
+            "label": {
+              "key": "quest.price_of_silence.d_rad_03.reply.1",
+              "fallback": "Понятно"
+            },
+            "next": "start_pending",
+            "presentation": {
+              "type": "back"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d_rad_04",
+        "line": {
+          "key": "quest.price_of_silence.d_rad_04.line",
+          "fallback": "Ищут. Да кто пойдёт к лесу, когда скот у самых домов рвут? Мёртвые нам зимой не помогут"
+        },
+        "replies": [
+          {
+            "id": "d_rad_04_1",
+            "label": {
+              "key": "quest.price_of_silence.d_rad_04.reply.1",
+              "fallback": "Ясно"
+            },
+            "next": "start_pending",
+            "presentation": {
+              "type": "back"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d_rad_05",
+        "line": {
+          "key": "quest.price_of_silence.d_rad_05.line",
+          "fallback": "Не видел. Я за столом сижу, не по ночным лесам бегаю. На то и нанял тебя, чтоб ты посмотрел"
+        },
+        "replies": [
+          {
+            "id": "d_rad_05_1",
+            "label": {
+              "key": "quest.price_of_silence.d_rad_05.reply.1",
+              "fallback": "Вернёмся к делу"
+            },
+            "next": "d_rad_02",
+            "presentation": {
+              "type": "back"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d_rad_accept",
+        "line": {
+          "key": "quest.price_of_silence.d_rad_accept.line",
+          "fallback": "Дарена — сестра Яромира — у колодца. Бран у выхода из деревни. И лучше поспеши. Ночью в лесу хуже"
+        },
+        "replies": [
+          {
+            "id": "d_rad_accept_1",
+            "label": {
+              "key": "quest.price_of_silence.d_rad_accept.reply.1",
+              "fallback": "Начну с них"
+            },
+            "next": "accept",
+            "presentation": {
+              "type": "main"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "village": {
+    "roles": [
+      {
+        "npc": "price_of_silence:npc_radomir"
+      },
+      {
+        "npc": "price_of_silence:npc_bran"
+      },
+      {
+        "npc": "price_of_silence:npc_darena"
+      }
+    ],
+    "points": [
+      {
+        "id": "p_pasture",
+        "x": 28,
+        "z": 2,
+        "name": {
+          "key": "quest.price_of_silence.point.p_pasture",
+          "fallback": "Дальний выпас"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_pasture_cord",
+        "x": 33,
+        "z": 6,
+        "name": {
+          "key": "quest.price_of_silence.point.p_pasture_cord",
+          "fallback": "Дальний выпас"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_pasture_wolf",
+        "x": 24,
+        "z": -5,
+        "name": {
+          "key": "quest.price_of_silence.point.p_pasture_wolf",
+          "fallback": "Дальний выпас"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_path_to_hollow",
+        "x": 42,
+        "z": 4,
+        "name": {
+          "key": "quest.price_of_silence.point.p_path_to_hollow",
+          "fallback": "Лесная тропа"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_hollow",
+        "x": 62,
+        "z": 8,
+        "name": {
+          "key": "quest.price_of_silence.point.p_hollow",
+          "fallback": "Лесная ложбина"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_hollow_drag",
+        "x": 48,
+        "z": 10,
+        "name": {
+          "key": "quest.price_of_silence.point.p_hollow_drag",
+          "fallback": "Лесная ложбина"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_hollow_whistle",
+        "x": 64,
+        "z": 4,
+        "name": {
+          "key": "quest.price_of_silence.point.p_hollow_whistle",
+          "fallback": "Лесная ложбина"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_hollow_boot",
+        "x": 66,
+        "z": 10,
+        "name": {
+          "key": "quest.price_of_silence.point.p_hollow_boot",
+          "fallback": "Лесная ложбина"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_grove_edge",
+        "x": 69,
+        "z": -5,
+        "name": {
+          "key": "quest.price_of_silence.point.p_grove_edge",
+          "fallback": "Старая межа"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_grove_marker_3",
+        "x": 75,
+        "z": -12,
+        "name": {
+          "key": "quest.price_of_silence.point.p_grove_marker_3",
+          "fallback": "Старая межа"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_grove_marker_2",
+        "x": 70,
+        "z": -17,
+        "name": {
+          "key": "quest.price_of_silence.point.p_grove_marker_2",
+          "fallback": "Старая межа"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_grove_timber",
+        "x": 76,
+        "z": -20,
+        "name": {
+          "key": "quest.price_of_silence.point.p_grove_timber",
+          "fallback": "Старая межа"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_grove_withdraw",
+        "x": 63,
+        "z": -13,
+        "name": {
+          "key": "quest.price_of_silence.point.p_grove_withdraw",
+          "fallback": "Старая межа"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_grove_arena",
+        "x": 86,
+        "z": -21,
+        "name": {
+          "key": "quest.price_of_silence.point.p_grove_arena",
+          "fallback": "Древняя роща"
+        },
+        "combat": true
+      },
+      {
+        "id": "p_closure_edge",
+        "x": 24,
+        "z": 14,
+        "name": {
+          "key": "quest.price_of_silence.point.p_closure_edge",
+          "fallback": "Край просеки"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_herd_guide",
+        "x": 28,
+        "z": 18,
+        "name": {
+          "key": "quest.price_of_silence.point.p_herd_guide",
+          "fallback": "Безопасный выпас"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_store_tag",
+        "x": 22,
+        "z": -7,
+        "name": {
+          "key": "quest.price_of_silence.point.p_store_tag",
+          "fallback": "Дорога к складу"
+        },
+        "combat": false
+      },
+      {
+        "id": "p_hollow_arena",
+        "x": 53,
+        "z": 14,
+        "name": {
+          "key": "quest.price_of_silence.point.p_hollow_arena",
+          "fallback": "Лесная ложбина"
+        },
+        "combat": true
+      },
+      {
+        "id": "p_hollow_arena_2",
+        "x": 58,
+        "z": 19,
+        "name": {
+          "key": "quest.price_of_silence.point.p_hollow_arena_2",
+          "fallback": "Лесная ложбина"
+        },
+        "combat": true
+      },
+      {
+        "id": "p_hollow_arena_3",
+        "x": 63,
+        "z": 16,
+        "name": {
+          "key": "quest.price_of_silence.point.p_hollow_arena_3",
+          "fallback": "Лесная ложбина"
+        },
+        "combat": true
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "act02_talk",
+      "line": {
+        "key": "quest.price_of_silence.act02_talk.line",
+        "fallback": "Бран у выхода из деревни. Дарена у колодца."
+      },
+      "choices": [
+        {
+          "id": "interviews_complete",
+          "label": {
+            "key": "quest.price_of_silence.reply.interviews_complete",
+            "fallback": "Продолжить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "act03_track",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "talk_bran",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "talk_darena",
+              "value": "true"
+            }
+          ],
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      },
+      "dialogueEntries": [
+        {
+          "npc": "price_of_silence:npc_bran",
+          "next": "d_bran_01"
+        },
+        {
+          "npc": "price_of_silence:npc_darena",
+          "next": "d_dar_01"
+        }
+      ]
+    },
+    {
+      "id": "d_bran_01",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_01.line",
+        "fallback": "Если от старосты, так зря время не теряй. На овцах волчьи метки, но овцу волк рвёт, а человека уволакивает волколак"
+      },
+      "choices": [
+        {
+          "id": "d_bran_01_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_01_1",
+            "fallback": "Ты видел волколака?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_bran_02"
+        },
+        {
+          "id": "d_bran_01_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_01_2",
+            "fallback": "Когда видел пастуха?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_bran_03"
+        },
+        {
+          "id": "d_bran_01_3",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_01_3",
+            "fallback": "Покажи место следов"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_bran_04"
+        },
+        {
+          "id": "d_bran_01_4",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_01_4",
+            "fallback": "Позже поговорим"
+          },
+          "presentation": {
+            "type": "exit"
+          },
+          "next": "act02_talk",
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      }
+    },
+    {
+      "id": "d_bran_02",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_02.line",
+        "fallback": "Нет. Зато знаю, что обычный волк так близко к деревне не ходит. Не когда лес неспокоен"
+      },
+      "choices": [
+        {
+          "id": "d_bran_02_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_02_1",
+            "fallback": "Что ещё знаешь?"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_bran_01"
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      }
+    },
+    {
+      "id": "d_bran_03",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_03.line",
+        "fallback": "Вчера. У выпаса. Потом стемнело, каждый пошёл своей дорогой"
+      },
+      "choices": [
+        {
+          "id": "d_bran_03_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_03_1",
+            "fallback": "Ты уверен, что он пошёл не в лес?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_bran_05"
+        },
+        {
+          "id": "d_bran_03_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_03_2",
+            "fallback": "Дальше"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_bran_01"
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      }
+    },
+    {
+      "id": "d_bran_05",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_05.line",
+        "fallback": "Уверен настолько, насколько можно в сумерках. Спроси его сестру, она ему все шаги считала"
+      },
+      "choices": [
+        {
+          "id": "d_bran_05_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_05_1",
+            "fallback": "Я спрошу"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_bran_01"
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      }
+    },
+    {
+      "id": "d_bran_04",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_04.line",
+        "fallback": "За изгородью развилка. Там увидишь истоптанную землю. А дальше сам решай"
+      },
+      "choices": [
+        {
+          "id": "d_bran_04_1_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_04_1_1",
+            "fallback": "Посмотрю"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "act03_track",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "talk_darena",
+              "value": "true"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "talk_bran",
+              "value": "true"
+            }
+          ],
+          "close": true
+        },
+        {
+          "id": "d_bran_04_1_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_04_1_2",
+            "fallback": "Посмотрю"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "act02_talk",
+          "conditions": [
+            {
+              "type": "flag_not_equals",
+              "key": "talk_darena",
+              "value": "true"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "talk_bran",
+              "value": "true"
+            }
+          ],
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      }
+    },
+    {
+      "id": "d_dar_01",
+      "line": {
+        "key": "quest.price_of_silence.d_dar_01.line",
+        "fallback": "Староста говорит — жди. Бран говорит — волколак. А я третий день слушаю чужие догадки. Ты за Яромиром пришёл или за наградой?"
+      },
+      "choices": [
+        {
+          "id": "d_dar_01_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_01_1",
+            "fallback": "Хочу узнать, что случилось"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_dar_02"
+        },
+        {
+          "id": "d_dar_01_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_01_2",
+            "fallback": "Каким был твой брат?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_dar_03"
+        },
+        {
+          "id": "d_dar_01_3",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_01_3",
+            "fallback": "Почему не веришь Брану?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_dar_04"
+        },
+        {
+          "id": "d_dar_01_4",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_01_4",
+            "fallback": "Вернусь"
+          },
+          "presentation": {
+            "type": "exit"
+          },
+          "next": "act02_talk",
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      }
+    },
+    {
+      "id": "d_dar_02",
+      "line": {
+        "key": "quest.price_of_silence.d_dar_02.line",
+        "fallback": "Носил красный шнур на посохе. Если найдёшь — не бросай. И ещё: он вчера сказал, что у лесорубов нашёл старую метку. Собрался вернуть её в рощу"
+      },
+      "choices": [
+        {
+          "id": "d_dar_02_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_02_1",
+            "fallback": "Значит, искать стоит у вырубки"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_dar_done"
+        },
+        {
+          "id": "d_dar_02_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_02_2",
+            "fallback": "Что за метка?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_dar_05"
+        },
+        {
+          "id": "d_dar_02_3",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_02_3",
+            "fallback": "Он оставил записку?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_dar_06"
+        },
+        {
+          "id": "d_dar_02_4",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_02_4",
+            "fallback": "Спрошу ещё кое-что"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_dar_01"
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      }
+    },
+    {
+      "id": "d_dar_03",
+      "line": {
+        "key": "quest.price_of_silence.d_dar_03.line",
+        "fallback": "Упрямый. Ночью вставал, если овца хромала. Свистки вырезал, ни один толком не свистел. А с людьми спорил, будто с деревьями: думал, если громче объяснить — услышат"
+      },
+      "choices": [
+        {
+          "id": "d_dar_03_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_03_1",
+            "fallback": "Понимаю"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_dar_01"
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      }
+    },
+    {
+      "id": "d_dar_04",
+      "line": {
+        "key": "quest.price_of_silence.d_dar_04.line",
+        "fallback": "Бран хорошо знает волков. Потому и странно, что кричит про волколака, которого никто не видел. Он мне в глаза не смотрит"
+      },
+      "choices": [
+        {
+          "id": "d_dar_04_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_04_1",
+            "fallback": "Учту"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_dar_01"
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      }
+    },
+    {
+      "id": "d_dar_05",
+      "line": {
+        "key": "quest.price_of_silence.d_dar_05.line",
+        "fallback": "Три резных столба с давних времён обозначали, где людям можно рубить. Бабушка говорила: дальше лес сам себе хозяин. Верить ли — не знаю. Но Яромир верил"
+      },
+      "choices": [
+        {
+          "id": "d_dar_05_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_05_1",
+            "fallback": "Что ещё?"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_dar_02",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "know_boundary_tale",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      }
+    },
+    {
+      "id": "d_dar_06",
+      "line": {
+        "key": "quest.price_of_silence.d_dar_06.line",
+        "fallback": "Вот. Всё утро перечитываю, будто между слов он спрятал, куда пошёл\n\nДарена, если вернусь поздно — не беспокойся. Я нашёл деревянную метку в возу. Может, это просто старый страх, но рубить там не следовало. Пойду и поставлю, где была. И не ругай за ягнёнка — он сам вырвался"
+      },
+      "choices": [
+        {
+          "id": "d_dar_06_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_06_1",
+            "fallback": "Я найду его"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_dar_02",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "read_yar_note",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      }
+    },
+    {
+      "id": "d_dar_done",
+      "line": {
+        "key": "quest.price_of_silence.d_dar_done.line",
+        "fallback": "Если найдёшь его, скажи мне первым. Не Радомиру"
+      },
+      "choices": [
+        {
+          "id": "d_dar_done_1_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_done_1_1",
+            "fallback": "Обещаю принести правду"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "act03_track",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "talk_bran",
+              "value": "true"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "talk_darena",
+              "value": "true"
+            }
+          ],
+          "close": true
+        },
+        {
+          "id": "d_dar_done_1_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_done_1_2",
+            "fallback": "Обещаю принести правду"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "act02_talk",
+          "conditions": [
+            {
+              "type": "flag_not_equals",
+              "key": "talk_bran",
+              "value": "true"
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "talk_darena",
+              "value": "true"
+            }
+          ],
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act02_talk",
+        "fallback": "Поговорить с Браном и Дареной"
+      }
+    },
+    {
+      "id": "act03_track",
+      "line": {
+        "key": "quest.price_of_silence.act03_track.line",
+        "fallback": "Осмотреть пастбище и тропу"
+      },
+      "choices": [
+        {
+          "id": "act03_track_advance",
+          "label": {
+            "key": "quest.price_of_silence.reply.act03_track_advance",
+            "fallback": "Продолжить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "act04_ghoul"
+        }
+      ],
+      "autoAdvance": true,
+      "hud": {
+        "key": "quest.price_of_silence.hud.act03_track",
+        "fallback": "Осмотреть пастбище и тропу"
+      },
+      "navigation": {
+        "site": {
+          "villagePoint": "p_pasture"
+        },
+        "distance": true
+      },
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_cart",
+          "site": {
+            "villagePoint": "p_pasture"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_cart.label",
+            "fallback": "Колея телеги"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_cart.text",
+            "fallback": "Тяжёлая телега прошла вчера вечером. Везли древесину, причём от леса, а не к нему"
+          },
+          "visual": "GASH",
+          "count": 1,
+          "remember": "cl_cart",
+          "optional": false
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_cord",
+          "site": {
+            "villagePoint": "p_pasture_cord"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_cord.label",
+            "fallback": "Красный шнур"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_cord.text",
+            "fallback": "Красная шерсть. Та же, что на посохе Яромира. Он шёл сюда сам, не убегал вслепую"
+          },
+          "visual": "DEBRIS",
+          "count": 1,
+          "remember": "cl_cord",
+          "optional": false
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_wolf",
+          "site": {
+            "villagePoint": "p_pasture_wolf"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_wolf.label",
+            "fallback": "Волчий след"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_wolf.text",
+            "fallback": "Следы волчьи. Не оборотень: слишком маленькая лапа, шаг ровный. Кого-то из овец здесь действительно гнали"
+          },
+          "visual": "TRACE",
+          "count": 1,
+          "remember": "cl_wolf",
+          "optional": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_carving",
+          "site": {
+            "villagePoint": "p_path_to_hollow"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_carving.label",
+            "fallback": "Резная щепа"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_carving.text",
+            "fallback": "Знаки вырезали задолго до вчерашней рубки. Топор прошёл по старой меже"
+          },
+          "visual": "DEBRIS",
+          "count": 1,
+          "remember": "cl_carving",
+          "optional": true
+        },
+        {
+          "type": "read_document",
+          "target": "price_of_silence:doc_01",
+          "site": {
+            "villagePoint": "p_store_tag"
+          },
+          "label": {
+            "key": "quest.price_of_silence.doc_01.label",
+            "fallback": "Складская бирка"
+          },
+          "count": 1,
+          "optional": true,
+          "remember": "doc_01",
+          "highlight": true,
+          "document": {
+            "title": "Складская бирка",
+            "text": "Крыша вдовьего дома — шесть брёвен. Печь у ворот — четыре. Хвороста больше нет. Радомир велел искать сухой лес за старой меткой. Бран покажет дорогу",
+            "translations": {
+              "en_us": {
+                "title": "Storehouse tag",
+                "text": "Six logs for the widow’s roof. Four for the gate stove. No brushwood left. Radomir says to look for dry wood past the old marker. Bran will show the way."
+              }
+            }
+          }
+        }
+      ],
+      "autoAdvanceMessage": {
+        "key": "quest.price_of_silence.d_inv_route.line",
+        "fallback": "К пастбищу пришли волки, но Яромир ушёл к вырубке. Кто-то в деревне знает больше, чем говорит"
+      }
+    },
+    {
+      "id": "act04_ghoul",
+      "line": {
+        "key": "quest.price_of_silence.act04_ghoul.line",
+        "fallback": "Разобраться с гулями у ложбины"
+      },
+      "choices": [
+        {
+          "id": "act04_ghoul_advance",
+          "label": {
+            "key": "quest.price_of_silence.reply.act04_ghoul_advance",
+            "fallback": "Продолжить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "act04_aftermath",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "ghoul_group_cleared",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "autoAdvance": true,
+      "hud": {
+        "key": "quest.price_of_silence.hud.act04_ghoul",
+        "fallback": "Разобраться с гулями у ложбины"
+      },
+      "navigation": {
+        "site": {
+          "villagePoint": "p_hollow_arena"
+        },
+        "distance": true
+      },
+      "objectives": [
+        {
+          "type": "kill",
+          "label": {
+            "key": "quest.price_of_silence.act04_ghoul.kills",
+            "fallback": "Разобраться с гулями у ложбины"
+          },
+          "count": 3,
+          "entity": "witchersbestiary:ghoul",
+          "instanceBound": true
+        }
+      ],
+      "onEnter": [
+        {
+          "type": "combat",
+          "id": "enc_ghoul",
+          "entity": "witchersbestiary:ghoul",
+          "count": 3,
+          "points": [
+            {
+              "site": {
+                "villagePoint": "p_hollow_arena"
+              }
+            },
+            {
+              "site": {
+                "villagePoint": "p_hollow_arena_2"
+              }
+            },
+            {
+              "site": {
+                "villagePoint": "p_hollow_arena_3"
+              }
+            }
+          ],
+          "completion": "defeat_all",
+          "onDeath": "retain",
+          "onLogout": "retain",
+          "onRemoval": "retry_once"
+        }
+      ]
+    },
+    {
+      "id": "act04_aftermath",
+      "line": {
+        "key": "quest.price_of_silence.act04_aftermath.line",
+        "fallback": "Осмотреть останки и борозду"
+      },
+      "choices": [
+        {
+          "id": "act04_aftermath_advance",
+          "label": {
+            "key": "quest.price_of_silence.reply.act04_aftermath_advance",
+            "fallback": "Продолжить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "act05_grove"
+        }
+      ],
+      "autoAdvance": true,
+      "hud": {
+        "key": "quest.price_of_silence.hud.act04_aftermath",
+        "fallback": "Осмотреть останки и борозду"
+      },
+      "navigation": {
+        "site": {
+          "villagePoint": "p_hollow"
+        },
+        "distance": true
+      },
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_drag",
+          "site": {
+            "villagePoint": "p_hollow_drag"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_drag.label",
+            "fallback": "Борозда в земле"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_drag.text",
+            "fallback": "Тяжёлый ствол соскользнул вниз. Не когти и не след волочившей жертву твари"
+          },
+          "visual": "DRAG_MARKS",
+          "count": 1,
+          "remember": "cl_drag",
+          "optional": false
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_remains",
+          "site": {
+            "villagePoint": "p_hollow"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_remains.label",
+            "fallback": "Останки Яромира"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_remains.text",
+            "fallback": "Следы гулей поверх старой травмы от удара. Его не загрызли. Он лежал здесь ещё до их появления"
+          },
+          "visual": "BLOOD",
+          "count": 1,
+          "remember": "cl_remains",
+          "optional": false
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_whistle",
+          "site": {
+            "villagePoint": "p_hollow_whistle"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_whistle.label",
+            "fallback": "Деревянный свисток"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_whistle.text",
+            "fallback": "На дереве две птицы, одна вырезана не до конца. Свисток был у него в руке, когда он упал"
+          },
+          "visual": "DEBRIS",
+          "count": 1,
+          "remember": "cl_whistle",
+          "optional": true
+        }
+      ],
+      "autoAdvanceMessage": {
+        "key": "quest.price_of_silence.d_inv_body.line",
+        "fallback": "Гули пришли позже. Яромир погиб здесь, под бревном. А у края кто-то стоял. Надо спросить Брана, почему он молчал"
+      }
+    },
+    {
+      "id": "act05_grove",
+      "line": {
+        "key": "quest.price_of_silence.act05_grove.line",
+        "fallback": "Выяснить правду о лесной меже и Бране"
+      },
+      "choices": [
+        {
+          "id": "act05_grove_advance",
+          "label": {
+            "key": "quest.price_of_silence.reply.act05_grove_advance",
+            "fallback": "Продолжить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_bran_confront_01"
+        }
+      ],
+      "autoAdvance": true,
+      "hud": {
+        "key": "quest.price_of_silence.hud.act05_grove",
+        "fallback": "Выяснить правду о лесной меже и Бране"
+      },
+      "navigation": {
+        "site": {
+          "villagePoint": "p_hollow_boot"
+        },
+        "distance": true
+      },
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_boot",
+          "site": {
+            "villagePoint": "p_hollow_boot"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_boot.label",
+            "fallback": "След ботинка"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_boot.text",
+            "fallback": "Кто-то стоял у края. Подошва с косым надрезом — такой же след оставляет обувь Брана"
+          },
+          "visual": "TRACE",
+          "count": 1,
+          "remember": "cl_boot",
+          "optional": false
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_stones",
+          "site": {
+            "villagePoint": "p_grove_edge"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_stones.label",
+            "fallback": "Три межевые метки"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_stones.text",
+            "fallback": "Три метки образуют дугу. Срублена средняя. Это не оберег от чудовищ, а старое предупреждение: дальше людей не ждут"
+          },
+          "visual": "GASH",
+          "count": 1,
+          "remember": "cl_stones",
+          "optional": false
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_old_warning",
+          "site": {
+            "villagePoint": "p_grove_marker_3"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_old_warning.label",
+            "fallback": "Старое предупреждение"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_old_warning.text",
+            "fallback": "Не бери у леса за третьей меткой. Если взял — верни и уйди"
+          },
+          "visual": "TRACE",
+          "count": 1,
+          "remember": "cl_old_warning",
+          "optional": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_whistle",
+          "site": {
+            "villagePoint": "p_hollow_whistle"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_whistle.label",
+            "fallback": "Деревянный свисток"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_whistle.text",
+            "fallback": "На дереве две птицы, одна вырезана не до конца. Свисток был у него в руке, когда он упал"
+          },
+          "visual": "DEBRIS",
+          "count": 1,
+          "remember": "cl_whistle",
+          "optional": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_wolf",
+          "site": {
+            "villagePoint": "p_pasture_wolf"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_wolf.label",
+            "fallback": "Волчий след"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_wolf.text",
+            "fallback": "Следы волчьи. Не оборотень: слишком маленькая лапа, шаг ровный. Кого-то из овец здесь действительно гнали"
+          },
+          "visual": "TRACE",
+          "count": 1,
+          "remember": "cl_wolf",
+          "optional": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_carving",
+          "site": {
+            "villagePoint": "p_path_to_hollow"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_carving.label",
+            "fallback": "Резная щепа"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_carving.text",
+            "fallback": "Знаки вырезали задолго до вчерашней рубки. Топор прошёл по старой меже"
+          },
+          "visual": "DEBRIS",
+          "count": 1,
+          "remember": "cl_carving",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "d_bran_confront_01",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_confront_01.line",
+        "fallback": "Игрок: У ложбины твой след. Яромир оказался под стволом. Ты был там\nБран: Похожих сапог полдеревни носит"
+      },
+      "choices": [
+        {
+          "id": "d_bran_confront_01_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_01_1",
+            "fallback": "На твоём — косой надрез. Я видел его у ворот"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_bran_confront_02"
+        },
+        {
+          "id": "d_bran_confront_01_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_01_2",
+            "fallback": "Гули пришли после смерти"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_bran_confront_03"
+        },
+        {
+          "id": "d_bran_confront_01_3",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_01_3",
+            "fallback": "Я вернусь к этому разговору"
+          },
+          "presentation": {
+            "type": "exit"
+          },
+          "next": "d_bran_confront_01",
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.confront",
+        "fallback": "Предъявить Брану след ботинка"
+      },
+      "hint": {
+        "key": "quest.price_of_silence.d_inv_body.line",
+        "fallback": "Гули пришли позже. Яромир погиб здесь, под бревном. А у края кто-то стоял. Надо спросить Брана, почему он молчал"
+      },
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_old_warning",
+          "site": {
+            "villagePoint": "p_grove_marker_3"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_old_warning.label",
+            "fallback": "Старое предупреждение"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_old_warning.text",
+            "fallback": "Не бери у леса за третьей меткой. Если взял — верни и уйди"
+          },
+          "visual": "TRACE",
+          "count": 1,
+          "remember": "cl_old_warning",
+          "optional": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_whistle",
+          "site": {
+            "villagePoint": "p_hollow_whistle"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_whistle.label",
+            "fallback": "Деревянный свисток"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_whistle.text",
+            "fallback": "На дереве две птицы, одна вырезана не до конца. Свисток был у него в руке, когда он упал"
+          },
+          "visual": "DEBRIS",
+          "count": 1,
+          "remember": "cl_whistle",
+          "optional": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_carving",
+          "site": {
+            "villagePoint": "p_path_to_hollow"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_carving.label",
+            "fallback": "Резная щепа"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_carving.text",
+            "fallback": "Знаки вырезали задолго до вчерашней рубки. Топор прошёл по старой меже"
+          },
+          "visual": "DEBRIS",
+          "count": 1,
+          "remember": "cl_carving",
+          "optional": true
+        },
+        {
+          "type": "investigate_clue",
+          "target": "price_of_silence:cl_wolf",
+          "site": {
+            "villagePoint": "p_pasture_wolf"
+          },
+          "label": {
+            "key": "quest.price_of_silence.cl_wolf.label",
+            "fallback": "Волчий след"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.cl_wolf.text",
+            "fallback": "Следы волчьи. Не оборотень: слишком маленькая лапа, шаг ровный. Кого-то из овец здесь действительно гнали"
+          },
+          "visual": "TRACE",
+          "count": 1,
+          "remember": "cl_wolf",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "d_bran_confront_02",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_confront_02.line",
+        "fallback": "Он полез за ягнёнком. Земля ушла из-под ног. Ствол придавил его. Я слышал, как он звал. А дальше между деревьями вышел... не зверь. Я побежал"
+      },
+      "choices": [
+        {
+          "id": "d_bran_confront_02_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_02_1",
+            "fallback": "Ты вернулся с помощью?"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_bran_confront_04"
+        },
+        {
+          "id": "d_bran_confront_02_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_02_2",
+            "fallback": "Ты ударил его?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_bran_confront_05"
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.confront",
+        "fallback": "Предъявить Брану след ботинка"
+      }
+    },
+    {
+      "id": "d_bran_confront_03",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_confront_03.line",
+        "fallback": "Я и не говорил, что гули его убили"
+      },
+      "choices": [
+        {
+          "id": "d_bran_confront_03_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_03_1",
+            "fallback": "Ответь на главный вопрос"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_bran_confront_01"
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.confront",
+        "fallback": "Предъявить Брану след ботинка"
+      }
+    },
+    {
+      "id": "d_bran_confront_04",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_confront_04.line",
+        "fallback": "Я дошёл до домов. Сказал, что зверь у леса. Хотел собрать людей. Потом представил, как поведу их прямо к той твари. Сел у печки. Просидел всю ночь"
+      },
+      "choices": [
+        {
+          "id": "d_bran_confront_04_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_04_1",
+            "fallback": "А утром?"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_bran_confront_06"
+        },
+        {
+          "id": "d_bran_confront_04_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_04_2",
+            "fallback": "Яромир был жив, когда ты уходил?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_bran_confront_07"
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.confront",
+        "fallback": "Предъявить Брану след ботинка"
+      }
+    },
+    {
+      "id": "d_bran_confront_05",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_confront_05.line",
+        "fallback": "Нет! Мы ругались, это правда. Но я пальцем его не тронул. Какой бы я ни был, не стану лгать про такое"
+      },
+      "choices": [
+        {
+          "id": "d_bran_confront_05_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_05_1",
+            "fallback": "Так что было потом?"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_bran_confront_04"
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.confront",
+        "fallback": "Предъявить Брану след ботинка"
+      }
+    },
+    {
+      "id": "d_bran_confront_06",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_confront_06.line",
+        "fallback": "Утром сказал Радомиру. Он велел молчать, пока ты не разберёшься с лесом. Я согласился. Так проще было"
+      },
+      "choices": [
+        {
+          "id": "d_bran_confront_06_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_06_1",
+            "fallback": "Это услышит Дарена"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_bran_confront_end"
+        },
+        {
+          "id": "d_bran_confront_06_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_06_2",
+            "fallback": "Почему заговорил про волколака?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_bran_confront_08"
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.confront",
+        "fallback": "Предъявить Брану след ботинка"
+      }
+    },
+    {
+      "id": "d_bran_confront_07",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_confront_07.line",
+        "fallback": "Да\n\nДа, был"
+      },
+      "choices": [
+        {
+          "id": "d_bran_confront_07_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_07_1",
+            "fallback": "А утром?"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_bran_confront_06"
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.confront",
+        "fallback": "Предъявить Брану след ботинка"
+      }
+    },
+    {
+      "id": "d_bran_confront_08",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_confront_08.line",
+        "fallback": "Потому что следы волков я видел. Сказать про волколака оказалось легче, чем сказать: я струсил"
+      },
+      "choices": [
+        {
+          "id": "d_bran_confront_08_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_08_1",
+            "fallback": "Понятно"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_bran_confront_06"
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.confront",
+        "fallback": "Предъявить Брану след ботинка"
+      }
+    },
+    {
+      "id": "d_bran_confront_end",
+      "line": {
+        "key": "quest.price_of_silence.d_bran_confront_end.line",
+        "fallback": "Не прошу прощения. Только расскажи, как было. Не придумывай за меня"
+      },
+      "choices": [
+        {
+          "id": "d_bran_confront_end_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_bran_confront_end_1",
+            "fallback": "Расскажу, когда решу, что делать с лесом"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "act06_decide",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "bran_confessed",
+              "value": "true"
+            }
+          ],
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_bran",
+      "hud": {
+        "key": "quest.price_of_silence.hud.confront",
+        "fallback": "Предъявить Брану след ботинка"
+      }
+    },
+    {
+      "id": "act06_decide",
+      "line": {
+        "key": "quest.price_of_silence.act06_decide.line",
+        "fallback": "Игрок: Яромир погиб под бревном. Бран оставил его живым. А ты знал и молчал. За старой межой рубили по твоему приказу\nРадомир: Знал с утра. И да, велел рубить. Дома без крыш, дров к морозу не хватит. Что бы ты сделал?"
+      },
+      "choices": [
+        {
+          "id": "act06_decide_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.act06_decide_1",
+            "fallback": "Почему не сказал Дарене?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_rad_truth_02"
+        },
+        {
+          "id": "act06_decide_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.act06_decide_2",
+            "fallback": "Ты знал про Лешего?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_rad_truth_03"
+        },
+        {
+          "id": "act06_decide_3",
+          "label": {
+            "key": "quest.price_of_silence.reply.act06_decide_3",
+            "fallback": "Есть три способа закончить это"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_choice_01"
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act06_decide",
+        "fallback": "Вернуться к старосте и выбрать решение"
+      }
+    },
+    {
+      "id": "d_rad_truth_02",
+      "line": {
+        "key": "quest.price_of_silence.d_rad_truth_02.line",
+        "fallback": "Она бы пошла туда сама. А за ней другие. Я думал, день переждём, найдём хоть что-нибудь. Теперь и сам слышу, как глупо звучит"
+      },
+      "choices": [
+        {
+          "id": "d_rad_truth_02_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_rad_truth_02_1",
+            "fallback": "Вернёмся к делу"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "act06_decide"
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act06_decide",
+        "fallback": "Вернуться к старосте и выбрать решение"
+      }
+    },
+    {
+      "id": "d_rad_truth_03",
+      "line": {
+        "key": "quest.price_of_silence.d_rad_truth_03.line",
+        "fallback": "Слышал сказки, как все. Не видел. Выбирал между холодом, который знаю, и страхом, в который верить не хотел"
+      },
+      "choices": [
+        {
+          "id": "d_rad_truth_03_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_rad_truth_03_1",
+            "fallback": "Я понял"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "act06_decide"
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act06_decide",
+        "fallback": "Вернуться к старосте и выбрать решение"
+      }
+    },
+    {
+      "id": "d_choice_01",
+      "line": {
+        "key": "quest.price_of_silence.d_choice_01.line",
+        "fallback": "Скажи прямо, ведьмак. Люди должны завтра выходить к лесу или нет?"
+      },
+      "choices": [
+        {
+          "id": "d_choice_01_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_choice_01_1",
+            "fallback": "Я убью Лешего. Но правду о Яромире узнают все"
+          },
+          "presentation": {
+            "type": "important_choice"
+          },
+          "next": "d_final_a_commit"
+        },
+        {
+          "id": "d_choice_01_2_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_choice_01_2_1",
+            "fallback": "Вернём межевые знаки и древесину. И расскажем, что было"
+          },
+          "presentation": {
+            "type": "important_choice"
+          },
+          "next": "d_final_b_commit",
+          "conditions": [
+            {
+              "type": "flag_equals",
+              "key": "know_boundary_tale",
+              "value": "true"
+            }
+          ]
+        },
+        {
+          "id": "d_choice_01_2_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_choice_01_2_2",
+            "fallback": "Вернём межевые знаки и древесину. И расскажем, что было"
+          },
+          "presentation": {
+            "type": "important_choice"
+          },
+          "next": "d_final_b_commit",
+          "conditions": [
+            {
+              "type": "flag_not_equals",
+              "key": "know_boundary_tale",
+              "value": "true"
+            },
+            {
+              "type": "flag_equals",
+              "key": "cl_old_warning",
+              "value": "true"
+            }
+          ]
+        },
+        {
+          "id": "d_choice_01_3",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_choice_01_3",
+            "fallback": "Как восстановить старую межу?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_rad_boundary_hint",
+          "conditions": [
+            {
+              "type": "flag_not_equals",
+              "key": "know_boundary_tale",
+              "value": "true"
+            },
+            {
+              "type": "flag_not_equals",
+              "key": "cl_old_warning",
+              "value": "true"
+            }
+          ]
+        },
+        {
+          "id": "d_choice_01_4",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_choice_01_4",
+            "fallback": "Перекроем тропу и оставим лесу его полосу. Остальным скажем про волколака"
+          },
+          "presentation": {
+            "type": "important_choice"
+          },
+          "next": "d_final_c_commit"
+        },
+        {
+          "id": "d_choice_01_5",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_choice_01_5",
+            "fallback": "Сначала поговорю с Дареной"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_choice_01",
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act06_decide",
+        "fallback": "Вернуться к старосте и выбрать решение"
+      },
+      "dialogueEntries": [
+        {
+          "npc": "price_of_silence:npc_darena",
+          "next": "d_dar_preend"
+        }
+      ]
+    },
+    {
+      "id": "d_rad_boundary_hint",
+      "line": {
+        "key": "quest.price_of_silence.d_rad_boundary_hint.line",
+        "fallback": "Старые столбы? Один срубили, два стоят. Дарена помнит слова своей бабки. Сходи к ней, если хочешь искать иной путь"
+      },
+      "choices": [
+        {
+          "id": "d_rad_boundary_hint_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_rad_boundary_hint_1",
+            "fallback": "Разберусь"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_choice_01"
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act06_decide",
+        "fallback": "Вернуться к старосте и выбрать решение"
+      }
+    },
+    {
+      "id": "d_final_a_commit",
+      "line": {
+        "key": "quest.price_of_silence.d_final_a_commit.line",
+        "fallback": "Не стану мешать. Но убьёшь его — не обещай, что лес от этого станет добрее"
+      },
+      "choices": [
+        {
+          "id": "d_final_a_commit_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_final_a_commit_1",
+            "fallback": "Я не обещаю невозможного"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "a_fight",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "ending_route",
+              "value": "a"
+            }
+          ],
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act06_decide",
+        "fallback": "Вернуться к старосте и выбрать решение"
+      }
+    },
+    {
+      "id": "d_final_b_commit",
+      "line": {
+        "key": "quest.price_of_silence.d_final_b_commit.line",
+        "fallback": "Значит, и брёвна из рощи заберём, и всё расскажем. Дрова от этого не появятся"
+      },
+      "choices": [
+        {
+          "id": "d_final_b_commit_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_final_b_commit_1",
+            "fallback": "Придётся искать другой выход"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "b_restore",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "ending_route",
+              "value": "b"
+            }
+          ],
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act06_decide",
+        "fallback": "Вернуться к старосте и выбрать решение"
+      }
+    },
+    {
+      "id": "d_final_c_commit",
+      "line": {
+        "key": "quest.price_of_silence.d_final_c_commit.line",
+        "fallback": "Закроем просеку, отведём скот. Люди поверят, что волколак ушёл. А Дарена?"
+      },
+      "choices": [
+        {
+          "id": "d_final_c_commit_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_final_c_commit_1",
+            "fallback": "Ей скажут, где похоронить брата. Остальное останется здесь"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "c_block",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "ending_route",
+              "value": "c"
+            }
+          ],
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act06_decide",
+        "fallback": "Вернуться к старосте и выбрать решение"
+      }
+    },
+    {
+      "id": "d_dar_preend",
+      "line": {
+        "key": "quest.price_of_silence.d_dar_preend.line",
+        "fallback": "Нашёл его?"
+      },
+      "choices": [
+        {
+          "id": "d_dar_preend_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_preend_1",
+            "fallback": "Он погиб под упавшим стволом. Гули пришли позже"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_dar_preend_02"
+        },
+        {
+          "id": "d_dar_preend_2",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_preend_2",
+            "fallback": "Что знаешь о старой меже?"
+          },
+          "presentation": {
+            "type": "optional"
+          },
+          "next": "d_dar_boundary"
+        },
+        {
+          "id": "d_dar_preend_3",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_preend_3",
+            "fallback": "Скоро всё станет ясно"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_choice_01",
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act06_decide",
+        "fallback": "Вернуться к старосте и выбрать решение"
+      }
+    },
+    {
+      "id": "d_dar_preend_02",
+      "line": {
+        "key": "quest.price_of_silence.d_dar_preend_02.line",
+        "fallback": "Значит, не волколак. Я знала, что Бран лжёт, только не думала — о чём"
+      },
+      "choices": [
+        {
+          "id": "d_dar_preend_02_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_preend_02_1",
+            "fallback": "Я разберусь с этим"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_dar_preend"
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act06_decide",
+        "fallback": "Вернуться к старосте и выбрать решение"
+      }
+    },
+    {
+      "id": "d_dar_boundary",
+      "line": {
+        "key": "quest.price_of_silence.d_dar_boundary.line",
+        "fallback": "Три столба, каждый на виду следующего. По ту сторону не рубили. Вернуть срубленное, увести людей — может, лес снова оставит нас. Но я бы не шла проверять, добр ли он стал"
+      },
+      "choices": [
+        {
+          "id": "d_dar_boundary_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_dar_boundary_1",
+            "fallback": "Спасибо"
+          },
+          "presentation": {
+            "type": "back"
+          },
+          "next": "d_dar_preend",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "know_boundary_tale",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.act06_decide",
+        "fallback": "Вернуться к старосте и выбрать решение"
+      }
+    },
+    {
+      "id": "a_fight",
+      "line": {
+        "key": "quest.price_of_silence.a_fight.line",
+        "fallback": "Уничтожить Лешего"
+      },
+      "choices": [
+        {
+          "id": "a_fight_advance",
+          "label": {
+            "key": "quest.price_of_silence.reply.a_fight_advance",
+            "fallback": "Продолжить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "a_epilog",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "leshen_group_cleared",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "autoAdvance": true,
+      "hud": {
+        "key": "quest.price_of_silence.hud.a_fight",
+        "fallback": "Уничтожить Лешего"
+      },
+      "navigation": {
+        "site": {
+          "villagePoint": "p_grove_arena"
+        },
+        "distance": true
+      },
+      "objectives": [
+        {
+          "type": "kill",
+          "label": {
+            "key": "quest.price_of_silence.a_fight.kills",
+            "fallback": "Уничтожить Лешего"
+          },
+          "count": 1,
+          "entity": "witchersbestiary:leshen",
+          "instanceBound": true
+        }
+      ],
+      "onEnter": [
+        {
+          "type": "combat",
+          "id": "enc_leshen",
+          "entity": "witchersbestiary:leshen",
+          "count": 1,
+          "points": [
+            {
+              "site": {
+                "villagePoint": "p_grove_arena"
+              }
+            }
+          ],
+          "completion": "defeat_all",
+          "onDeath": "retain",
+          "onLogout": "retain",
+          "onRemoval": "retry_once"
+        }
+      ]
+    },
+    {
+      "id": "b_restore",
+      "line": {
+        "key": "quest.price_of_silence.b_restore.line",
+        "fallback": "Вернуть старую межу и вывести древесину"
+      },
+      "choices": [
+        {
+          "id": "b_restore_advance",
+          "label": {
+            "key": "quest.price_of_silence.reply.b_restore_advance",
+            "fallback": "Продолжить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "b_epilog"
+        }
+      ],
+      "autoAdvance": true,
+      "hud": {
+        "key": "quest.price_of_silence.hud.b_restore",
+        "fallback": "Вернуть старую межу и вывести древесину"
+      },
+      "navigation": {
+        "site": {
+          "villagePoint": "p_grove_marker_2"
+        },
+        "distance": true
+      },
+      "objectives": [
+        {
+          "type": "interact_with_object",
+          "target": "price_of_silence:b_markers_repaired",
+          "site": {
+            "villagePoint": "p_grove_marker_2"
+          },
+          "count": 1,
+          "highlight": true,
+          "remember": "b_markers_repaired",
+          "label": {
+            "key": "quest.price_of_silence.b_markers_repaired.label",
+            "fallback": "Восстановить межевые знаки"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.b_markers_repaired.feedback",
+            "fallback": "Обломок возвращён. Все три метки снова видны с тропы."
+          }
+        },
+        {
+          "type": "interact_with_object",
+          "target": "price_of_silence:b_timber_moved",
+          "site": {
+            "villagePoint": "p_grove_timber"
+          },
+          "count": 1,
+          "highlight": true,
+          "remember": "b_timber_moved",
+          "label": {
+            "key": "quest.price_of_silence.b_timber_moved.label",
+            "fallback": "Убрать древесину за межу"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.b_timber_moved.feedback",
+            "fallback": "Древесина вынесена на деревенскую сторону межи."
+          }
+        },
+        {
+          "type": "interact_with_object",
+          "target": "price_of_silence:b_withdrawn",
+          "site": {
+            "villagePoint": "p_grove_withdraw"
+          },
+          "count": 1,
+          "highlight": true,
+          "remember": "b_withdrawn",
+          "label": {
+            "key": "quest.price_of_silence.b_withdrawn.label",
+            "fallback": "Отвести людей от рощи"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.b_withdrawn.feedback",
+            "fallback": "Последние люди уходят на свою сторону. К роще больше не идут за древесиной."
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_block",
+      "line": {
+        "key": "quest.price_of_silence.c_block.line",
+        "fallback": "Закрыть опасную тропу и отвести стадо"
+      },
+      "choices": [
+        {
+          "id": "c_block_advance",
+          "label": {
+            "key": "quest.price_of_silence.reply.c_block_advance",
+            "fallback": "Продолжить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "c_epilog"
+        }
+      ],
+      "autoAdvance": true,
+      "hud": {
+        "key": "quest.price_of_silence.hud.c_block",
+        "fallback": "Закрыть опасную тропу и отвести стадо"
+      },
+      "navigation": {
+        "site": {
+          "villagePoint": "p_closure_edge"
+        },
+        "distance": true
+      },
+      "objectives": [
+        {
+          "type": "interact_with_object",
+          "target": "price_of_silence:c_path_blocked",
+          "site": {
+            "villagePoint": "p_closure_edge"
+          },
+          "count": 1,
+          "highlight": true,
+          "remember": "c_path_blocked",
+          "label": {
+            "key": "quest.price_of_silence.c_path_blocked.label",
+            "fallback": "Перекрыть тропу к роще"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.c_path_blocked.feedback",
+            "fallback": "Проход перекрыт. Эта полоса остаётся лесу."
+          }
+        },
+        {
+          "type": "interact_with_object",
+          "target": "price_of_silence:c_herd_moved",
+          "site": {
+            "villagePoint": "p_herd_guide"
+          },
+          "count": 1,
+          "highlight": true,
+          "remember": "c_herd_moved",
+          "label": {
+            "key": "quest.price_of_silence.c_herd_moved.label",
+            "fallback": "Перенести выпас"
+          },
+          "feedback": {
+            "key": "quest.price_of_silence.c_herd_moved.feedback",
+            "fallback": "Стадо будет держаться на ближнем выпасе."
+          }
+        }
+      ]
+    },
+    {
+      "id": "a_epilog",
+      "line": {
+        "key": "quest.price_of_silence.a_epilog.line",
+        "fallback": "Радомир: Тварь мертва. Дороги снова наши. Я должен ещё кое-что сказать. Рубить за межой велел я. Бран оставил Яромира в лесу и сказал мне об этом утром. А я заставил его молчать\nДарена: Значит, вы оба знали, куда идти. И не пошли\nБран: Я звал помощь. Только к людям так и не обратился. Это правда\nРадомир: Завтра разберёмся, кто отвечать будет. Сегодня похороним парня"
+      },
+      "choices": [
+        {
+          "id": "a_epilog_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.a_epilog_1",
+            "fallback": "Лес свободен от Лешего. От ваших решений — нет"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_end_a_last",
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.epilog",
+        "fallback": "Вернуться за итогом в деревню"
+      }
+    },
+    {
+      "id": "d_end_a_last",
+      "line": {
+        "key": "quest.price_of_silence.d_end_a_last.line",
+        "fallback": "Он любил этот лес. Вернее, тот лес, каким знал его. Спасибо, что принёс его домой"
+      },
+      "choices": [
+        {
+          "id": "complete_a",
+          "label": {
+            "key": "quest.price_of_silence.reply.complete_a",
+            "fallback": "Завершить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "ending": {
+            "id": "a",
+            "text": {
+              "key": "quest.price_of_silence.d_end_a_last.line",
+              "fallback": "Он любил этот лес. Вернее, тот лес, каким знал его. Спасибо, что принёс его домой"
+            },
+            "summary": {
+              "key": "quest.price_of_silence.d_end_a_last.summary",
+              "fallback": "Леший убит. Общине открыли правду о гибели Яромира."
+            },
+            "crowns": 90,
+            "failed": false
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "ending",
+              "value": "a"
+            },
+            {
+              "type": "set_flag",
+              "key": "quest_complete",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.epilog",
+        "fallback": "Вернуться за итогом в деревню"
+      }
+    },
+    {
+      "id": "b_epilog",
+      "line": {
+        "key": "quest.price_of_silence.b_epilog.line",
+        "fallback": "Радомир: Три метки стоят. Бревна вернули на нашу сторону. Я видел тварь между деревьями — и она ушла\nИгрок: Это не дружба. Просто граница, которую вы больше не должны нарушать\nДарена: Яромир пытался сделать то же. Ему не хватило времени. А нам хватит ума?\nБран: Я пойду с вами к могиле. Если позволите\nДарена: Пойдёшь. И скажешь всё как было"
+      },
+      "choices": [
+        {
+          "id": "b_epilog_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.b_epilog_1",
+            "fallback": "Сказанное не вернёт Яромира. Но молчание точно не поможет"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_end_b_last"
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.epilog",
+        "fallback": "Вернуться за итогом в деревню"
+      }
+    },
+    {
+      "id": "d_end_b_last",
+      "line": {
+        "key": "quest.price_of_silence.d_end_b_last.line",
+        "fallback": "Теперь придётся просить древесину у соседей. Дороже выйдет. Но это лучше, чем ещё одни похороны"
+      },
+      "choices": [
+        {
+          "id": "complete_b",
+          "label": {
+            "key": "quest.price_of_silence.reply.complete_b",
+            "fallback": "Завершить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "ending": {
+            "id": "b",
+            "text": {
+              "key": "quest.price_of_silence.d_end_b_last.line",
+              "fallback": "Теперь придётся просить древесину у соседей. Дороже выйдет. Но это лучше, чем ещё одни похороны"
+            },
+            "summary": {
+              "key": "quest.price_of_silence.d_end_b_last.summary",
+              "fallback": "Межа восстановлена. Яромира похоронили, а за древесиной придётся идти к соседям."
+            },
+            "crowns": 70,
+            "failed": false
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "ending",
+              "value": "b"
+            },
+            {
+              "type": "set_flag",
+              "key": "quest_complete",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.epilog",
+        "fallback": "Вернуться за итогом в деревню"
+      }
+    },
+    {
+      "id": "c_epilog",
+      "line": {
+        "key": "quest.price_of_silence.c_epilog.line",
+        "fallback": "Радомир: Тропу засыпали, скот увели. С вечера ни одного следа у домов. Скажу людям, что волколак убрался после охоты\nИгрок: Это не защита навсегда. Никто не должен переходить заграждение\nРадомир: Услышат. А о Бране?..\nИгрок: Твоё молчание уже стоило жизни. Если повторится — отвечать будешь ты"
+      },
+      "choices": [
+        {
+          "id": "c_epilog_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.c_epilog_1",
+            "fallback": "Передай Дарене останки брата"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "next": "d_end_c_dar",
+          "close": true
+        }
+      ],
+      "speaker": "price_of_silence:npc_radomir",
+      "hud": {
+        "key": "quest.price_of_silence.hud.epilog",
+        "fallback": "Вернуться за итогом в деревню"
+      }
+    },
+    {
+      "id": "d_end_c_dar",
+      "line": {
+        "key": "quest.price_of_silence.d_end_c_dar.line",
+        "fallback": "Ты нашёл его. Спасибо за это. Но Радомир говорит, волколак ушёл, а у Яромира рёбра сломаны бревном. Ты тоже не хочешь ничего сказать?"
+      },
+      "choices": [
+        {
+          "id": "d_end_c_dar_1",
+          "label": {
+            "key": "quest.price_of_silence.reply.d_end_c_dar_1",
+            "fallback": "О лесу достаточно знать, что туда нельзя ходить"
+          },
+          "presentation": {
+            "type": "important_choice"
+          },
+          "next": "d_end_c_last"
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.epilog",
+        "fallback": "Вернуться за итогом в деревню"
+      }
+    },
+    {
+      "id": "d_end_c_last",
+      "line": {
+        "key": "quest.price_of_silence.d_end_c_last.line",
+        "fallback": "Тогда оставь мне свисток. Он хотя бы не умел лгать"
+      },
+      "choices": [
+        {
+          "id": "complete_c",
+          "label": {
+            "key": "quest.price_of_silence.reply.complete_c",
+            "fallback": "Завершить"
+          },
+          "presentation": {
+            "type": "main"
+          },
+          "ending": {
+            "id": "c",
+            "text": {
+              "key": "quest.price_of_silence.d_end_c_last.line",
+              "fallback": "Тогда оставь мне свисток. Он хотя бы не умел лгать"
+            },
+            "summary": {
+              "key": "quest.price_of_silence.d_end_c_last.summary",
+              "fallback": "Тропа закрыта, стадо отведено. Правда скрыта, и Дарена больше не доверяет ведьмаку."
+            },
+            "crowns": 100,
+            "failed": false
+          },
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "ending",
+              "value": "c"
+            },
+            {
+              "type": "set_flag",
+              "key": "quest_complete",
+              "value": "true"
+            },
+            {
+              "type": "set_flag",
+              "key": "darena_distrust",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "speaker": "price_of_silence:npc_darena",
+      "hud": {
+        "key": "quest.price_of_silence.hud.epilog",
+        "fallback": "Вернуться за итогом в деревню"
+      }
+    }
+  ]
+}

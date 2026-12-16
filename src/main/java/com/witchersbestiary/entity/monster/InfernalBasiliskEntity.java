@@ -25,7 +25,7 @@ import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.*;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-/** Owner-only six-legged mount; vanilla controlled travel remains responsible for rider packets. */
+/** Owner-only lava mount; vanilla controlled travel remains responsible for rider packets. */
 public final class InfernalBasiliskEntity extends TameableEntity implements GeoEntity, CategorizedMonster, Stunnable {
     // Keep legacy ordinals (especially DEFEND=2) stable for existing saved pets.
     public enum Mode { FOLLOW, WAIT, DEFEND, WANDER }
@@ -35,7 +35,8 @@ public final class InfernalBasiliskEntity extends TameableEntity implements GeoE
     private static final TrackedData<Integer> EXHAUSTED=DataTracker.registerData(InfernalBasiliskEntity.class,TrackedDataHandlerRegistry.INTEGER);
     private final AnimatableInstanceCache cache=GeckoLibUtil.createInstanceCache(this);
     private final CombatMotion motion=new CombatMotion();
-    private int cooldown,actionTick,action,exhaustionCooldown;
+    private static final int BITE=1, TAIL=2, ROAR=3, THREAT=4;
+    private int cooldown,actionTick,action,exhaustionCooldown,threatCooldown;
     private Vec3d committed=Vec3d.ZERO;
     private java.util.UUID committedTarget;
     private boolean contacted;
@@ -58,7 +59,8 @@ public final class InfernalBasiliskEntity extends TameableEntity implements GeoE
             {setControls(java.util.EnumSet.of(Control.MOVE,Control.LOOK));}
             public boolean canStart(){return getControllingPassenger()==null&&exhaustedTicks()==0&&!trackedStun()&&mode()!=Mode.WAIT&&getTarget()!=null&&getTarget().isAlive();}
             public boolean shouldContinue(){return canStart();}
-            public void tick(){combatTick();}
+            @Override public boolean shouldRunEveryTick(){return true;}
+            @Override public void tick(){combatTick();}
             public void stop(){getNavigation().stop();cancelCombatForStun();}
         });
         goalSelector.add(3,new FollowOwnerGoal(this,1,6,3){@Override public boolean canStart(){return mode()==Mode.FOLLOW&&getControllingPassenger()==null&&super.canStart();}@Override public boolean shouldContinue(){return mode()==Mode.FOLLOW&&getControllingPassenger()==null&&super.shouldContinue();}});
@@ -83,7 +85,7 @@ public final class InfernalBasiliskEntity extends TameableEntity implements GeoE
     @Override public boolean canImmediatelyDespawn(double distance){return !isTamed()&&!hasCustomName();}
     @Override public boolean cannotDespawn(){return isTamed()||super.cannotDespawn();}
     @Override public boolean canTarget(LivingEntity target){return !isOwner(target)&&!(target instanceof TameableEntity pet&&isTamed()&&getOwnerUuid()!=null&&getOwnerUuid().equals(pet.getOwnerUuid()))&&super.canTarget(target);}
-    private long lastFeedTick=Long.MIN_VALUE;
+    private final com.witchersbestiary.entity.PetFeeding feedingCooldown = new com.witchersbestiary.entity.PetFeeding();
     public static int foodHealing(ItemStack stack){
         if(stack.isOf(Items.BLAZE_ROD))return 12;if(stack.isOf(Items.BLAZE_POWDER))return 8;
         if(stack.isIn(net.minecraft.registry.tag.TagKey.of(net.minecraft.registry.RegistryKeys.ITEM,net.minecraft.util.Identifier.of("witchersbestiary","basilisk_cooked_meat"))))return 6;
@@ -93,25 +95,13 @@ public final class InfernalBasiliskEntity extends TameableEntity implements GeoE
     @Override public ActionResult interactMob(PlayerEntity player,Hand hand){
         var stack=player.getStackInHand(hand);
         if(isTamed()&&isOwner(player)){
-            int healing=foodHealing(stack);
-            if(healing>0){
-                if(hand==Hand.OFF_HAND&&foodHealing(player.getMainHandStack())>0)return ActionResult.PASS;
-                if(!getWorld().isClient&&getHealth()<getMaxHealth()&&lastFeedTick!=getWorld().getTime()){
-                    float before=getHealth();heal(healing);
-                    if(getHealth()>before){
-                        lastFeedTick=getWorld().getTime();if(!player.isCreative())stack.decrement(1);
-                        playSound(SoundEvents.ENTITY_GENERIC_EAT,.7f,.75f);
-                    }
-                }
-                return ActionResult.success(getWorld().isClient);
-            }
-            // Let the normal second-hand pass feed before an empty-main-hand mount/mode action.
-            if(hand==Hand.MAIN_HAND&&stack.isEmpty()&&foodHealing(player.getOffHandStack())>0)return ActionResult.PASS;
+            var feeding=feedingCooldown.interact(this,player,hand,getOwnerUuid(),InfernalBasiliskEntity::foodHealing);
+            if(feeding!=null)return feeding;
         }
         if(hand!=Hand.MAIN_HAND)return ActionResult.PASS;
         if(!isTamed()&&stack.isOf(ModItems.MOLTEN_HEART)){
             if(exhaustedTicks()==0){if(!getWorld().isClient)player.sendMessage(Text.translatable("message.witchersbestiary.basilisk_weaken"),true);return ActionResult.FAIL;}
-            if(!getWorld().isClient){setTamed(true,true);setOwner(player);setPersistent();setHealth(60);dataTracker.set(EXHAUSTED,0);setMode(Mode.FOLLOW);if(!player.isCreative())stack.decrement(1);getWorld().sendEntityStatus(this,EntityStatuses.ADD_POSITIVE_PLAYER_REACTION_PARTICLES);triggerAnim("action","taming");}
+            if(!getWorld().isClient){setTamed(true,true);setOwner(player);com.witchersbestiary.combat.ProgressiveDifficulty.refresh(this);setPersistent();setHealth(60);dataTracker.set(EXHAUSTED,0);setMode(Mode.FOLLOW);if(!player.isCreative())stack.decrement(1);getWorld().sendEntityStatus(this,EntityStatuses.ADD_POSITIVE_PLAYER_REACTION_PARTICLES);}
             return ActionResult.success(getWorld().isClient);
         }
         if(isTamed()&&isOwner(player)){
@@ -148,48 +138,91 @@ public final class InfernalBasiliskEntity extends TameableEntity implements GeoE
     @Override public void tick(){
         super.tick();if(getWorld().isClient)return;
         if(cooldown>0)cooldown--;if(exhaustionCooldown>0)exhaustionCooldown--;
+        if(threatCooldown>0)threatCooldown--;
+        setAttacking(getTarget()!=null&&exhaustedTicks()==0&&getControllingPassenger()==null);
+        if(isAlive()&&onLava()&&age%12==0&&getVelocity().horizontalLengthSquared()>.009&&getWorld() instanceof ServerWorld world){
+            world.spawnParticles(net.minecraft.particle.ParticleTypes.LAVA,getX(),getY()+.12,getZ(),2,.75,.08,.9,.02);
+            world.spawnParticles(net.minecraft.particle.ParticleTypes.SMOKE,getX(),getY()+.14,getZ(),3,.75,.14,.9,.02);
+        }
         if(exhaustedTicks()>0){dataTracker.set(EXHAUSTED,exhaustedTicks()-1);getNavigation().stop();setTarget(null);setVelocity(0,getVelocity().y,0);}
-        else if(!isTamed()&&isAlive()&&getHealth()<=25&&exhaustionCooldown==0){dataTracker.set(EXHAUSTED,160);exhaustionCooldown=600;setTarget(null);getNavigation().stop();cancelCombatForStun();triggerAnim("action","taming");}
+        else if(!isTamed()&&isAlive()&&getHealth()<=25&&exhaustionCooldown==0){dataTracker.set(EXHAUSTED,160);exhaustionCooldown=600;setTarget(null);getNavigation().stop();cancelCombatForStun();}
         if(getControllingPassenger()!=null){getNavigation().stop();setTarget(null);}
     }
     private void combatTick(){
         var target=getTarget();if(target==null)return;motion.sample(this,target);
         if(action==0){
             if(CombatMotion.distance(this,target)>3.2||!CombatMotion.meleeHeight(this,target)||!canSee(target)){
-                if(age%6==0){Vec3d lead=motion.lead(target,5,.8);getNavigation().startMovingTo(lead.x,lead.y,lead.z,1.15);}CombatMotion.face(this,target.getPos(),10);return;
+                if(age%6==0){Vec3d lead=motion.lead(target,5,.8);if(!getNavigation().startMovingTo(lead.x,lead.y,lead.z,1.15))getNavigation().startMovingTo(target,1.15);}CombatMotion.face(this,target.getPos(),10);return;
             }
-            if(cooldown>0){CombatMotion.face(this,target.getPos(),8);return;}
-            Vec3d delta=target.getPos().subtract(getPos()).multiply(1,0,1).normalize();action=delta.dotProduct(Vec3d.fromPolar(0,getYaw()))<-.25?2:random.nextInt(5)==0?3:1;
-            actionTick=0;contacted=false;committedTarget=target.getUuid();committed=Vec3d.fromPolar(0,getYaw());getNavigation().stop();triggerAnim("action",action==2?"tail":action==3?"roar":"bite");
+            if(cooldown>0){getNavigation().stop();CombatMotion.face(this,target.getPos(),8);return;}
+            Vec3d delta=target.getPos().subtract(getPos()).multiply(1,0,1).normalize();
+            if(delta.dotProduct(Vec3d.fromPolar(0,getYaw()))<-.25)action=TAIL;
+            else if(!isTamed()&&target instanceof PlayerEntity&&threatCooldown==0){
+                action=THREAT;
+                threatCooldown=420;
+            }else action=random.nextInt(5)==0?ROAR:BITE;
+            actionTick=0;contacted=false;committedTarget=target.getUuid();committed=Vec3d.fromPolar(0,getYaw());getNavigation().stop();
+            triggerAnim("action",switch(action){case TAIL->"tail";case ROAR->"roar";case THREAT->"threat";default->"bite";});
         }
         actionTick++;setVelocity(0,getVelocity().y,0);getNavigation().stop();
-        if(actionTick<=6&&action!=2)committed=CombatMotion.face(this,motion.lead(target,3,.4),9);else CombatMotion.holdFacing(this,committed);
-        int impact=action==2?14:action==3?18:12;
+        if(actionTick<=6&&action!=TAIL)committed=CombatMotion.face(this,motion.lead(target,3,.4),9);else CombatMotion.holdFacing(this,committed);
+        if(action==THREAT){
+            if(actionTick==11){
+                playSound(SoundEvents.ENTITY_RAVAGER_ROAR,1,.62f);
+                if(getWorld() instanceof ServerWorld world){
+                    Vec3d mouth=getPos().add(committed.multiply(2.5)).add(0,1.75,0);
+                    world.spawnParticles(net.minecraft.particle.ParticleTypes.SMOKE,mouth.x,mouth.y,mouth.z,7,.2,.13,.2,.025);
+                    world.spawnParticles(net.minecraft.particle.ParticleTypes.SMALL_FLAME,mouth.x,mouth.y,mouth.z,2,.1,.1,.1,.018);
+                }
+            }
+            if(actionTick>=23)finishAttack();
+            return;
+        }
+        int impact=action==TAIL?14:action==ROAR?18:12;
         if(!contacted&&actionTick>=impact&&actionTick<=impact+2&&target.getUuid().equals(committedTarget)){
-            Vec3d direction=action==2?committed.negate():committed;
-            if(CombatMotion.contact(this,target,direction,action==2?3.6:3.2,action==2?0:.35)){
-                contacted=true;boolean hit=target.damage(getDamageSources().mobAttack(this),action==2?8:action==3?3:10);
-                if(hit)target.takeKnockback(action==1?.35:.8,getX()-target.getX(),getZ()-target.getZ());
+            Vec3d direction=action==TAIL?committed.negate():committed;
+            if(CombatMotion.contact(this,target,direction,action==TAIL?3.6:3.2,action==TAIL?0:.35)){
+                contacted=true;boolean hit=target.damage(getDamageSources().mobAttack(this),action==TAIL?8:action==ROAR?3:10);
+                if(hit)target.takeKnockback(action==BITE?.35:.8,getX()-target.getX(),getZ()-target.getZ());
             }
         }
-        if(actionTick==impact)playSound(action==3?SoundEvents.ENTITY_RAVAGER_ROAR:SoundEvents.ENTITY_GENERIC_BIG_FALL,.8f,.65f);
-        if(actionTick>=impact+14){action=0;cooldown=actionTick+12;}
+        if(actionTick==impact)playSound(action==ROAR?SoundEvents.ENTITY_RAVAGER_ROAR:SoundEvents.ENTITY_GENERIC_BIG_FALL,.8f,.65f);
+        if(actionTick>=impact+14)finishAttack();
+    }
+
+    private void finishAttack(){
+        cooldown=action==ROAR?12:0;
+        action=0;
+        actionTick=0;
+        committedTarget=null;
+        stopTriggeredAnim("action",null);
+    }
+    @Override public void onDeath(DamageSource source){
+        if(!getWorld().isClient)stopTriggeredAnim("action",null);
+        super.onDeath(source);
     }
     @Override public boolean damage(DamageSource source,float amount){boolean result=super.damage(source,amount);if(result&&isAlive()&&action==0&&exhaustedTicks()==0)triggerAnim("action","hurt");return result;}
-    @Override public void writeCustomDataToNbt(NbtCompound n){super.writeCustomDataToNbt(n);n.putBoolean("BasiliskSaddled",isSaddled());n.putInt("BasiliskMode",mode().ordinal());n.putInt("BasiliskExhausted",exhaustedTicks());n.putInt("BasiliskExhaustionCooldown",exhaustionCooldown);}
-    @Override public void readCustomDataFromNbt(NbtCompound n){super.readCustomDataFromNbt(n);dataTracker.set(SADDLED,n.getBoolean("BasiliskSaddled"));setMode(Mode.values()[Math.clamp(n.getInt("BasiliskMode"),0,Mode.values().length-1)]);dataTracker.set(EXHAUSTED,Math.clamp(n.getInt("BasiliskExhausted"),0,160));exhaustionCooldown=Math.clamp(n.getInt("BasiliskExhaustionCooldown"),0,600);}
+    @Override public void writeCustomDataToNbt(NbtCompound n){super.writeCustomDataToNbt(n);n.putBoolean("BasiliskSaddled",isSaddled());n.putInt("BasiliskMode",mode().ordinal());n.putInt("BasiliskExhausted",exhaustedTicks());n.putInt("BasiliskThreatCooldown",threatCooldown);n.putInt("BasiliskExhaustionCooldown",exhaustionCooldown);}
+    @Override public void readCustomDataFromNbt(NbtCompound n){super.readCustomDataFromNbt(n);dataTracker.set(SADDLED,n.getBoolean("BasiliskSaddled"));setMode(Mode.values()[Math.clamp(n.getInt("BasiliskMode"),0,Mode.values().length-1)]);dataTracker.set(EXHAUSTED,Math.clamp(n.getInt("BasiliskExhausted"),0,160));exhaustionCooldown=Math.clamp(n.getInt("BasiliskExhaustionCooldown"),0,600);threatCooldown=Math.clamp(n.getInt("BasiliskThreatCooldown"),0,420);}
     @Override public CombatState getCombatState(){return action==0?getTarget()==null?CombatState.IDLE:CombatState.CHASE:actionTick<12?CombatState.ATTACK_WINDUP:actionTick<17?CombatState.ATTACK_ACTIVE:CombatState.ATTACK_RECOVERY;}
-    @Override public void cancelCombatForStun(){action=0;actionTick=0;committedTarget=null;cooldown=Math.max(cooldown,15);}
+    @Override public void cancelCombatForStun(){if(action!=0&&!getWorld().isClient)stopTriggeredAnim("action",null);action=0;actionTick=0;committedTarget=null;cooldown=Math.max(cooldown,15);}
     @Override public boolean trackedStun(){return dataTracker.get(STUN);}
     @Override public void setTrackedStun(boolean value){dataTracker.set(STUN,value);}
     @Override public AnimatableInstanceCache getAnimatableInstanceCache(){return cache;}
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers){
-        controllers.add(new AnimationController<>(this,"movement",3,state->{
+        var controller=new AnimationController<>(this,"action",3,state->{
+            var active=state.getController();
+            boolean triggered=active.getTriggeredAnimation()!=null&&isAlive()&&exhaustedTicks()==0;
+            active.transitionLength(triggered?0:3);
+            if(triggered)return PlayState.CONTINUE;
             if(!isAlive())return state.setAndContinue(RawAnimation.begin().thenPlayAndHold("animation.infernal_basilisk.death"));
-            String clip=!isAlive()?"death":exhaustedTicks()>0?"taming":onLava()?"lava_swim":hasPassengers()?state.isMoving()?"mounted_move":"mounted_idle":state.isMoving()?getTarget()!=null?"run":"walk":"idle";
+            String clip=exhaustedTicks()>0?"taming":onLava()?state.isMoving()?"lava_swim":"lava_idle":
+                    hasPassengers()?state.isMoving()?"mounted_move":"mounted_idle":state.isMoving()?isAttacking()?"run":"walk":"idle";
             return state.setAndContinue(RawAnimation.begin().thenLoop("animation.infernal_basilisk."+clip));
-        }));
-        var attack=new AnimationController<>(this,"action",0,state->PlayState.STOP);
-        for(String name:new String[]{"bite","tail","roar","hurt","taming"})attack.triggerableAnim(name,RawAnimation.begin().thenPlay("animation.infernal_basilisk."+name));controllers.add(attack);
+        });
+        controller.receiveTriggeredAnimations();
+        for(String name:new String[]{"bite","tail","roar","threat","hurt"})
+            controller.triggerableAnim(name,RawAnimation.begin().thenPlay("animation.infernal_basilisk."+name));
+        controllers.add(controller);
     }
 }

@@ -1,0 +1,57 @@
+{
+  "quest": "seventh_name:seventh_name",
+  "npc": "seventh_name:prokhor",
+  "template": "seventh_name:mausoleum_auto",
+  "actor": {
+    "x": 5,
+    "y": 9,
+    "z": 28
+  },
+  "entrance": {
+    "x": 6,
+    "y": 9,
+    "z": 29
+  },
+  "facing": 0,
+  "biomes": "seventh_name:mausoleum_biomes",
+  "revision": 1,
+  "maxGrade": 3,
+  "automatic": {
+    "buried": true,
+    "strideChunks": 3,
+    "separationBlocks": 192,
+    "companions": [
+      {
+        "profile": "seventh_name:yarina",
+        "point": {
+          "x": 8,
+          "y": 9,
+          "z": 28
+        },
+        "facing": 0
+      }
+    ],
+    "access": [
+      {
+        "x": 6,
+        "y": 9,
+        "z": 28
+      },
+      {
+        "x": 6,
+        "y": 9,
+        "z": 27
+      },
+      {
+        "x": 6,
+        "y": 9,
+        "z": 26
+      },
+      {
+        "x": 6,
+        "y": 9,
+        "z": 25
+      }
+    ]
+  }
+}

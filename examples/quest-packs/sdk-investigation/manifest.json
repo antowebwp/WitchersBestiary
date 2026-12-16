@@ -1,0 +1,10 @@
+{
+  "id": "sdk_investigation:template",
+  "name": "Evidence template",
+  "version": "1.0.0",
+  "requires": {
+    "minecraft": "1.21.1",
+    "witchersbestiary": "0.23.0"
+  },
+  "clientPack": "sdk_investigation:translations"
+}

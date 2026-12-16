@@ -1,0 +1,19 @@
+{
+  "name": "Sign mastery",
+  "category": "witchersbestiary:signs",
+  "icon": "witchersbestiary:bestiary",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Hold R and open Mastery of Signs to configure Tap and Hold per sign. Tap G or hold it for about 0.4 seconds. Basic signs can still be learned from this Bestiary."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "With Pufferfish’s Skills, open its tree from the loadout. Combat XP awards points in Mastery of Signs. Select an unlocked technique, then assign it to Tap or Hold. Sustained Shield needs Hold."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Without Pufferfish’s Skills, use the local mastery tabs. Eligible sign combat and contracts award points. Unlock a sign’s second alternate form to gain access to its new specialization."
+    }
+  ]
+}

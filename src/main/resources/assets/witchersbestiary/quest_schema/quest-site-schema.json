@@ -1,0 +1,144 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "quest",
+    "npc",
+    "template",
+    "actor",
+    "entrance",
+    "facing",
+    "biomes"
+  ],
+  "properties": {
+    "quest": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$"
+    },
+    "npc": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$"
+    },
+    "template": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$"
+    },
+    "actor": {
+      "$ref": "#/$defs/point"
+    },
+    "entrance": {
+      "$ref": "#/$defs/point"
+    },
+    "facing": {
+      "type": "integer",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "biomes": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$"
+    },
+    "legacyStorage": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 255
+    },
+    "maxGrade": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "automatic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "buried",
+        "strideChunks",
+        "separationBlocks"
+      ],
+      "properties": {
+        "buried": {
+          "type": "boolean"
+        },
+        "strideChunks": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 32
+        },
+        "separationBlocks": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 2048
+        },
+        "access": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "companions": {
+          "type": "array",
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "profile",
+              "point",
+              "facing"
+            ],
+            "properties": {
+              "profile": {
+                "type": "string",
+                "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$"
+              },
+              "point": {
+                "$ref": "#/$defs/point"
+              },
+              "facing": {
+                "type": "integer",
+                "minimum": -180,
+                "maximum": 180
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Witcher's Bestiary Quest Site",
+  "$defs": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 63
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31
+        },
+        "z": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 63
+        }
+      }
+    }
+  }
+}

@@ -6,12 +6,25 @@
     {
       "type": "patchouli:entity",
       "entity": "witchersbestiary:rock_troll",
-      "scale": 0.6,
-      "text": "Rock Troll"
+      "scale": 0.43,
+      "text": "The broad shoulders shelter a low seat behind the troll’s head. Moss roots between chipped stone plates."
     },
     {
       "type": "patchouli:text",
-      "text": "A neutral mountain ogroid. Retaliates when attacked. Watch the wind-up before heavy punches, thrown rocks and ground stomps. Its frontal guard reduces damage. Interact with empty hands, then sneak-interact to confirm a nonfatal fist fight. Victories award 90 crowns with a personal one-day cooldown for this troll. Rematches remain available for training."
-    }
+      "text": "A neutral mountain ogroid. Retaliates when attacked. Watch the wind-up before heavy punches, thrown rocks and ground stomps. Its frontal guard reduces damage. A wild troll can close the distance while preparing to attack again. Interact with empty hands, then sneak-interact to confirm a nonfatal fist fight. Victories award 90 crowns with a personal one-day cooldown for this troll. Rematches remain available for training."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Look for solitary Rock Trolls on exposed mountain slopes and windswept hills, including crags, highlands and jade cliffs in Biomes O’ Plenty. Their stone plates reduce ordinary physical damage."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "After a victory, sneak-interact with empty hands within five minutes to befriend the troll. Keep your main hand empty and interact normally to cycle follow, wait and guard. Feed a hurt companion its usual troll food."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sneak-interact with both hands empty after taming, then release sneak to mount. Sneak to dismount. Tap Legendary Ability to sweep enemies in front of you. Hold and release to throw a rock. Nearby targets take impact damage if the stone lands on their side of a wall."
+    },
+    {"type": "patchouli:text", "text": "Wild trolls gain health, damage and armor penetration every 25 Overworld days by default. The fraction of health remaining carries over when the stage changes. Taming removes these bonuses. Mounted strikes receive no wild bonus."}
   ]
 }

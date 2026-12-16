@@ -1,0 +1,14 @@
+{
+  "id": "example:halvar",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_halvar",
+  "name": "Хальвар",
+  "line": "Я караулю мост. Если дальше покажется туман, держись каменных вех.",
+  "appearance": {
+    "body": "male",
+    "face": "male_01",
+    "hair": "hood",
+    "outfit": "guard",
+    "accessories": []
+  }
+}

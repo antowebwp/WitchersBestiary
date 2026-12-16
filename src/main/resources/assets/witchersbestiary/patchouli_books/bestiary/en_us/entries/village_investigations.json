@@ -1,0 +1,23 @@
+{
+  "name": "Village Investigations",
+  "category": "witchersbestiary:hunter_guide",
+  "icon": "minecraft:compass",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A gold mark above a villager points to a story from an installed Quest Pack. Right-click and choose Talk or Trade. A pale mark points to the next witness. Use the journal to track your investigation."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use $(k:key.witchersbestiary.senses) to reveal evidence. Follow the journal’s directions, then aim at the outlined ground to examine the trace. Encounters count only their bound monsters. A village story can resume where you left off."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The journal counts eligible items you carry. A villager can ask to see them or ask you to confirm a hand-in. Read the reply before choosing. Changed items such as renamed or enchanted gear are excluded from ordinary requests."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A villager pauses and faces you while you speak. Close the dialogue to let them resume their routine. Nearby danger or leaving the conversation range ends the dialogue. The portrait uses the appearance of the person you are speaking with."
+    }
+  ]
+}

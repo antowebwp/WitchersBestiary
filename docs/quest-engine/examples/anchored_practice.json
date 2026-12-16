@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "example:anchored_practice",
+  "type": "PERSONAL",
+  "title": "Anchor practice",
+  "description": "Check the storehouse and clear its guard.",
+  "npc": {
+    "entity": "witchersbestiary:story_npc",
+    "tag": "wb_anchor_keeper"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "example:anchor_storehouse"
+  },
+  "repeatable": true,
+  "start": "search",
+  "nodes": [
+    {
+      "id": "search",
+      "line": "Read the marked stone, then examine the mossy clue with Witcher Senses.",
+      "checkpoint": true,
+      "objectives": [
+        {
+          "type": "read_document",
+          "label": "Read the inscription",
+          "count": 1,
+          "target": "example:anchor_document",
+          "document": {
+            "title": "Storehouse ledger",
+            "text": "A guard is posted at the far end."
+          },
+          "site": {
+            "anchor": "example:anchored_practice",
+            "x": 2,
+            "y": 0,
+            "z": 0,
+            "block": "minecraft:chiseled_stone_bricks"
+          }
+        },
+        {
+          "type": "investigate_clue",
+          "label": "Inspect mossy stone",
+          "count": 1,
+          "target": "example:anchor_clue",
+          "site": {
+            "anchor": "example:anchored_practice",
+            "x": 4,
+            "y": 0,
+            "z": 0,
+            "block": "minecraft:mossy_cobblestone"
+          }
+        }
+      ],
+      "choices": [
+        {
+          "label": "Clear the guard.",
+          "next": "fight"
+        }
+      ]
+    },
+    {
+      "id": "fight",
+      "line": "Defeat the guard and return to me.",
+      "objectives": [
+        {
+          "type": "kill",
+          "label": "Defeat the guard",
+          "entity": "minecraft:husk",
+          "count": 1,
+          "instanceBound": true,
+          "targetTag": "guard"
+        }
+      ],
+      "onEnter": [
+        {
+          "type": "spawn_enemy",
+          "tag": "guard",
+          "entity": "minecraft:husk",
+          "site": {
+            "anchor": "example:anchored_practice",
+            "x": 7,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "choices": [
+        {
+          "label": "The guard is gone.",
+          "ending": {
+            "id": "cleared",
+            "text": "The storehouse is safe.",
+            "crowns": 4,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ],
+  "location": {
+    "npcs": [
+      {
+        "profile": "example:anchor_keeper",
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    ],
+    "blocks": [
+      {
+        "x": 2,
+        "y": 0,
+        "z": 0,
+        "block": "minecraft:chiseled_stone_bricks"
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "z": 0,
+        "block": "minecraft:mossy_cobblestone"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "witchersbestiary:wolf_mastercrafted_template"
+  },
+  "base": {
+    "item": "witchersbestiary:wolf_enhanced_helmet"
+  },
+  "addition": {
+    "item": "witchersbestiary:fiend_horn"
+  },
+  "result": {
+    "id": "witchersbestiary:wolf_mastercrafted_helmet"
+  }
+}

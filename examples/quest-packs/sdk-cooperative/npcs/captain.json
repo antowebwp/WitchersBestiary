@@ -1,0 +1,17 @@
+{
+  "id": "sdk_cooperative:captain",
+  "quest": "sdk_cooperative:quest",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "starter",
+  "name": {
+    "key": "quest.sdk_cooperative.captain",
+    "fallback": "Patrol captain"
+  },
+  "appearance": {
+    "body": "male",
+    "face": "male_01",
+    "hair": "hood",
+    "outfit": "guard",
+    "accessories": []
+  }
+}

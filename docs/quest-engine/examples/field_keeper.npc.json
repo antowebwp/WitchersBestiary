@@ -1,0 +1,16 @@
+{
+  "id": "example:field_keeper",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_field_keeper",
+  "name": "Keeper",
+  "quest": "example:cooperative_field_trial",
+  "appearance": {
+    "body": "female",
+    "face": "female_02",
+    "hair": "loose_brown",
+    "outfit": "traveler",
+    "accessories": [
+      "scarf"
+    ]
+  }
+}

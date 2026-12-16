@@ -34,7 +34,7 @@ public final class RelictElixirItem extends Item {
     }
     @Override public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
         if (world.isClient) return stack;
-        user.addStatusEffect(new StatusEffectInstance(ModEffects.RELICT_HUNTER, DURATION, 0));
+        user.addStatusEffect(new StatusEffectInstance(ModEffects.RELICT_HUNTER,com.witchersbestiary.equipment.armory.SchoolArmor.elixirDuration(user,RelictElixirItem.DURATION), 0));
         user.emitGameEvent(GameEvent.DRINK);
         if (user instanceof PlayerEntity player) {
             if (player instanceof ServerPlayerEntity serverPlayer) Criteria.CONSUME_ITEM.trigger(serverPlayer, stack);

@@ -1,0 +1,1127 @@
+{
+  "intensity": {
+    "title": {
+      "translate": "sign.tree.intensity"
+    },
+    "description": {
+      "translate": "sign.tree.intensity.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bestiary"
+      }
+    },
+    "cost": 1
+  },
+  "concentration": {
+    "title": {
+      "translate": "sign.tree.concentration"
+    },
+    "description": {
+      "translate": "sign.tree.concentration.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bestiary"
+      }
+    },
+    "cost": 1
+  },
+  "reach": {
+    "title": {
+      "translate": "sign.tree.reach"
+    },
+    "description": {
+      "translate": "sign.tree.reach.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bestiary"
+      }
+    },
+    "cost": 1
+  },
+  "recovery": {
+    "title": {
+      "translate": "sign.tree.recovery"
+    },
+    "description": {
+      "translate": "sign.tree.recovery.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bestiary"
+      }
+    },
+    "cost": 1
+  },
+  "sustained": {
+    "title": {
+      "translate": "sign.tree.sustained"
+    },
+    "description": {
+      "translate": "sign.tree.sustained.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "witchersbestiary:bestiary"
+      }
+    },
+    "cost": 1
+  },
+  "igni_power": {
+    "title": {
+      "translate": "sign.tree.igni_power"
+    },
+    "description": {
+      "translate": "sign.tree.igni_power.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "cost": 1
+  },
+  "igni_duration": {
+    "title": {
+      "translate": "sign.tree.igni_duration"
+    },
+    "description": {
+      "translate": "sign.tree.igni_duration.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "cost": 1
+  },
+  "igni_range": {
+    "title": {
+      "translate": "sign.tree.igni_range"
+    },
+    "description": {
+      "translate": "sign.tree.igni_range.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "cost": 1
+  },
+  "igni_effect": {
+    "title": {
+      "translate": "sign.tree.igni_effect"
+    },
+    "description": {
+      "translate": "sign.tree.igni_effect.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "cost": 1
+  },
+  "igni_technique": {
+    "title": {
+      "translate": "sign.mastery.form.igni.4"
+    },
+    "description": {
+      "translate": "sign.tree.igni_technique.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "cost": 1
+  },
+  "igni_technique_1": {
+    "title": {
+      "translate": "sign.mastery.form.igni.1"
+    },
+    "description": {
+      "translate": "sign.tree.igni_technique_1.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "cost": 1
+  },
+  "igni_technique_2": {
+    "title": {
+      "translate": "sign.mastery.form.igni.2"
+    },
+    "description": {
+      "translate": "sign.tree.igni_technique_2.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "cost": 1
+  },
+  "igni_technique_3": {
+    "title": {
+      "translate": "sign.mastery.form.igni.3"
+    },
+    "description": {
+      "translate": "sign.tree.igni_technique_3.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "cost": 1
+  },
+  "aard_power": {
+    "title": {
+      "translate": "sign.tree.aard_power"
+    },
+    "description": {
+      "translate": "sign.tree.aard_power.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:breeze_rod"
+      }
+    },
+    "cost": 1
+  },
+  "aard_effect": {
+    "title": {
+      "translate": "sign.tree.aard_effect"
+    },
+    "description": {
+      "translate": "sign.tree.aard_effect.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:breeze_rod"
+      }
+    },
+    "cost": 1
+  },
+  "aard_range": {
+    "title": {
+      "translate": "sign.tree.aard_range"
+    },
+    "description": {
+      "translate": "sign.tree.aard_range.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:breeze_rod"
+      }
+    },
+    "cost": 1
+  },
+  "aard_duration": {
+    "title": {
+      "translate": "sign.tree.aard_duration"
+    },
+    "description": {
+      "translate": "sign.tree.aard_duration.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:breeze_rod"
+      }
+    },
+    "cost": 1
+  },
+  "aard_technique": {
+    "title": {
+      "translate": "sign.mastery.form.aard.4"
+    },
+    "description": {
+      "translate": "sign.tree.aard_technique.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:breeze_rod"
+      }
+    },
+    "cost": 1
+  },
+  "aard_technique_1": {
+    "title": {
+      "translate": "sign.mastery.form.aard.1"
+    },
+    "description": {
+      "translate": "sign.tree.aard_technique_1.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:breeze_rod"
+      }
+    },
+    "cost": 1
+  },
+  "aard_technique_2": {
+    "title": {
+      "translate": "sign.mastery.form.aard.2"
+    },
+    "description": {
+      "translate": "sign.tree.aard_technique_2.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:breeze_rod"
+      }
+    },
+    "cost": 1
+  },
+  "aard_technique_3": {
+    "title": {
+      "translate": "sign.mastery.form.aard.3"
+    },
+    "description": {
+      "translate": "sign.tree.aard_technique_3.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:breeze_rod"
+      }
+    },
+    "cost": 1
+  },
+  "quen_power": {
+    "title": {
+      "translate": "sign.tree.quen_power"
+    },
+    "description": {
+      "translate": "sign.tree.quen_power.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "cost": 1
+  },
+  "quen_effect": {
+    "title": {
+      "translate": "sign.tree.quen_effect"
+    },
+    "description": {
+      "translate": "sign.tree.quen_effect.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "cost": 1
+  },
+  "quen_cost": {
+    "title": {
+      "translate": "sign.tree.quen_cost"
+    },
+    "description": {
+      "translate": "sign.tree.quen_cost.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "cost": 1
+  },
+  "quen_duration": {
+    "title": {
+      "translate": "sign.tree.quen_duration"
+    },
+    "description": {
+      "translate": "sign.tree.quen_duration.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "cost": 1
+  },
+  "quen_technique": {
+    "title": {
+      "translate": "sign.mastery.form.quen.4"
+    },
+    "description": {
+      "translate": "sign.tree.quen_technique.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "cost": 1
+  },
+  "quen_technique_1": {
+    "title": {
+      "translate": "sign.mastery.form.quen.1"
+    },
+    "description": {
+      "translate": "sign.tree.quen_technique_1.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "cost": 1
+  },
+  "quen_technique_2": {
+    "title": {
+      "translate": "sign.mastery.form.quen.2"
+    },
+    "description": {
+      "translate": "sign.tree.quen_technique_2.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "cost": 1
+  },
+  "quen_technique_3": {
+    "title": {
+      "translate": "sign.mastery.form.quen.3"
+    },
+    "description": {
+      "translate": "sign.tree.quen_technique_3.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:shield"
+      }
+    },
+    "cost": 1
+  },
+  "yrden_duration": {
+    "title": {
+      "translate": "sign.tree.yrden_duration"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_duration.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "cost": 1
+  },
+  "yrden_effect": {
+    "title": {
+      "translate": "sign.tree.yrden_effect"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_effect.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "cost": 1
+  },
+  "yrden_range": {
+    "title": {
+      "translate": "sign.tree.yrden_range"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_range.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "cost": 1
+  },
+  "yrden_power": {
+    "title": {
+      "translate": "sign.tree.yrden_power"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_power.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "cost": 1
+  },
+  "yrden_technique": {
+    "title": {
+      "translate": "sign.mastery.form.yrden.4"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_technique.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "cost": 1
+  },
+  "yrden_technique_1": {
+    "title": {
+      "translate": "sign.mastery.form.yrden.1"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_technique_1.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "cost": 1
+  },
+  "yrden_technique_2": {
+    "title": {
+      "translate": "sign.mastery.form.yrden.2"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_technique_2.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "cost": 1
+  },
+  "yrden_technique_3": {
+    "title": {
+      "translate": "sign.mastery.form.yrden.3"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_technique_3.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "cost": 1
+  },
+  "axii_range": {
+    "title": {
+      "translate": "sign.tree.axii_range"
+    },
+    "description": {
+      "translate": "sign.tree.axii_range.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "cost": 1
+  },
+  "axii_duration": {
+    "title": {
+      "translate": "sign.tree.axii_duration"
+    },
+    "description": {
+      "translate": "sign.tree.axii_duration.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "cost": 1
+  },
+  "axii_effect": {
+    "title": {
+      "translate": "sign.tree.axii_effect"
+    },
+    "description": {
+      "translate": "sign.tree.axii_effect.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "cost": 1
+  },
+  "axii_cost": {
+    "title": {
+      "translate": "sign.tree.axii_cost"
+    },
+    "description": {
+      "translate": "sign.tree.axii_cost.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "cost": 1
+  },
+  "axii_technique": {
+    "title": {
+      "translate": "sign.mastery.form.axii.4"
+    },
+    "description": {
+      "translate": "sign.tree.axii_technique.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "cost": 1
+  },
+  "axii_technique_1": {
+    "title": {
+      "translate": "sign.mastery.form.axii.1"
+    },
+    "description": {
+      "translate": "sign.tree.axii_technique_1.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "cost": 1
+  },
+  "axii_technique_2": {
+    "title": {
+      "translate": "sign.mastery.form.axii.2"
+    },
+    "description": {
+      "translate": "sign.tree.axii_technique_2.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "cost": 1
+  },
+  "axii_technique_3": {
+    "title": {
+      "translate": "sign.mastery.form.axii.3"
+    },
+    "description": {
+      "translate": "sign.tree.axii_technique_3.tip"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "cost": 1
+  },
+  "igni_range_asc": {
+    "title": {
+      "translate": "sign.tree.igni_range_asc"
+    },
+    "description": {
+      "translate": "sign.tree.igni_range_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spyglass"
+      }
+    }
+  },
+  "igni_duration_asc": {
+    "title": {
+      "translate": "sign.tree.igni_duration_asc"
+    },
+    "description": {
+      "translate": "sign.tree.igni_duration_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    }
+  },
+  "igni_cost_asc": {
+    "title": {
+      "translate": "sign.tree.igni_cost_asc"
+    },
+    "description": {
+      "translate": "sign.tree.igni_cost_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    }
+  },
+  "igni_regen_asc": {
+    "title": {
+      "translate": "sign.tree.igni_regen_asc"
+    },
+    "description": {
+      "translate": "sign.tree.igni_regen_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glow_berries"
+      }
+    }
+  },
+  "igni_power_asc": {
+    "title": {
+      "translate": "sign.tree.igni_power_asc"
+    },
+    "description": {
+      "translate": "sign.tree.igni_power_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    }
+  },
+  "igni_effect_asc": {
+    "title": {
+      "translate": "sign.tree.igni_effect_asc"
+    },
+    "description": {
+      "translate": "sign.tree.igni_effect_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    }
+  },
+  "aard_range_asc": {
+    "title": {
+      "translate": "sign.tree.aard_range_asc"
+    },
+    "description": {
+      "translate": "sign.tree.aard_range_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spyglass"
+      }
+    }
+  },
+  "aard_duration_asc": {
+    "title": {
+      "translate": "sign.tree.aard_duration_asc"
+    },
+    "description": {
+      "translate": "sign.tree.aard_duration_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    }
+  },
+  "aard_cost_asc": {
+    "title": {
+      "translate": "sign.tree.aard_cost_asc"
+    },
+    "description": {
+      "translate": "sign.tree.aard_cost_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    }
+  },
+  "aard_regen_asc": {
+    "title": {
+      "translate": "sign.tree.aard_regen_asc"
+    },
+    "description": {
+      "translate": "sign.tree.aard_regen_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glow_berries"
+      }
+    }
+  },
+  "aard_power_asc": {
+    "title": {
+      "translate": "sign.tree.aard_power_asc"
+    },
+    "description": {
+      "translate": "sign.tree.aard_power_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    }
+  },
+  "aard_effect_asc": {
+    "title": {
+      "translate": "sign.tree.aard_effect_asc"
+    },
+    "description": {
+      "translate": "sign.tree.aard_effect_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    }
+  },
+  "quen_range_asc": {
+    "title": {
+      "translate": "sign.tree.quen_range_asc"
+    },
+    "description": {
+      "translate": "sign.tree.quen_range_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spyglass"
+      }
+    }
+  },
+  "quen_duration_asc": {
+    "title": {
+      "translate": "sign.tree.quen_duration_asc"
+    },
+    "description": {
+      "translate": "sign.tree.quen_duration_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    }
+  },
+  "quen_cost_asc": {
+    "title": {
+      "translate": "sign.tree.quen_cost_asc"
+    },
+    "description": {
+      "translate": "sign.tree.quen_cost_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    }
+  },
+  "quen_regen_asc": {
+    "title": {
+      "translate": "sign.tree.quen_regen_asc"
+    },
+    "description": {
+      "translate": "sign.tree.quen_regen_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glow_berries"
+      }
+    }
+  },
+  "quen_power_asc": {
+    "title": {
+      "translate": "sign.tree.quen_power_asc"
+    },
+    "description": {
+      "translate": "sign.tree.quen_power_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    }
+  },
+  "quen_effect_asc": {
+    "title": {
+      "translate": "sign.tree.quen_effect_asc"
+    },
+    "description": {
+      "translate": "sign.tree.quen_effect_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    }
+  },
+  "yrden_range_asc": {
+    "title": {
+      "translate": "sign.tree.yrden_range_asc"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_range_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spyglass"
+      }
+    }
+  },
+  "yrden_duration_asc": {
+    "title": {
+      "translate": "sign.tree.yrden_duration_asc"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_duration_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    }
+  },
+  "yrden_cost_asc": {
+    "title": {
+      "translate": "sign.tree.yrden_cost_asc"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_cost_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    }
+  },
+  "yrden_regen_asc": {
+    "title": {
+      "translate": "sign.tree.yrden_regen_asc"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_regen_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glow_berries"
+      }
+    }
+  },
+  "yrden_power_asc": {
+    "title": {
+      "translate": "sign.tree.yrden_power_asc"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_power_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    }
+  },
+  "yrden_reach_asc": {
+    "title": {
+      "translate": "sign.tree.yrden_reach_asc"
+    },
+    "description": {
+      "translate": "sign.tree.yrden_reach_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    }
+  },
+  "axii_range_asc": {
+    "title": {
+      "translate": "sign.tree.axii_range_asc"
+    },
+    "description": {
+      "translate": "sign.tree.axii_range_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:spyglass"
+      }
+    }
+  },
+  "axii_duration_asc": {
+    "title": {
+      "translate": "sign.tree.axii_duration_asc"
+    },
+    "description": {
+      "translate": "sign.tree.axii_duration_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:clock"
+      }
+    }
+  },
+  "axii_cost_asc": {
+    "title": {
+      "translate": "sign.tree.axii_cost_asc"
+    },
+    "description": {
+      "translate": "sign.tree.axii_cost_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    }
+  },
+  "axii_regen_asc": {
+    "title": {
+      "translate": "sign.tree.axii_regen_asc"
+    },
+    "description": {
+      "translate": "sign.tree.axii_regen_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:glow_berries"
+      }
+    }
+  },
+  "axii_reach_asc": {
+    "title": {
+      "translate": "sign.tree.axii_reach_asc"
+    },
+    "description": {
+      "translate": "sign.tree.axii_reach_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    }
+  },
+  "axii_effect_asc": {
+    "title": {
+      "translate": "sign.tree.axii_effect_asc"
+    },
+    "description": {
+      "translate": "sign.tree.axii_effect_asc.tip"
+    },
+    "cost": 1,
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    }
+  }
+}

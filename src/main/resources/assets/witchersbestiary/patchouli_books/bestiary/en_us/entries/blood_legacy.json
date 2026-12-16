@@ -1,0 +1,38 @@
+{
+  "name": "Blood Legacy",
+  "category": "witchersbestiary:witcher_swords",
+  "icon": "witchersbestiary:blood_legacy",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "witchersbestiary:blood_legacy",
+      "title": "Blood Legacy"
+    },
+    {
+      "type": "witchersbestiary:weapon_balance",
+      "id": "blood_legacy",
+      "profile": "BLOOD_LEGACY",
+      "bomb": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Land 8 damaging Blood Legacy strikes, then press $(k:key.witchersbestiary.legendary_ability) with it in your main hand. The charge is yours and is spent on activation."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The cast releases a 5-block blood wave. Visible enemies take 2% of their max health as base damage and are knocked back. Large enemies and bosses resist most of the push."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "During Bloodlust (10 seconds), Blood Legacy heals 20% of health damage dealt, up to the wielder’s maximum health. The cooldown lasts 30 seconds after Bloodlust ends."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Crimson mist coils around the drawn blade during Bloodlust. Death, changing dimensions or leaving the server ends the effect."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Place the Witcher sword first in an anvil and a diamond or netherite sword second. Preview the compatible enchantments. Taking the result consumes the donor. Enchanted books still work."
+    }
+  ]
+}

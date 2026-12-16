@@ -1,0 +1,23 @@
+{
+  "id": "witchersbestiary:bell_radomir",
+  "entity": "witchersbestiary:story_npc",
+  "tag": "wb_bell_radomir",
+  "name": {
+    "key": "quest.witchersbestiary.bell.npc.radomir",
+    "fallback": "Radomir"
+  },
+  "line": {
+    "key": "quest.witchersbestiary.bell.greeting.radomir",
+    "fallback": "The second one vanished yesterday. The first went after the bell. The second went after him. The chapel was shut in my grandfather's day. There's nothing left to ring, but people still go. Find out why before the next night and I'll pay."
+  },
+  "quest": "witchersbestiary:bell_for_the_dead",
+  "appearance": {
+    "body": "male",
+    "face": "male_01",
+    "hair": "short_gray",
+    "outfit": "peasant",
+    "accessories": [
+      "scarf"
+    ]
+  }
+}

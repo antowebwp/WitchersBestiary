@@ -25,6 +25,11 @@ for role in ['Server', 'One', 'Two']:
     jvm = [f'-Dfabric.dli.config={ROOT}/.gradle/loom-cache/launch.cfg',
            f'-Dfabric.dli.env={env}', f'-Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.Knot{env.capitalize()}',
            f'-Dwitchersbestiary.stage20eOutput={CASE}', '-Xmx2G' if role == 'Server' or os.environ.get('STAGE21I_NETWORK')=='1' else '-Xmx1G']
+    if os.environ.get("STAGE22B_HOTFIX")=="1": jvm += ["-Dwitchersbestiary.stage22bHotfix=true"]
+    if os.environ.get("STAGE22A_MOTION")=="1": jvm += ["-Dwitchersbestiary.stage22aMotion=true"]
+    if os.environ.get("STAGE22A_VISUAL")=="1": jvm += ["-Dwitchersbestiary.stage22aVisual=true"]
+    if os.environ.get("STAGE22R_NETWORK")=="1": jvm += ["-Dwitchersbestiary.stage22rNetwork=true"]
+    if os.environ.get("STAGE22A_NETWORK")=="1": jvm += ["-Dwitchersbestiary.stage22aNetwork=true"]
     if os.environ.get("STAGE21J_NETWORK")=="1": jvm += ["-Dwitchersbestiary.stage21jNetwork=true"]
     if os.environ.get("STAGE21J_RESTART_ONLY")=="1": jvm += ["-Dwitchersbestiary.stage21jRestart=true"]
     if production:
@@ -60,10 +65,16 @@ for role in ['Server', 'One', 'Two']:
         if source_config.is_dir(): shutil.copytree(source_config,cwd/'config',dirs_exist_ok=True)
     if role == 'Server':
         jvm += ['-Dwitchersbestiary.stage21gNetwork=true'] if os.environ.get('STAGE21G_NETWORK')=='1' else ['-Dwitchersbestiary.stage21fNetwork=true'] if os.environ.get('STAGE21F_NETWORK')=='1' else ['-Dwitchersbestiary.stage21eNetwork=true'] if os.environ.get('STAGE21E_NETWORK')=='1' else ['-Dwitchersbestiary.duelNetwork=true'] if os.environ.get('DUEL_NETWORK')=='1' else ['-Dwitchersbestiary.contractReliabilityNetwork=true'] if os.environ.get('CONTRACT_RELIABILITY_NETWORK')=='1' else ['-Dwitchersbestiary.stage21aNetwork=true'] if os.environ.get('STAGE21A_NETWORK')=='1' else ['-Dwitchersbestiary.stage21bNetwork=true'] if os.environ.get('STAGE21B_NETWORK')=='1' else ['-Dwitchersbestiary.stage20eServer=true']
+        if os.environ.get("STAGE22A_NETWORK") == "1":
+            jvm.remove('-Dwitchersbestiary.stage20eServer=true')
         if os.environ.get('STAGE20G_VILLAGE') == '1': jvm += ['-Dwitchersbestiary.stage20gVillage=true']
         args = ['--nogui']
         (cwd / 'eula.txt').write_text('eula=true\n')
         (cwd / 'server.properties').write_text('server-ip=127.0.0.1\nserver-port=25583\nonline-mode=false\nenforce-secure-profile=false\nview-distance=4\nsimulation-distance=4\nmax-players=2\nlevel-name=world\nlevel-seed=202001\nlevel-type=minecraft\\:normal\ngenerate-structures=true\nspawn-protection=0\ndifficulty=normal\nenable-rcon=false\n')
+        if os.environ.get("STAGE22R_NETWORK") == "1":
+            properties = cwd / "server.properties"
+            properties.write_text(properties.read_text().replace("level-type=minecraft\\:normal","level-type=minecraft\\:flat")
+                                  .replace("generate-structures=true","generate-structures=false"))
     else:
         jvm += [f'-Dwitchersbestiary.stage20eClient=WB{role}']
         args = ['--username', f'WB{role}', '--width','1280' if (os.environ.get('DUEL_NETWORK')=='1' or os.environ.get('STAGE21E_NETWORK')=='1' or os.environ.get('STAGE21G_VISUAL')=='1') and role=='Two' else '960','--height','900' if (os.environ.get('DUEL_NETWORK')=='1' or os.environ.get('STAGE21E_NETWORK')=='1' or os.environ.get('STAGE21G_VISUAL')=='1') and role=='Two' else '640']
@@ -120,6 +131,13 @@ if os.environ.get('STAGE21I_RESUME_DIR'):
     for proof in ['signs-resume.json','signs-results.json','stage21i-contracts.json','resume.json']:
         if (previous/proof).is_file(): shutil.copyfile(previous/proof,CASE/proof)
 
+if os.environ.get('STAGE22A_RESUME_DIR'):
+    previous=Path(os.environ['STAGE22A_RESUME_DIR']).resolve()
+    if not previous.is_relative_to(BASE.resolve()) or not (previous/'unicorn-resume.json').is_file():
+        raise RuntimeError('Invalid isolated unicorn resume proof')
+    shutil.copytree(previous/'server/world',CASE/'server/world')
+    shutil.copyfile(previous/'unicorn-resume.json',CASE/'unicorn-resume.json')
+
 if os.environ.get('STAGE21J_RESUME_DIR'):
     previous=Path(os.environ['STAGE21J_RESUME_DIR']).resolve()
     if not previous.is_relative_to(BASE.resolve()) or not (previous/'complete.json').is_file(): raise RuntimeError('Invalid tournament review world')
@@ -133,7 +151,7 @@ try:
     while time.monotonic()-started < 900:
         failures = list(CASE.glob('*.failure.txt')) + list(CASE.glob('*.timeout.txt'))
         if (CASE/'server-failure.json').exists(): failures.append(CASE/'server-failure.json')
-        if (os.environ.get('STAGE21G_NETWORK') == '1' or os.environ.get('STAGE21F_NETWORK') == '1' or os.environ.get('STAGE21E_NETWORK') == '1' or os.environ.get('DUEL_NETWORK') == '1' or os.environ.get('CONTRACT_RELIABILITY_NETWORK') == '1' or os.environ.get('STAGE21A_NETWORK') == '1' or os.environ.get('STAGE21B_NETWORK') == '1') and (CASE/'complete.json').exists() and server.poll() is None:
+        if (os.environ.get('STAGE21G_NETWORK') == '1' or os.environ.get('STAGE21F_NETWORK') == '1' or os.environ.get('STAGE21E_NETWORK') == '1' or os.environ.get('DUEL_NETWORK') == '1' or os.environ.get('CONTRACT_RELIABILITY_NETWORK') == '1' or os.environ.get('STAGE21A_NETWORK') == '1' or os.environ.get('STAGE21B_NETWORK') == '1' or os.environ.get('STAGE22A_NETWORK') == '1') and (CASE/'complete.json').exists() and server.poll() is None:
             try: server.stdin.write(b'stop\n'); server.stdin.flush()
             except OSError: pass
         if any(p.poll() is not None for r,p,l in processes if r != 'Server') and not (CASE/'complete.json').exists(): raise RuntimeError('A native client exited before completion; inspect its log')

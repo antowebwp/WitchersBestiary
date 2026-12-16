@@ -1,48 +1,228 @@
 {
   "variants": {
-    "face=floor,facing=north": {
+    "face=floor,facing=north,skull=0": {
       "model": "witchersbestiary:block/nekker_head"
     },
-    "face=floor,facing=east": {
+    "face=ceiling,facing=north,skull=0": {
+      "model": "witchersbestiary:block/nekker_head"
+    },
+    "face=floor,facing=east,skull=0": {
       "model": "witchersbestiary:block/nekker_head",
       "y": 90
     },
-    "face=floor,facing=south": {
+    "face=ceiling,facing=east,skull=0": {
+      "model": "witchersbestiary:block/nekker_head",
+      "y": 90
+    },
+    "face=floor,facing=south,skull=0": {
       "model": "witchersbestiary:block/nekker_head",
       "y": 180
     },
-    "face=floor,facing=west": {
+    "face=ceiling,facing=south,skull=0": {
+      "model": "witchersbestiary:block/nekker_head",
+      "y": 180
+    },
+    "face=floor,facing=west,skull=0": {
       "model": "witchersbestiary:block/nekker_head",
       "y": 270
     },
-    "face=wall,facing=north": {
+    "face=ceiling,facing=west,skull=0": {
+      "model": "witchersbestiary:block/nekker_head",
+      "y": 270
+    },
+    "face=wall,facing=north,skull=0": {
       "model": "witchersbestiary:block/nekker_head_wall"
     },
-    "face=wall,facing=east": {
+    "face=wall,facing=east,skull=0": {
       "model": "witchersbestiary:block/nekker_head_wall",
       "y": 90
     },
-    "face=wall,facing=south": {
+    "face=wall,facing=south,skull=0": {
       "model": "witchersbestiary:block/nekker_head_wall",
       "y": 180
     },
-    "face=wall,facing=west": {
+    "face=wall,facing=west,skull=0": {
       "model": "witchersbestiary:block/nekker_head_wall",
       "y": 270
     },
-    "face=ceiling,facing=north": {
-      "model": "witchersbestiary:block/nekker_head"
+    "face=floor,facing=north,skull=1": {
+      "model": "witchersbestiary:block/nekker_head_horned"
     },
-    "face=ceiling,facing=east": {
-      "model": "witchersbestiary:block/nekker_head",
+    "face=ceiling,facing=north,skull=1": {
+      "model": "witchersbestiary:block/nekker_head_horned"
+    },
+    "face=floor,facing=east,skull=1": {
+      "model": "witchersbestiary:block/nekker_head_horned",
       "y": 90
     },
-    "face=ceiling,facing=south": {
-      "model": "witchersbestiary:block/nekker_head",
+    "face=ceiling,facing=east,skull=1": {
+      "model": "witchersbestiary:block/nekker_head_horned",
+      "y": 90
+    },
+    "face=floor,facing=south,skull=1": {
+      "model": "witchersbestiary:block/nekker_head_horned",
       "y": 180
     },
-    "face=ceiling,facing=west": {
-      "model": "witchersbestiary:block/nekker_head",
+    "face=ceiling,facing=south,skull=1": {
+      "model": "witchersbestiary:block/nekker_head_horned",
+      "y": 180
+    },
+    "face=floor,facing=west,skull=1": {
+      "model": "witchersbestiary:block/nekker_head_horned",
+      "y": 270
+    },
+    "face=ceiling,facing=west,skull=1": {
+      "model": "witchersbestiary:block/nekker_head_horned",
+      "y": 270
+    },
+    "face=wall,facing=north,skull=1": {
+      "model": "witchersbestiary:block/nekker_head_wall_horned"
+    },
+    "face=wall,facing=east,skull=1": {
+      "model": "witchersbestiary:block/nekker_head_wall_horned",
+      "y": 90
+    },
+    "face=wall,facing=south,skull=1": {
+      "model": "witchersbestiary:block/nekker_head_wall_horned",
+      "y": 180
+    },
+    "face=wall,facing=west,skull=1": {
+      "model": "witchersbestiary:block/nekker_head_wall_horned",
+      "y": 270
+    },
+    "face=floor,facing=north,skull=2": {
+      "model": "witchersbestiary:block/nekker_head_long"
+    },
+    "face=ceiling,facing=north,skull=2": {
+      "model": "witchersbestiary:block/nekker_head_long"
+    },
+    "face=floor,facing=east,skull=2": {
+      "model": "witchersbestiary:block/nekker_head_long",
+      "y": 90
+    },
+    "face=ceiling,facing=east,skull=2": {
+      "model": "witchersbestiary:block/nekker_head_long",
+      "y": 90
+    },
+    "face=floor,facing=south,skull=2": {
+      "model": "witchersbestiary:block/nekker_head_long",
+      "y": 180
+    },
+    "face=ceiling,facing=south,skull=2": {
+      "model": "witchersbestiary:block/nekker_head_long",
+      "y": 180
+    },
+    "face=floor,facing=west,skull=2": {
+      "model": "witchersbestiary:block/nekker_head_long",
+      "y": 270
+    },
+    "face=ceiling,facing=west,skull=2": {
+      "model": "witchersbestiary:block/nekker_head_long",
+      "y": 270
+    },
+    "face=wall,facing=north,skull=2": {
+      "model": "witchersbestiary:block/nekker_head_wall_long"
+    },
+    "face=wall,facing=east,skull=2": {
+      "model": "witchersbestiary:block/nekker_head_wall_long",
+      "y": 90
+    },
+    "face=wall,facing=south,skull=2": {
+      "model": "witchersbestiary:block/nekker_head_wall_long",
+      "y": 180
+    },
+    "face=wall,facing=west,skull=2": {
+      "model": "witchersbestiary:block/nekker_head_wall_long",
+      "y": 270
+    },
+    "face=floor,facing=north,skull=3": {
+      "model": "witchersbestiary:block/nekker_head_broken"
+    },
+    "face=ceiling,facing=north,skull=3": {
+      "model": "witchersbestiary:block/nekker_head_broken"
+    },
+    "face=floor,facing=east,skull=3": {
+      "model": "witchersbestiary:block/nekker_head_broken",
+      "y": 90
+    },
+    "face=ceiling,facing=east,skull=3": {
+      "model": "witchersbestiary:block/nekker_head_broken",
+      "y": 90
+    },
+    "face=floor,facing=south,skull=3": {
+      "model": "witchersbestiary:block/nekker_head_broken",
+      "y": 180
+    },
+    "face=ceiling,facing=south,skull=3": {
+      "model": "witchersbestiary:block/nekker_head_broken",
+      "y": 180
+    },
+    "face=floor,facing=west,skull=3": {
+      "model": "witchersbestiary:block/nekker_head_broken",
+      "y": 270
+    },
+    "face=ceiling,facing=west,skull=3": {
+      "model": "witchersbestiary:block/nekker_head_broken",
+      "y": 270
+    },
+    "face=wall,facing=north,skull=3": {
+      "model": "witchersbestiary:block/nekker_head_wall_broken"
+    },
+    "face=wall,facing=east,skull=3": {
+      "model": "witchersbestiary:block/nekker_head_wall_broken",
+      "y": 90
+    },
+    "face=wall,facing=south,skull=3": {
+      "model": "witchersbestiary:block/nekker_head_wall_broken",
+      "y": 180
+    },
+    "face=wall,facing=west,skull=3": {
+      "model": "witchersbestiary:block/nekker_head_wall_broken",
+      "y": 270
+    },
+    "face=floor,facing=north,skull=4": {
+      "model": "witchersbestiary:block/nekker_head_heavy"
+    },
+    "face=ceiling,facing=north,skull=4": {
+      "model": "witchersbestiary:block/nekker_head_heavy"
+    },
+    "face=floor,facing=east,skull=4": {
+      "model": "witchersbestiary:block/nekker_head_heavy",
+      "y": 90
+    },
+    "face=ceiling,facing=east,skull=4": {
+      "model": "witchersbestiary:block/nekker_head_heavy",
+      "y": 90
+    },
+    "face=floor,facing=south,skull=4": {
+      "model": "witchersbestiary:block/nekker_head_heavy",
+      "y": 180
+    },
+    "face=ceiling,facing=south,skull=4": {
+      "model": "witchersbestiary:block/nekker_head_heavy",
+      "y": 180
+    },
+    "face=floor,facing=west,skull=4": {
+      "model": "witchersbestiary:block/nekker_head_heavy",
+      "y": 270
+    },
+    "face=ceiling,facing=west,skull=4": {
+      "model": "witchersbestiary:block/nekker_head_heavy",
+      "y": 270
+    },
+    "face=wall,facing=north,skull=4": {
+      "model": "witchersbestiary:block/nekker_head_wall_heavy"
+    },
+    "face=wall,facing=east,skull=4": {
+      "model": "witchersbestiary:block/nekker_head_wall_heavy",
+      "y": 90
+    },
+    "face=wall,facing=south,skull=4": {
+      "model": "witchersbestiary:block/nekker_head_wall_heavy",
+      "y": 180
+    },
+    "face=wall,facing=west,skull=4": {
+      "model": "witchersbestiary:block/nekker_head_wall_heavy",
       "y": 270
     }
   }

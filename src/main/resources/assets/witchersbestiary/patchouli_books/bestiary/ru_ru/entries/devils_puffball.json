@@ -1,0 +1,21 @@
+{
+  "name": "Чёртов гриб",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:devils_puffball",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/devils_puffball.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ядовитое облако на шесть секунд. Может отравить бросившего. Боссы и невосприимчивые к яду цели устойчивы. Активный ведьмачий яд имеет приоритет."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/devils_puffball"
+    }
+  ]
+}

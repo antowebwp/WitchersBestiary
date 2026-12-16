@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DMD",
+    "DTD",
+    "DMD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "M": {
+      "item": "witchersbestiary:gravebound_steel_fragment"
+    },
+    "T": {
+      "item": "witchersbestiary:viper_mastercrafted_template"
+    }
+  },
+  "result": {
+    "id": "witchersbestiary:viper_mastercrafted_template",
+    "count": 2
+  }
+}

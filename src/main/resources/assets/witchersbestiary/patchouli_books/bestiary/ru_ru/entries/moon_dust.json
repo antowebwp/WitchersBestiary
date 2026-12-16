@@ -1,0 +1,27 @@
+{
+  "name": "Лунная пыль",
+  "category": "witchersbestiary:bombs",
+  "icon": "witchersbestiary:moon_dust",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "witchersbestiary:textures/gui/bestiary/moon_dust.png"
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Серебристо-голубое облако отмечает место удара. Серебристый знак над целью показывает действующее подавление Лунной пылью."
+    },
+    {
+      "type": "witchersbestiary:weapon_balance",
+      "id": "moon_dust",
+      "profile": "MOON_DUST",
+      "bomb": true
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "witchersbestiary:workshop/moon_dust"
+    }
+  ]
+}

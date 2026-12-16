@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "sdk_investigation:quest",
+  "type": "PERSONAL",
+  "title": {
+    "key": "quest.sdk_investigation.title",
+    "fallback": "Evidence template"
+  },
+  "description": {
+    "key": "quest.sdk_investigation.intro",
+    "fallback": "Technical authoring template."
+  },
+  "npc": {
+    "entity": "minecraft:villager",
+    "tag": "starter"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "sdk_investigation:quest"
+  },
+  "repeatable": false,
+  "nodes": [
+    {
+      "id": "inspect",
+      "speaker": "sdk_investigation:witness",
+      "line": {
+        "key": "quest.sdk_investigation.line",
+        "fallback": "Examine the trace and read the note before reporting."
+      },
+      "objectives": [
+        {
+          "type": "investigate_clue",
+          "label": {
+            "key": "quest.sdk_investigation.trace",
+            "fallback": "Examine the trace"
+          },
+          "count": 1,
+          "target": "sdk_investigation:trace",
+          "site": {
+            "villagePoint": "trace"
+          }
+        },
+        {
+          "type": "read_document",
+          "label": {
+            "key": "quest.sdk_investigation.note",
+            "fallback": "Read the note"
+          },
+          "count": 1,
+          "target": "sdk_investigation:note",
+          "site": {
+            "villagePoint": "note"
+          },
+          "document": {
+            "title": "Trail note",
+            "text": "The tracks cross the path.",
+            "translations": {
+              "ru_ru": {
+                "title": "Записка о следе",
+                "text": "Следы пересекают тропу."
+              }
+            }
+          }
+        }
+      ],
+      "choices": [
+        {
+          "label": {
+            "key": "quest.sdk_investigation.report",
+            "fallback": "Report the evidence"
+          },
+          "ending": {
+            "id": "reported",
+            "text": {
+              "key": "quest.sdk_investigation.reported",
+              "fallback": "Report filed."
+            },
+            "summary": {
+              "key": "quest.sdk_investigation.summary",
+              "fallback": "Evidence reported"
+            },
+            "failed": false,
+            "crowns": 6
+          }
+        }
+      ]
+    }
+  ],
+  "start": "inspect",
+  "village": {
+    "roles": [
+      {
+        "npc": "sdk_investigation:witness"
+      }
+    ],
+    "points": [
+      {
+        "id": "trace",
+        "x": 26,
+        "z": 9,
+        "name": {
+          "key": "quest.sdk_investigation.trace_site",
+          "fallback": "Trace site"
+        }
+      },
+      {
+        "id": "note",
+        "x": 29,
+        "z": 9,
+        "name": {
+          "key": "quest.sdk_investigation.note_site",
+          "fallback": "Note site"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "witchersbestiary:manticore_enhanced_template"
+  },
+  "base": {
+    "item": "witchersbestiary:manticore_boots"
+  },
+  "addition": {
+    "item": "witchersbestiary:drowner_essence"
+  },
+  "result": {
+    "id": "witchersbestiary:manticore_enhanced_boots"
+  }
+}

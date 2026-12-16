@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "broken_fish_trap:broken_fish_trap",
+  "type": "PERSONAL",
+  "title": "The Broken Fish Trap",
+  "description": "Something followed the river cart home.",
+  "npc": {
+    "entity": "minecraft:villager",
+    "tag": "fisher"
+  },
+  "access": {
+    "mode": "EXCLUSIVE",
+    "lock": "witchersbestiary:village_encounter"
+  },
+  "repeatable": false,
+  "start": "offer",
+  "village": {
+    "roles": [
+      {
+        "npc": "broken_fish_trap:fisher"
+      },
+      {
+        "npc": "broken_fish_trap:net_mender"
+      }
+    ],
+    "points": [
+      {
+        "id": "trap",
+        "x": 48,
+        "z": 12,
+        "combat": true,
+        "name": "Old fish trap"
+      },
+      {
+        "id": "rope",
+        "x": 52,
+        "z": 12,
+        "name": "Discarded rope"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "offer",
+      "speaker": "broken_fish_trap:fisher",
+      "line": "Speak to the net mender before you go.",
+      "choices": [
+        {
+          "label": "I will.",
+          "next": "warning"
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "speaker": "broken_fish_trap:net_mender",
+      "line": "There is one drowner beyond the ditch. Check the rope when it is dead.",
+      "choices": [
+        {
+          "label": "I will check.",
+          "next": "guard"
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "line": "Defeat the drowner at the trap.",
+      "autoAdvance": true,
+      "navigation": {
+        "site": {
+          "villagePoint": "trap"
+        }
+      },
+      "onEnter": [
+        {
+          "type": "combat",
+          "id": "trap_guard",
+          "entity": "witchersbestiary:drowner",
+          "count": 1,
+          "points": [
+            {
+              "site": {
+                "villagePoint": "trap"
+              }
+            }
+          ],
+          "completion": "defeat_all"
+        }
+      ],
+      "choices": [
+        {
+          "label": "Inspect the rope.",
+          "next": "proof"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "speaker": "broken_fish_trap:fisher",
+      "line": "A snapped length of rope. Now I know where the rest of the trap went.",
+      "navigation": {
+        "site": {
+          "villagePoint": "rope"
+        }
+      },
+      "objectives": [
+        {
+          "type": "interact_with_object",
+          "target": "broken_fish_trap:rope",
+          "count": 1,
+          "label": "Inspect the rope",
+          "site": {
+            "villagePoint": "rope"
+          },
+          "highlight": true
+        }
+      ],
+      "choices": [
+        {
+          "label": "Take your rope.",
+          "ending": {
+            "id": "paid",
+            "text": "I can mend it.",
+            "summary": "The trap can be repaired.",
+            "crowns": 8,
+            "failed": false
+          }
+        }
+      ]
+    }
+  ]
+}
